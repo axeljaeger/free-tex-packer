@@ -97,18 +97,18 @@ There are 3 objects passed to template:
 
 **config** (Object) current export config
 
-| prop         | type    | description                        |
-| ------------ | ------- | ---------------------------------- |
-| imageWidth   | Number  | texture width                      |
-| imageHeight  | Number  | texture height                     |
-| scale        | Number  | texture scale                      |
-| format       | String  | pixel format: RGBA8888, RGB888 (JPEG), ETC1S or UASTC (KTX2) |
-| textureFormat | String | png, jpg, webp, avif or ktx2       |
-| imageName    | String  | texture name                       |
-| imageFile    | String  | texture file (name with extension) |
-| base64Export | Boolean | base64 export flag                 |
-| base64Prefix | String  | prefix for base64 string           |
-| imageData    | String  | base64 image data                  |
+| prop          | type    | description                                                  |
+| ------------- | ------- | ------------------------------------------------------------ |
+| imageWidth    | Number  | texture width                                                |
+| imageHeight   | Number  | texture height                                               |
+| scale         | Number  | texture scale                                                |
+| format        | String  | pixel format: RGBA8888, RGB888 (JPEG), ETC1S or UASTC (KTX2) |
+| textureFormat | String  | png, jpg, webp, avif or ktx2                                 |
+| imageName     | String  | texture name                                                 |
+| imageFile     | String  | texture file (name with extension)                           |
+| base64Export  | Boolean | base64 export flag                                           |
+| base64Prefix  | String  | prefix for base64 string                                     |
+| imageData     | String  | base64 image data                                            |
 
 **appInfo** (Object) application info
 
