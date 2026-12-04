@@ -1,0 +1,21 @@
+{
+    "name": "@free-tex-packer/core",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Platform-neutral core of Free texture packer: packers, trimming, filters, splitters and exporters.",
+    "license": "ISC",
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./templates/*": "./templates/*"
+    },
+    "dependencies": {
+        "@jvitela/mustache-wax": "1.0.4",
+        "maxrects-packer": "2.7.3",
+        "mustache": "4.2.0",
+        "plist": "5.0.0"
+    },
+    "devDependencies": {
+        "@types/mustache": "^4.2.6"
+    }
+}

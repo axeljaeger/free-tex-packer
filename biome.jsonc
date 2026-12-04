@@ -12,6 +12,8 @@
             "!!electron",
             "!!src/client/platform/electron",
             "!**/package-lock.json",
+            // Snapshots are generated output and must stay byte for byte as the templates write them.
+            "!**/__snapshots__",
             "!**/*.css"
         ]
     },
@@ -33,18 +35,15 @@
             "suspicious": {
                 // Phase 4: class components with string refs become hooks.
                 "noReactStringRefs": "warn",
-                // Phase 2: needs a careful look per call site during the TS migration.
-                "noDoubleEquals": "warn",
-                "useIterableCallbackReturn": "warn"
+                // Phase 4: the remaining hits are in I18.js and ajax.js, which the UI rework replaces.
+                "noDoubleEquals": "warn"
             },
             "complexity": {
                 // Phase 4: singletons (APP.i, PackProperties.i) move to a store.
                 "noStaticOnlyClass": "warn",
-                "noThisInStatic": "warn"
-            },
-            "correctness": {
-                // Phase 2: callback signatures get typed interfaces.
-                "noUnusedFunctionParameters": "warn"
+                "noThisInStatic": "warn",
+                // TypeScript's noPropertyAccessFromIndexSignature requires record['key'] for index signatures.
+                "useLiteralKeys": "off"
             },
             "a11y": {
                 // Phase 4: clickable <div>s become real <button>s.

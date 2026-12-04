@@ -3,8 +3,7 @@ import React from 'react';
 import { Observer, GLOBAL_EVENT } from '../Observer';
 import I18 from '../utils/I18';
 
-import splitters, { getSplitterByData, getSplitterByType } from '../splitters';
-import { getDefaultSplitter } from '../splitters';
+import { getDefaultSplitter, getSplitterByData, getSplitterByType, splitters } from '@free-tex-packer/core';
 import LocalImagesLoader from '../utils/LocalImagesLoader';
 import ReactDOM from 'react-dom';
 import Downloader from 'platform/Downloader';
@@ -221,10 +220,13 @@ class SheetSplitter extends React.Component {
                 this.dataName = item.name;
                 ReactDOM.findDOMNode(this.refs.dataFileName).innerHTML = this.dataName;
 
-                getSplitterByData(this.data, (splitter) => {
+                const splitter = getSplitterByData(this.data);
+                if (splitter) {
+                    // updateView reads the splitter before React applies the state.
+                    this.state.splitter = splitter;
                     this.setState({ splitter: splitter });
                     this.updateView();
-                });
+                }
             };
 
             reader.readAsDataURL(item);
@@ -234,46 +236,40 @@ class SheetSplitter extends React.Component {
     updateFrames() {
         if (!this.texture) return;
 
-        this.state.splitter.split(
-            this.data,
-            {
-                textureWidth: this.texture.width,
-                textureHeight: this.texture.height,
-                width: ReactDOM.findDOMNode(this.refs.width).value * 1 || 32,
-                height: ReactDOM.findDOMNode(this.refs.height).value * 1 || 32,
-                padding: ReactDOM.findDOMNode(this.refs.padding).value * 1 || 0,
-            },
-            (frames) => {
-                if (frames) {
-                    this.frames = frames;
+        const frames = this.state.splitter.split(this.data ?? '', {
+            textureWidth: this.texture.width,
+            textureHeight: this.texture.height,
+            width: ReactDOM.findDOMNode(this.refs.width).value * 1 || 32,
+            height: ReactDOM.findDOMNode(this.refs.height).value * 1 || 32,
+            padding: ReactDOM.findDOMNode(this.refs.padding).value * 1 || 0,
+        });
 
-                    const canvas = ReactDOM.findDOMNode(this.refs.view);
-                    const ctx = canvas.getContext('2d');
+        this.frames = frames;
 
-                    for (const item of this.frames) {
-                        const frame = item.frame;
+        const canvas = ReactDOM.findDOMNode(this.refs.view);
+        const ctx = canvas.getContext('2d');
 
-                        let w = frame.w,
-                            h = frame.h;
-                        if (item.rotated) {
-                            w = frame.h;
-                            h = frame.w;
-                        }
+        for (const item of this.frames) {
+            const frame = item.frame;
 
-                        ctx.strokeStyle = '#00F';
-                        ctx.fillStyle = 'rgba(0,0,255,0.25)';
-                        ctx.lineWidth = 1;
+            let w = frame.w,
+                h = frame.h;
+            if (item.rotated) {
+                w = frame.h;
+                h = frame.w;
+            }
 
-                        ctx.beginPath();
-                        ctx.fillRect(frame.x, frame.y, w, h);
-                        ctx.rect(frame.x, frame.y, w, h);
-                        ctx.moveTo(frame.x, frame.y);
-                        ctx.lineTo(frame.x + w, frame.y + h);
-                        ctx.stroke();
-                    }
-                }
-            },
-        );
+            ctx.strokeStyle = '#00F';
+            ctx.fillStyle = 'rgba(0,0,255,0.25)';
+            ctx.lineWidth = 1;
+
+            ctx.beginPath();
+            ctx.fillRect(frame.x, frame.y, w, h);
+            ctx.rect(frame.x, frame.y, w, h);
+            ctx.moveTo(frame.x, frame.y);
+            ctx.lineTo(frame.x + w, frame.y + h);
+            ctx.stroke();
+        }
     }
 
     updateView() {

@@ -3,15 +3,16 @@ import ReactDOM from 'react-dom';
 
 import Storage from '../utils/Storage';
 
-import exporters from '../exporters';
-import { getExporterByType } from '../exporters';
-import packers from '../packers';
-import { getPackerByType } from '../packers';
-import filters from '../filters';
-import { getFilterByType } from '../filters';
+import {
+    applyPackOptionsDefaults,
+    exporters,
+    filters,
+    getExporterByType,
+    getPackerByType,
+    packers,
+} from '@free-tex-packer/core';
 
 import I18 from '../utils/I18';
-import { removeLegacyOptions } from '../utils/packOptions';
 
 import { Observer, GLOBAL_EVENT } from '../Observer';
 
@@ -68,44 +69,7 @@ class PackProperties extends React.Component {
     }
 
     applyOptionsDefaults(data) {
-        data = removeLegacyOptions(data || {});
-
-        data.textureName = data.textureName || 'texture';
-        data.textureFormat = data.textureFormat || 'png';
-        data.removeFileExtension = data.removeFileExtension === undefined ? false : data.removeFileExtension;
-        data.prependFolderName = data.prependFolderName === undefined ? true : data.prependFolderName;
-        data.scale = data.scale || 1;
-        data.filter = getFilterByType(data.filter) ? data.filter : filters[0].type;
-        data.exporter = getExporterByType(data.exporter) ? data.exporter : exporters[0].type;
-        data.base64Export = data.base64Export === undefined ? false : data.base64Export;
-        data.fileName = data.fileName || 'pack-result';
-        data.savePath = data.savePath || '';
-        data.width = data.width === undefined ? 2048 : data.width;
-        data.height = data.height === undefined ? 2048 : data.height;
-        data.fixedSize = data.fixedSize === undefined ? false : data.fixedSize;
-        data.powerOfTwo = data.powerOfTwo === undefined ? false : data.powerOfTwo;
-        data.padding = data.padding === undefined ? 0 : data.padding;
-        data.extrude = data.extrude === undefined ? 0 : data.extrude;
-        data.allowRotation = data.allowRotation === undefined ? true : data.allowRotation;
-        data.allowTrim = data.allowTrim === undefined ? true : data.allowTrim;
-        data.trimMode = data.trimMode === undefined ? 'trim' : data.trimMode;
-        data.alphaThreshold = data.alphaThreshold || 0;
-        data.detectIdentical = data.detectIdentical === undefined ? true : data.detectIdentical;
-        data.packer = getPackerByType(data.packer) ? data.packer : packers[0].type;
-
-        let methodValid = false;
-        const packer = getPackerByType(data.packer);
-        const packerMethods = Object.keys(packer.methods);
-        for (const method of packerMethods) {
-            if (method == data.packerMethod) {
-                methodValid = true;
-                break;
-            }
-        }
-
-        if (!methodValid) data.packerMethod = packerMethods[0];
-
-        return data;
+        return applyPackOptionsDefaults(data);
     }
 
     saveOptions(force = false) {
