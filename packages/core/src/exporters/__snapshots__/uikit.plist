@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+
+Sprite sheet file created for UIKit using Free texture packer v0.0.0-test
+https://example.test/free-tex-packer/
+
+-->
+<plist version="1.0">
+	<dict>
+        <key>frames</key>
+        <dict>
+            <key>hero/idle.png</key>
+            <dict>
+                <key>x</key><real>1</real>
+                <key>y</key><real>1</real>
+                <key>w</key><real>32</real>
+                <key>h</key><real>48</real>
+                <key>oX</key><real>0</real>
+                <key>oY</key><real>0</real>
+                <key>oW</key><real>32</real>
+                <key>oH</key><real>48</real>
+            </dict>
+            <key>hero/run_01.png</key>
+            <dict>
+                <key>x</key><real>35</real>
+                <key>y</key><real>1</real>
+                <key>w</key><real>30</real>
+                <key>h</key><real>36</real>
+                <key>oX</key><real>4</real>
+                <key>oY</key><real>2</real>
+                <key>oW</key><real>40</real>
+                <key>oH</key><real>40</real>
+            </dict>
+            <key>coin.png</key>
+            <dict>
+                <key>x</key><real>1</real>
+                <key>y</key><real>51</real>
+                <key>w</key><real>16</real>
+                <key>h</key><real>24</real>
+                <key>oX</key><real>0</real>
+                <key>oY</key><real>0</real>
+                <key>oW</key><real>16</real>
+                <key>oH</key><real>24</real>
+            </dict>
+            <key>ui/button#1;a:b.png</key>
+            <dict>
+                <key>x</key><real>67</real>
+                <key>y</key><real>1</real>
+                <key>w</key><real>20</real>
+                <key>h</key><real>10</real>
+                <key>oX</key><real>0</real>
+                <key>oY</key><real>0</real>
+                <key>oW</key><real>20</real>
+                <key>oH</key><real>10</real>
+            </dict>
+            <key>coin_copy.png</key>
+            <dict>
+                <key>x</key><real>1</real>
+                <key>y</key><real>51</real>
+                <key>w</key><real>16</real>
+                <key>h</key><real>24</real>
+                <key>oX</key><real>0</real>
+                <key>oY</key><real>0</real>
+                <key>oW</key><real>16</real>
+                <key>oH</key><real>24</real>
+            </dict>
+        </dict>
+
+        <key>meta</key>
+        <dict>
+            <key>image</key>
+            <string>atlas</string>
+            <key>width</key>
+            <integer>128</integer>
+            <key>height</key>
+            <integer>128</integer>
+        </dict>
+    </dict>
+</plist>
