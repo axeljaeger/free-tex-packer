@@ -6,7 +6,7 @@
 export const LEGACY_OPTION_KEYS = ['tinify', 'tinifyKey'] as const;
 
 export function removeLegacyOptions<T extends object>(data: T): Omit<T, (typeof LEGACY_OPTION_KEYS)[number]> {
-    const result: Record<string, unknown> = { ...data };
+    const result = { ...data } as Record<string, unknown>;
     for (const key of LEGACY_OPTION_KEYS) {
         delete result[key];
     }

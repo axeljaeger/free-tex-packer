@@ -52,7 +52,11 @@
     "build": "vite build",
     "build-web": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4000",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "repository": {
     "type": "git",
@@ -89,11 +93,18 @@
     "mustache": "4.2.0",
     "plist": "5.0.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "workbox-window": "7.4.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "22.20.7",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "6.0.2",
-    "vite": "8.0.16",
-    "vitest": "^4.1.9"
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "4.1.12"
   }
 }
