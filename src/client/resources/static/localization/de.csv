@@ -129,3 +129,6 @@ SELECT_DATA_FILE;Daten-Datei
 SPLITTER;Sprites aus Bild extrahieren
 SPLITTER_ERROR_NO_FRAMES;Sprites wurden nicht gefunden. Vermutlich ist das Atlas Format falsch.
 HOLD_TRIM;Trim beibehalten:
+PWA_UPDATE_AVAILABLE;Eine neue Version von Free texture packer ist verfügbar. Jetzt neu laden?
+PWA_RELOAD;Neu laden
+PWA_LATER;Später

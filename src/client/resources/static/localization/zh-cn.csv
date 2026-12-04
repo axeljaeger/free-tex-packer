@@ -130,3 +130,6 @@ SELECT_DATA_FILE;数据文件
 SPLITTER;分割精灵表
 SPLITTER_ERROR_NO_FRAMES;精灵图没有找到，请检查文件格式是否正确。
 HOLD_TRIM;保持整齐(修剪):
+PWA_UPDATE_AVAILABLE;Free texture packer 有新版本可用。现在重新加载吗？
+PWA_RELOAD;重新加载
+PWA_LATER;稍后

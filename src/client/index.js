@@ -11,6 +11,7 @@ import { Observer, GLOBAL_EVENT } from './Observer';
 import languages from './resources/static/localization/languages.json';
 
 import Controller from 'platform/Controller';
+import { registerPwa } from './pwa';
 
 let root = null;
 
@@ -44,6 +45,7 @@ function renderLayout() {
         root = createRoot(document.getElementById('root'));
     }
     root.render(React.createElement(MainLayout));
+    registerPwa();
 }
 
 function injectCss(path) {

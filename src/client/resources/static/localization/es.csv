@@ -130,3 +130,6 @@ SELECT_DATA_FILE;Datos
 SPLITTER;Desembalaje atlas
 SPLITTER_ERROR_NO_FRAMES;No se ha encontrado ningún sprite. Quizás el formato del atlas sea incorrecto.
 HOLD_TRIM;Mantener corte:
+PWA_UPDATE_AVAILABLE;Hay una nueva versión de Free texture packer disponible. ¿Recargar ahora?
+PWA_RELOAD;Recargar
+PWA_LATER;Más tarde
