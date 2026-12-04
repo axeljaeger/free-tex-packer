@@ -1,0 +1,11 @@
+/*
+   ---------------------------
+   created with Free texture packer v0.0.0-test
+   https://example.test/free-tex-packer/
+   ---------------------------
+*/
+.hero/idle.png { display:inline-block;overflow:hidden;background:url(atlas.png) no-repeat -1px -1px;width:32px;height:48px }
+.hero/run_01.png { display:inline-block;overflow:hidden;background:url(atlas.png) no-repeat -35px -1px;width:30px;height:36px }
+.coin.png { display:inline-block;overflow:hidden;background:url(atlas.png) no-repeat -1px -51px;width:16px;height:24px }
+.ui/button#1;a:b.png { display:inline-block;overflow:hidden;background:url(atlas.png) no-repeat -67px -1px;width:20px;height:10px }
+.coin_copy.png { display:inline-block;overflow:hidden;background:url(atlas.png) no-repeat -1px -51px;width:16px;height:24px }

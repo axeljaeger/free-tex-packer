@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Free texture packer v0.0.0-test https://example.test/free-tex-packer/
+-->
+<TextureAtlas imagePath="atlas.png" width="128" height="128">
+  <SubTexture name="hero/idle.png" x="1" y="1"  width="32" height="48" frameX="-0" frameY="-0" frameWidth="32" frameHeight="48"/>
+  <SubTexture name="hero/run_01.png" x="35" y="1"  width="30" height="36" frameX="-4" frameY="-2" frameWidth="40" frameHeight="40"/>
+  <SubTexture name="coin.png" x="1" y="51" width="24" height="16" rotated="true"  frameX="-0" frameY="-0" frameWidth="16" frameHeight="24"/>
+  <SubTexture name="ui/button#1;a:b.png" x="67" y="1"  width="20" height="10" frameX="-0" frameY="-0" frameWidth="20" frameHeight="10"/>
+  <SubTexture name="coin_copy.png" x="1" y="51" width="24" height="16" rotated="true"  frameX="-0" frameY="-0" frameWidth="16" frameHeight="24"/>
+</TextureAtlas>

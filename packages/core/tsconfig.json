@@ -1,0 +1,10 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        // No DOM and no Node: the core must run in a page, a worker and Node alike.
+        "lib": ["ES2023"],
+        "types": []
+    },
+    "include": ["src"],
+    "exclude": ["src/**/*.test.ts", "src/test-support"]
+}

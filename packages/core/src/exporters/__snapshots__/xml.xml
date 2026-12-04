@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Free texture packer v0.0.0-test https://example.test/free-tex-packer/
+Format:
+n  => name
+x  => x pos
+y  => y pos
+w  => width
+h  => height
+pX => x pos of the pivot point
+pY => y pos of the pivot point
+oX => x-corner offset
+oY => y-corner offset
+oW => original width
+oH => original height
+r => 'y' if sprite is rotated-->
+<TextureAtlas imagePath="atlas.png" width="128" height="128" scale="1" format="RGBA8888">
+  <sprite n="hero/idle.png" x="1" y="1" w="32" h="48" pX="0.5" pY="0.5"/>
+  <sprite n="hero/run_01.png" x="35" y="1" w="30" h="36" pX="0.5" pY="0.5" oX="4" oY="2" oW="40" oH="40"/>
+  <sprite n="coin.png" x="1" y="51" w="16" h="24" pX="0.5" pY="0.5" r="y"/>
+  <sprite n="ui/button#1;a:b.png" x="67" y="1" w="20" h="10" pX="0.5" pY="0.5"/>
+  <sprite n="coin_copy.png" x="1" y="51" w="16" h="24" pX="0.5" pY="0.5" r="y"/>
+</TextureAtlas>

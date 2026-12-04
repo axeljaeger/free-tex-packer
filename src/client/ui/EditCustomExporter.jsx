@@ -3,8 +3,7 @@ import ReactDOM from 'react-dom';
 import Storage from '../utils/Storage';
 import { Observer, GLOBAL_EVENT } from '../Observer';
 import I18 from '../utils/I18';
-import { getExporterByType } from '../exporters';
-import mustache from 'mustache';
+import { getExporterByType, validateTemplate } from '@free-tex-packer/core';
 import appInfo from '../../../package.json';
 
 const STORAGE_CUSTOM_EXPORTER_KEY = 'custom-exporter';
@@ -29,7 +28,7 @@ class EditCustomExporter extends React.Component {
         const fileExt = ReactDOM.findDOMNode(this.refs.fileExt).value;
 
         try {
-            mustache.parse(content);
+            validateTemplate(content);
 
             exporter.content = content;
             exporter.allowTrim = allowTrim;

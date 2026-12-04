@@ -46,10 +46,20 @@ The production artifact is written to `dist/web` and uses relative asset URLs, s
 npm run lint        # Biome: lint + formatting (npm run format fixes formatting)
 npm run typecheck   # TypeScript, strict
 npm test            # Vitest
+npm run test:coverage  # Vitest with coverage; fails below 70 % in packages/core
 npm run check       # all of the above plus the build
 ```
 
 The same checks run in `.github/workflows/ci.yml` on every pull request.
+
+### Layout
+
+The repository is an npm workspace:
+
+- `packages/core` (`@free-tex-packer/core`): packers, trimming, filters, sheet splitters, exporters and their Mustache templates, pack options and the `.ftpp` project format. Strict TypeScript without DOM or Node APIs: images are opaque values with a size, and pixel access and drawing go through small hooks, so the same code can later run in a worker or a CLI.
+- `src/client`: the React UI and the platform glue (canvas, file loading, ZIP download).
+
+Every exporter template has a snapshot test (`packages/core/src/exporters/__snapshots__`). When you change a template on purpose, update the snapshots with `npx vitest run -u` and review the diff.
 
 ### TypeScript
 

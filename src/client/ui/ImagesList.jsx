@@ -10,7 +10,7 @@ import ImagesTree from './ImagesTree.jsx';
 
 import FileSystem from 'platform/FileSystem';
 
-import { smartSortImages } from '../utils/common';
+import { smartSortImages } from '@free-tex-packer/core';
 
 let INSTANCE = null;
 

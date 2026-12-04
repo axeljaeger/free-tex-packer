@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import I18 from '../utils/I18';
 import { GLOBAL_EVENT, Observer } from '../Observer';
-import { smartSortImages } from '../utils/common';
+import { smartSortImages } from '@free-tex-packer/core';
 
 class SpritesPlayer extends React.Component {
     constructor(props) {

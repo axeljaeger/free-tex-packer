@@ -1,7 +1,6 @@
 import { Observer, GLOBAL_EVENT } from './Observer';
-import PackProcessor from './PackProcessor';
-import TextureRenderer from './utils/TextureRenderer';
-import { getFilterByType } from './filters';
+import { getFilterByType, PackError, packImages } from '@free-tex-packer/core';
+import TextureRenderer, { applyFilter, readPixels } from './utils/TextureRenderer';
 import I18 from './utils/I18';
 import { startExporter } from './exporters';
 import Downloader from 'platform/Downloader';
@@ -55,7 +54,19 @@ class APP {
     }
 
     doPack() {
-        PackProcessor.pack(this.images, this.packOptions, this.onPackComplete, this.onPackError);
+        let result;
+        try {
+            result = packImages(this.images, this.packOptions, {
+                readPixels,
+                imageKey: (image) => image._base64,
+            });
+        } catch (e) {
+            const description =
+                e instanceof PackError ? I18.f('INVALID_SIZE_ERROR', e.minWidth, e.minHeight) : String(e?.message ?? e);
+            this.onPackError({ description });
+            return;
+        }
+        this.onPackComplete(result);
     }
 
     onPackComplete(res) {
@@ -90,11 +101,10 @@ class APP {
         setTimeout(() => this.doExport(), 0);
     }
 
-    async doExport() {
+    doExport() {
         const exporter = this.packOptions.exporter;
         const textureName = this.packOptions.textureName;
-        const filterClass = getFilterByType(this.packOptions.filter);
-        const filter = new filterClass();
+        const filter = getFilterByType(this.packOptions.filter);
 
         const files = [];
 
@@ -104,9 +114,9 @@ class APP {
 
             const buffer = item.renderer.scale(this.packOptions.scale);
 
-            let imageData = filter
-                .apply(buffer)
-                .toDataURL(this.packOptions.textureFormat === 'png' ? 'image/png' : 'image/jpeg');
+            let imageData = (filter ? applyFilter(filter, buffer) : buffer).toDataURL(
+                this.packOptions.textureFormat === 'png' ? 'image/png' : 'image/jpeg',
+            );
             const parts = imageData.split(',');
             parts.shift();
             imageData = parts.join(',');
@@ -138,11 +148,11 @@ class APP {
             try {
                 files.push({
                     name: `${fName}.${this.packOptions.exporter.fileExt}`,
-                    content: await startExporter(exporter, item.data, options),
+                    content: startExporter(exporter, item.data, options),
                 });
             } catch (e) {
                 Observer.emit(GLOBAL_EVENT.HIDE_SHADER);
-                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('EXPORTER_ERROR', e));
+                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('EXPORTER_ERROR', e instanceof Error ? e.message : e));
                 return;
             }
 
