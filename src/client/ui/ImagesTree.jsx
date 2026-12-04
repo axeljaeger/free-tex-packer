@@ -2,9 +2,6 @@ import React from 'react';
 import { GLOBAL_EVENT, Observer } from '../Observer';
 
 class ImagesTree extends React.Component {
-    constructor(props) {
-        super(props);
-    }
 
     render() {
         return <TreePart data={this.props.data} />;
@@ -12,12 +9,9 @@ class ImagesTree extends React.Component {
 }
 
 class TreePart extends React.Component {
-    constructor(props) {
-        super(props);
-    }
 
     render() {
-        if (!this.props.data || !this.props.data.items.length) {
+        if (!this.props.data?.items.length) {
             return <span>&nbsp;</span>;
         }
 
@@ -28,13 +22,13 @@ class TreePart extends React.Component {
 
                     if (item.isFolder) {
                         return (
-                            <TreeView key={'tree-folder-' + key} data={item}>
+                            <TreeView key={`tree-folder-${key}`} data={item}>
                                 <TreePart data={item} />
                             </TreeView>
                         );
                     }
 
-                    return <TreeItem key={'tree-item-' + key} data={item} />;
+                    return <TreeItem key={`tree-item-${key}`} data={item} />;
                 })}
             </div>
         );
@@ -130,7 +124,7 @@ class TreeView extends React.Component {
 
         return (
             <div className="tree-view" onClick={this.handleClick}>
-                <div className={'tree-view-item' + (this.props.data.selected ? ' back-400' : '')}>
+                <div className={`tree-view-item${this.props.data.selected ? ' back-400' : ''}`}>
                     {arrow}
                     {folderIcon}
                     {label}

@@ -44,7 +44,7 @@ class SpritesPlayer extends React.Component {
     }
 
     setup() {
-        ReactDOM.findDOMNode(this.refs.playerContainer).className = 'player-view-container ' + this.props.textureBack;
+        ReactDOM.findDOMNode(this.refs.playerContainer).className = `player-view-container ${this.props.textureBack}`;
 
         this.textures = [];
 
@@ -83,7 +83,7 @@ class SpritesPlayer extends React.Component {
     }
 
     onSpeedChange(e) {
-        this.refs.fps.innerHTML = e.target.value + ' fps';
+        this.refs.fps.innerHTML = `${e.target.value} fps`;
     }
 
     updateCurrentTextures() {

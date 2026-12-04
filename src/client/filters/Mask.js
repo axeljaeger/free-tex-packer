@@ -1,9 +1,6 @@
 import Filter from './Filter';
 
 class Mask extends Filter {
-    constructor() {
-        super();
-    }
 
     applyImageData(imageData) {
         for (let i = 0; i < imageData.data.length; i += 4) {

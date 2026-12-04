@@ -45,7 +45,7 @@ function send(url, method = 'GET', params = '', callback = null, errorCallback =
     if (xmlhttp) {
         const query = createHTTPQuery(params);
 
-        if (method == 'GET' && query) url += '?' + query;
+        if (method == 'GET' && query) url += `?${query}`;
 
         xmlhttp.open(method, url, true);
 

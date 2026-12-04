@@ -355,7 +355,7 @@ class PackProperties extends React.Component {
                                     >
                                         {filters.map((node) => {
                                             return (
-                                                <option key={'filter-' + node.type} defaultValue={node.type}>
+                                                <option key={`filter-${node.type}`} defaultValue={node.type}>
                                                     {node.type}
                                                 </option>
                                             );
@@ -375,7 +375,7 @@ class PackProperties extends React.Component {
                                     >
                                         {exporters.map((node) => {
                                             return (
-                                                <option key={'exporter-' + node.type} defaultValue={node.type}>
+                                                <option key={`exporter-${node.type}`} defaultValue={node.type}>
                                                     {node.type}
                                                 </option>
                                             );
@@ -602,7 +602,7 @@ class PackProperties extends React.Component {
                                     >
                                         {packers.map((node) => {
                                             return (
-                                                <option key={'packer-' + node.type} defaultValue={node.type}>
+                                                <option key={`packer-${node.type}`} defaultValue={node.type}>
                                                     {node.type}
                                                 </option>
                                             );
@@ -636,7 +636,7 @@ class PackerMethods extends React.Component {
         const packer = getPackerByType(this.props.packer);
 
         if (!packer) {
-            throw new Error('Unknown packer ' + this.props.packer);
+            throw new Error(`Unknown packer ${this.props.packer}`);
         }
 
         const items = [];
@@ -644,7 +644,7 @@ class PackerMethods extends React.Component {
         const methods = Object.keys(packer.methods);
         for (const item of methods) {
             items.push(
-                <option value={item} key={'packer-method-' + item}>
+                <option value={item} key={`packer-method-${item}`}>
                     {item}
                 </option>,
             );

@@ -90,7 +90,7 @@ class MaxRectsPacker extends Packer {
             case METHOD.SmartSquareArea:
                 return { name: 'Smart square area logic', description: '' };
             default:
-                throw Error('Unknown method ' + id);
+                throw Error(`Unknown method ${id}`);
         }
     }
 }

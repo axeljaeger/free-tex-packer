@@ -23,8 +23,8 @@ class TextureView extends React.Component {
             view.width = this.props.data.buffer.width;
             view.height = this.props.data.buffer.height;
 
-            view.style.width = Math.floor(view.width * this.props.scale) + 'px';
-            view.style.height = Math.floor(view.height * this.props.scale) + 'px';
+            view.style.width = `${Math.floor(view.width * this.props.scale)}px`;
+            view.style.height = `${Math.floor(view.height * this.props.scale)}px`;
 
             const ctx = view.getContext('2d');
 
@@ -77,7 +77,7 @@ class TextureView extends React.Component {
             }
 
             const back = ReactDOM.findDOMNode(this.refs.back);
-            back.className = 'texture-view ' + this.props.textureBack;
+            back.className = `texture-view ${this.props.textureBack}`;
         }
     }
 

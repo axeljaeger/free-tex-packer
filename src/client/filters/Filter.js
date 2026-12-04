@@ -1,5 +1,4 @@
 class Filter {
-    constructor() {}
 
     apply(buffer) {
         const retCanvas = document.createElement('canvas');

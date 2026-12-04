@@ -4,7 +4,7 @@ class JsonArray extends Splitter {
     static check(data, cb) {
         try {
             const json = JSON.parse(data);
-            cb(json && json.frames && Array.isArray(json.frames));
+            cb(json?.frames && Array.isArray(json.frames));
         } catch (e) {
             cb(false);
         }

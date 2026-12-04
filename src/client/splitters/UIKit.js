@@ -7,7 +7,7 @@ class UIKit extends Splitter {
         try {
             const atlas = plist.parse(data);
 
-            if (atlas && atlas.frames) {
+            if (atlas?.frames) {
                 const names = Object.keys(atlas.frames);
                 const frame = atlas.frames[names[0]];
 

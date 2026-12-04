@@ -502,7 +502,7 @@ class MaxRectsBin extends Packer {
                         'Choosest the placement where the Rectangle touches other Rectangles as much as possible.',
                 };
             default:
-                throw Error('Unknown method ' + id);
+                throw Error(`Unknown method ${id}`);
         }
     }
 }

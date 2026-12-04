@@ -41,7 +41,7 @@ class MainHeader extends React.Component {
                     <select defaultValue={I18.currentLocale} onChange={this.changeLanguage}>
                         {languages.map((item) => {
                             return (
-                                <option key={'localization_' + item.lang} value={item.lang}>
+                                <option key={`localization_${item.lang}`} value={item.lang}>
                                     {item.name}
                                 </option>
                             );

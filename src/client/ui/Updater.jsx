@@ -72,7 +72,7 @@ class Updater extends React.Component {
                             <div
                                 ref="downloadProgress"
                                 className="updater-download-progress"
-                                style={{ width: this.state.downloadProgress + '%' }}
+                                style={{ width: `${this.state.downloadProgress}%` }}
                             ></div>
                         </div>
                     ) : (

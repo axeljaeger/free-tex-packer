@@ -66,7 +66,7 @@ class ZipLoader {
             .async('base64')
             .then((d) => {
                 const ext = name.split('.').pop().toLowerCase();
-                const content = 'data:image/' + ext + ';base64,' + d;
+                const content = `data:image/${ext};base64,${d}`;
 
                 const img = new Image();
 

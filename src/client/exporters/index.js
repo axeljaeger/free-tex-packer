@@ -56,7 +56,7 @@ function prepareData(data, options) {
     const opt = Object.assign({}, options);
 
     opt.imageName = opt.imageName || 'texture';
-    opt.imageFile = opt.imageFile || opt.imageName + '.' + options.textureFormat;
+    opt.imageFile = opt.imageFile || `${opt.imageName}.${options.textureFormat}`;
     opt.format = opt.format || 'RGBA8888';
     opt.scale = opt.scale || 1;
     opt.base64Prefix = options.textureFormat === 'png' ? 'data:image/png;base64,' : 'data:image/jpeg;base64,';
@@ -156,13 +156,13 @@ function startExporter(exporter, data, options) {
         }
 
         GET(
-            'static/exporters/' + exporter.template,
+            `static/exporters/${exporter.template}`,
             null,
             (template) => {
                 exporter.content = template;
                 finishExporter(exporter, renderOptions, resolve, reject);
             },
-            () => reject(exporter.template + ' not found'),
+            () => reject(`${exporter.template} not found`),
         );
     });
 }

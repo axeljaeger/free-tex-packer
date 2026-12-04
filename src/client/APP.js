@@ -81,7 +81,7 @@ class APP {
     }
 
     startExport() {
-        if (!this.packResult || !this.packResult.length) {
+        if (!this.packResult?.length) {
             Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('NO_IMAGES_ERROR'));
             return;
         }
@@ -100,7 +100,7 @@ class APP {
 
         let ix = 0;
         for (const item of this.packResult) {
-            const fName = textureName + (this.packResult.length > 1 ? '-' + ix : '');
+            const fName = textureName + (this.packResult.length > 1 ? `-${ix}` : '');
 
             const buffer = item.renderer.scale(this.packOptions.scale);
 
@@ -137,7 +137,7 @@ class APP {
 
             try {
                 files.push({
-                    name: fName + '.' + this.packOptions.exporter.fileExt,
+                    name: `${fName}.${this.packOptions.exporter.fileExt}`,
                     content: await startExporter(exporter, item.data, options),
                 });
             } catch (e) {

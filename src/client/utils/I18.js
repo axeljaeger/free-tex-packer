@@ -93,7 +93,7 @@ class I18 {
     }
 
     static load(callback) {
-        const url = I18.path + '/' + I18.iniPrefix + I18.currentLocale + '.' + I18.iniExt + '?v=' + new Date().getTime();
+        const url = `${I18.path}/${I18.iniPrefix}${I18.currentLocale}.${I18.iniExt}?v=${Date.now()}`;
         GET(url, null, (data) => {
             I18.setup(I18.parse(data));
             if (callback) callback();
@@ -118,7 +118,7 @@ class I18 {
         if (typeof values == 'undefined') values = null;
 
         const str = I18.getStringOrNull(key, values);
-        if (str == null) return '{' + key + '}';
+        if (str == null) return `{${key}}`;
 
         return str;
     }
@@ -142,15 +142,15 @@ class I18 {
 
     static s(prefix, key, values) {
         if (!Array.isArray(values)) values = [values];
-        return I18.getString(prefix + '_' + key, I18.arrayAntidot(values));
+        return I18.getString(`${prefix}_${key}`, I18.arrayAntidot(values));
     }
 
     static sf(key, suffix, values) {
-        return I18.getString(key + '_' + suffix, I18.arrayAntidot(values));
+        return I18.getString(`${key}_${suffix}`, I18.arrayAntidot(values));
     }
 
     static psf(prefix, key, suffix, values) {
-        return I18.getString(prefix + '_' + key + '_' + suffix, I18.arrayAntidot(values));
+        return I18.getString(`${prefix}_${key}_${suffix}`, I18.arrayAntidot(values));
     }
 
     static sprintf(...values) {

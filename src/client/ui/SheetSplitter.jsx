@@ -79,7 +79,7 @@ class SheetSplitter extends React.Component {
     doSplit() {
         Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
 
-        if (!this.frames || !this.frames.length) {
+        if (!this.frames?.length) {
             Observer.emit(GLOBAL_EVENT.HIDE_SHADER);
             Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('SPLITTER_ERROR_NO_FRAMES'));
 
@@ -146,7 +146,7 @@ class SheetSplitter extends React.Component {
             let ext = item.name.split('.').pop().toLowerCase();
             if (!ext) {
                 ext = 'png';
-                item.name += '.' + ext;
+                item.name += `.${ext}`;
             }
 
             let base64 = this.buffer.toDataURL(ext === 'png' ? 'image/png' : 'image/jpeg');
@@ -159,7 +159,7 @@ class SheetSplitter extends React.Component {
             });
         }
 
-        Downloader.run(files, this.textureName + '.zip');
+        Downloader.run(files, `${this.textureName}.zip`);
 
         Observer.emit(GLOBAL_EVENT.HIDE_SHADER);
     }
@@ -308,8 +308,8 @@ class SheetSplitter extends React.Component {
             const h = Math.floor(this.texture.height * val);
 
             const canvas = ReactDOM.findDOMNode(this.refs.view);
-            canvas.style.width = w + 'px';
-            canvas.style.height = h + 'px';
+            canvas.style.width = `${w}px`;
+            canvas.style.height = `${h}px`;
         }
     }
 
@@ -402,7 +402,7 @@ class SheetSplitter extends React.Component {
                                         >
                                             {splitters.map((node) => {
                                                 return (
-                                                    <option key={'data-format-' + node.type} defaultValue={node.type}>
+                                                    <option key={`data-format-${node.type}`} defaultValue={node.type}>
                                                         {node.type}
                                                     </option>
                                                 );
@@ -454,7 +454,7 @@ class SheetSplitter extends React.Component {
                                 <tr>
                                     {this.textureBackColors.map((name) => {
                                         return (
-                                            <td key={'back-color-btn-' + name}>
+                                            <td key={`back-color-btn-${name}`}>
                                                 <div
                                                     className={
                                                         'btn-back-color ' +

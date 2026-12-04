@@ -288,7 +288,7 @@ class ImagesList extends React.Component {
 
         let first = false;
         for (const key in images) {
-            if (key.substr(0, path.length + 1) === path + '/') {
+            if (key.substr(0, path.length + 1) === `${path}/`) {
                 if (!first) {
                     first = true;
                     this.clearCurrentImage();
@@ -310,7 +310,7 @@ class ImagesList extends React.Component {
         const images = this.state.images;
 
         for (const key in images) {
-            if (key.substr(0, path.length + 1) === path + '/') return images[key];
+            if (key.substr(0, path.length + 1) === `${path}/`) return images[key];
         }
 
         return null;
@@ -321,7 +321,7 @@ class ImagesList extends React.Component {
 
         let ret = null;
         for (const key in images) {
-            if (key.substr(0, path.length + 1) === path + '/') ret = images[key];
+            if (key.substr(0, path.length + 1) === `${path}/`) ret = images[key];
         }
 
         return ret;

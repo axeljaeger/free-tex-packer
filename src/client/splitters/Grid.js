@@ -14,13 +14,13 @@ class Grid extends Splitter {
         const cols = Math.floor(options.textureWidth / fw);
         const rows = Math.floor(options.textureHeight / fh);
 
-        const nc = cols * rows + '';
+        const nc = `${cols * rows}`;
 
         let ix = 0;
         for (let y = 0; y < rows; y++) {
             for (let x = 0; x < cols; x++) {
-                let name = ix + '';
-                while (name.length < nc.length) name = '0' + name;
+                let name = `${ix}`;
+                while (name.length < nc.length) name = `0${name}`;
 
                 res.push({
                     name: Splitter.fixFileName(name),

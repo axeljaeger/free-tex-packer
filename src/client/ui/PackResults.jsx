@@ -108,7 +108,7 @@ class PackResults extends React.Component {
             for (const item of this.state.packResult) {
                 views.push(
                     <TextureView
-                        key={'tex-view-' + ix}
+                        key={`tex-view-${ix}`}
                         data={item}
                         scale={this.state.scale}
                         textureBack={this.state.textureBack}
@@ -147,7 +147,7 @@ class PackResults extends React.Component {
                                 <tr>
                                     {this.textureBackColors.map((name) => {
                                         return (
-                                            <td key={'back-color-btn-' + name}>
+                                            <td key={`back-color-btn-${name}`}>
                                                 <div
                                                     className={
                                                         'btn-back-color ' +

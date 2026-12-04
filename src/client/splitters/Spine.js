@@ -62,23 +62,23 @@ class Spine extends Splitter {
                         break;
                     case 'xy':
                         if (!currentItem.frame) currentItem.frame = {};
-                        currentItem.frame.x = parseInt(valParts[0]);
-                        currentItem.frame.y = parseInt(valParts[1]);
+                        currentItem.frame.x = parseInt(valParts[0], 10);
+                        currentItem.frame.y = parseInt(valParts[1], 10);
                         break;
                     case 'size':
                         if (!currentItem.frame) currentItem.frame = {};
-                        currentItem.frame.w = parseInt(valParts[0]);
-                        currentItem.frame.h = parseInt(valParts[1]);
+                        currentItem.frame.w = parseInt(valParts[0], 10);
+                        currentItem.frame.h = parseInt(valParts[1], 10);
                         break;
                     case 'orig':
                         if (!currentItem.sourceSize) currentItem.sourceSize = {};
-                        currentItem.sourceSize.w = parseInt(valParts[0]);
-                        currentItem.sourceSize.h = parseInt(valParts[1]);
+                        currentItem.sourceSize.w = parseInt(valParts[0], 10);
+                        currentItem.sourceSize.h = parseInt(valParts[1], 10);
                         break;
                     case 'offset':
                         if (!currentItem.offset) currentItem.offset = {};
-                        currentItem.offset.x = parseInt(valParts[0]);
-                        currentItem.offset.y = parseInt(valParts[1]);
+                        currentItem.offset.x = parseInt(valParts[0], 10);
+                        currentItem.offset.y = parseInt(valParts[1], 10);
                         break;
                 }
             }

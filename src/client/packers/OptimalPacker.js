@@ -26,7 +26,7 @@ class OptimalPacker extends Packer {
             case METHOD.Automatic:
                 return { name: 'Automatic', description: '' };
             default:
-                throw Error('Unknown method ' + id);
+                throw Error(`Unknown method ${id}`);
         }
     }
 }

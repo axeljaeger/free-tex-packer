@@ -3,7 +3,6 @@ const METHOD = {
 };
 
 class Packer {
-    constructor() {}
 
     pack() {
         throw Error('Abstarct method. Override it.');

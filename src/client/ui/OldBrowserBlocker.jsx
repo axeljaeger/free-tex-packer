@@ -3,9 +3,6 @@ import React from 'react';
 import I18 from '../utils/I18';
 
 class OldBrowserBlocker extends React.Component {
-    constructor(props) {
-        super(props);
-    }
 
     render() {
         let ok = true;

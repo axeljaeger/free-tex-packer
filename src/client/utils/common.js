@@ -15,8 +15,8 @@ function smartSortImages(f1, f2) {
         if (t1.length > 1) t1.pop();
         if (t2.length > 1) t2.pop();
 
-        n1 = parseInt(t1.join('.'));
-        n2 = parseInt(t2.join('.'));
+        n1 = parseInt(t1.join('.'), 10);
+        n2 = parseInt(t2.join('.'), 10);
 
         if (!isNaN(n1) && !isNaN(n2)) {
             if (n1 === n2) return 0;
