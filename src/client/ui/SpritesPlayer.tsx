@@ -2,7 +2,7 @@ import { smartSortImages } from '@free-tex-packer/core';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import type { PackedRect, Sheet } from '../packer';
-import { context2d, createCanvas } from '../utils/canvas';
+import { context2d, createCanvas, drawSprite } from '../utils/canvas';
 import I18 from '../utils/I18';
 import type { TextureBack } from './viewControls';
 
@@ -13,37 +13,8 @@ interface Frame {
 
 /** Draws one sprite, rotated back if needed, centered in the player. */
 function drawFrame(ctx: CanvasRenderingContext2D, buffer: HTMLCanvasElement, frame: Frame): void {
-    const { config, sheet } = frame;
-    const { frame: rect, spriteSourceSize: source, sourceSize } = config;
-
-    buffer.width = sourceSize.w;
-    buffer.height = sourceSize.h;
-    const bufferCtx = context2d(buffer);
-    bufferCtx.clearRect(0, 0, sourceSize.w, sourceSize.h);
-
-    if (config.rotated) {
-        bufferCtx.save();
-        bufferCtx.translate(source.x + source.w / 2, source.y + source.h / 2);
-        bufferCtx.rotate(-Math.PI / 2);
-        bufferCtx.drawImage(sheet, rect.x, rect.y, rect.h, rect.w, -source.h / 2, -source.w / 2, source.h, source.w);
-        bufferCtx.restore();
-    } else {
-        bufferCtx.drawImage(sheet, rect.x, rect.y, rect.w, rect.h, source.x, source.y, source.w, source.h);
-    }
-
-    const x = ctx.canvas.width / 2;
-    const y = ctx.canvas.height / 2;
-    ctx.drawImage(
-        buffer,
-        0,
-        0,
-        sourceSize.w,
-        sourceSize.h,
-        x - sourceSize.w / 2,
-        y - sourceSize.h / 2,
-        sourceSize.w,
-        sourceSize.h,
-    );
+    drawSprite(buffer, frame.sheet, frame.config);
+    ctx.drawImage(buffer, (ctx.canvas.width - buffer.width) / 2, (ctx.canvas.height - buffer.height) / 2);
 }
 
 interface SpritesPlayerProps {
