@@ -36,7 +36,7 @@ The production artifact is written to `dist/web` and uses relative asset URLs, s
 npm run lint        # Biome: lint + formatting (npm run format fixes formatting)
 npm run typecheck   # TypeScript, strict
 npm test            # Vitest
-npm run test:coverage  # Vitest with coverage; fails below 70 % in packages/core
+npm run test:coverage  # Vitest with coverage; fails below 70 % (core and src/client logic)
 npm run check       # all of the above plus the build
 npm run e2e         # Playwright smoke test against the production build (run npm run build first)
 ```

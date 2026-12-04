@@ -61,7 +61,7 @@ export const useAppStore = create<AppState>()(() => ({
 
 const { getState, setState } = useAppStore;
 
-/** Sorts images by path, with numbers in natural order (walk_2 before walk_10). */
+/** Sorts images by path; numeric file names in one folder in number order (run/2.png before run/10.png). */
 export function sortImages(images: ImageMap): Record<string, LoadedImage> {
     const sorted: Record<string, LoadedImage> = {};
     for (const name of Object.keys(images).sort(smartSortImages)) {
