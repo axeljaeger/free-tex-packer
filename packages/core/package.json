@@ -16,6 +16,6 @@
         "plist": "5.0.0"
     },
     "devDependencies": {
-        "@types/mustache": "^4.2.6"
+        "@types/mustache": "4.2.6"
     }
 }
