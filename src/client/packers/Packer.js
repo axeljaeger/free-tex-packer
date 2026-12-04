@@ -1,19 +1,16 @@
 const METHOD = {
-    Default: "Default"
+    Default: 'Default',
 };
 
 class Packer {
-
-    constructor() {
-    }
+    constructor() {}
 
     pack() {
-        throw Error("Abstarct method. Override it.");
+        throw Error('Abstarct method. Override it.');
     }
 
-
     static get type() {
-        return "Default";
+        return 'Default';
     }
 
     static get methods() {
@@ -21,7 +18,7 @@ class Packer {
     }
 
     static getMethodProps() {
-        return {name: "Default", description: "Default placement"};
+        return { name: 'Default', description: 'Default placement' };
     }
 }
 

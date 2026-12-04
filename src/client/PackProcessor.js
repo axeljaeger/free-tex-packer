@@ -7,9 +7,7 @@ import TextureRenderer from './utils/TextureRenderer';
 import I18 from './utils/I18';
 
 class PackProcessor {
-
     static detectIdentical(rects) {
-
         let identical = [];
 
         for (let i = 0; i < rects.length; i++) {
@@ -29,8 +27,8 @@ class PackProcessor {
 
         return {
             rects: rects,
-            identical: identical
-        }
+            identical: identical,
+        };
     }
 
     static applyIdentical(rects, identical) {
@@ -67,14 +65,15 @@ class PackProcessor {
     }
 
     static pack(images = {}, options = {}, onComplete = null, onError = null) {
-
         let rects = [];
 
         let padding = options.padding || 0;
         let extrude = options.extrude || 0;
 
-        let maxWidth = 0, maxHeight = 0;
-        let minWidth = 0, minHeight = 0;
+        let maxWidth = 0,
+            maxHeight = 0;
+        let minWidth = 0,
+            minHeight = 0;
 
         let alphaThreshold = options.alphaThreshold || 0;
         if (alphaThreshold > 255) alphaThreshold = 255;
@@ -84,7 +83,7 @@ class PackProcessor {
         for (let key of names) {
             let img = images[key];
 
-            let name = key.split(".")[0];
+            let name = key.split('.')[0];
 
             maxWidth += img.width;
             maxHeight += img.height;
@@ -100,7 +99,7 @@ class PackProcessor {
                 sourceSize: { w: img.width, h: img.height },
                 name: name,
                 file: key,
-                image: img
+                image: img,
             });
         }
 
@@ -125,9 +124,10 @@ class PackProcessor {
         }
 
         if (width < minWidth || height < minHeight) {
-            if (onError) onError({
-                description: I18.f("INVALID_SIZE_ERROR", minWidth, minHeight)
-            });
+            if (onError)
+                onError({
+                    description: I18.f('INVALID_SIZE_ERROR', minWidth, minHeight),
+                });
             return;
         }
 
@@ -156,7 +156,11 @@ class PackProcessor {
                     for (let method in packerClass.methods) {
                         methods.push({ packerClass, packerMethod: packerClass.methods[method], allowRotation: false });
                         if (options.allowRotation) {
-                            methods.push({ packerClass, packerMethod: packerClass.methods[method], allowRotation: true });
+                            methods.push({
+                                packerClass,
+                                packerMethod: packerClass.methods[method],
+                                allowRotation: true,
+                            });
                         }
                     }
                 }
@@ -166,7 +170,10 @@ class PackProcessor {
 
         let packerClass = options.packer || MaxRectsBinPack;
         let packerMethod = options.packerMethod || MaxRectsBinPack.methods.BestShortSideFit;
-        let packerCombos = (packerClass === OptimalPacker) ? getAllPackers() : [{ packerClass, packerMethod, allowRotation: options.allowRotation }];
+        let packerCombos =
+            packerClass === OptimalPacker
+                ? getAllPackers()
+                : [{ packerClass, packerMethod, allowRotation: options.allowRotation }];
 
         let optimalRes;
         let optimalSheets = Infinity;
@@ -182,23 +189,29 @@ class PackProcessor {
             let sheetArea = 0;
 
             // duplicate rects if more than 1 combo since the array is mutated in pack()
-            let _rects = packerCombos.length > 1 ? rects.map(rect => {
-                return Object.assign({}, rect, {
-                    frame: Object.assign({}, rect.frame),
-                    spriteSourceSize: Object.assign({}, rect.spriteSourceSize),
-                    sourceSize: Object.assign({}, rect.sourceSize)
-                });
-            }) : rects;
+            let _rects =
+                packerCombos.length > 1
+                    ? rects.map((rect) => {
+                          return Object.assign({}, rect, {
+                              frame: Object.assign({}, rect.frame),
+                              spriteSourceSize: Object.assign({}, rect.spriteSourceSize),
+                              sourceSize: Object.assign({}, rect.sourceSize),
+                          });
+                      })
+                    : rects;
 
             // duplicate identical if more than 1 combo and fix references to point to the
             //  cloned rects since the array is mutated in applyIdentical()
-            let _identical = packerCombos.length > 1 ? identical.map(rect => {
-                for (let rect2 of _rects) {
-                    if (rect.identical.image._base64 == rect2.image._base64) {
-                        return Object.assign({}, rect, { identical: rect2 });
-                    }
-                }
-            }) : identical;
+            let _identical =
+                packerCombos.length > 1
+                    ? identical.map((rect) => {
+                          for (let rect2 of _rects) {
+                              if (rect.identical.image._base64 == rect2.image._base64) {
+                                  return Object.assign({}, rect, { identical: rect2 });
+                              }
+                          }
+                      })
+                    : identical;
 
             while (_rects.length) {
                 let packer = new combo.packerClass(width, height, combo.allowRotation);

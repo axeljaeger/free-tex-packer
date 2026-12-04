@@ -10,15 +10,15 @@ export default defineConfig({
     publicDir: 'src/client/resources',
     plugins: [react()],
     define: {
-        PLATFORM: JSON.stringify('web')
+        PLATFORM: JSON.stringify('web'),
     },
     resolve: {
         alias: {
-            platform: path.resolve(rootDir, 'src/client/platform/web')
-        }
+            platform: path.resolve(rootDir, 'src/client/platform/web'),
+        },
     },
     build: {
         outDir: 'dist/web',
-        emptyOutDir: true
-    }
+        emptyOutDir: true,
+    },
 });

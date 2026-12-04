@@ -47,6 +47,7 @@ Pushes to `master` run `.github/workflows/deploy-pages.yml`. The workflow instal
 The Electron application remains on its original Electron 4 toolchain under `electron/`. It needs a separate security-focused upgrade before it should be packaged again.
 
 # Custom templates
+
 Free texture packer uses [mustache](http://mustache.github.io/) template engine.
 
 There are 3 objects passed to template:
@@ -54,7 +55,7 @@ There are 3 objects passed to template:
 **rects** (Array) list of sprites for export
 
 | prop             | type    | description                     |
-| ---              | ---     | ---                             |
+| ---------------- | ------- | ------------------------------- |
 | name             | String  | sprite name                     |
 | frame            | Object  | frame info (x, y, w, h, hw, hh) |
 | rotated          | Boolean | sprite rotation flag            |
@@ -66,27 +67,28 @@ There are 3 objects passed to template:
 
 **config** (Object) current export config
 
-| prop           | type    | description                        |
-| ---            | ---     | ---                                |
-| imageWidth     | Number  | texture width                      |
-| imageHeight    | Number  | texture height                     |
-| scale          | Number  | texture scale                      |
-| format         | String  | texture format                     |
-| imageName      | String  | texture name                       |
-| imageFile      | String  | texture file (name with extension) |
-| base64Export   | Boolean | base64 export flag                 |
-| base64Prefix   | String  | prefix for base64 string           |
-| imageData      | String  | base64 image data                  |
+| prop         | type    | description                        |
+| ------------ | ------- | ---------------------------------- |
+| imageWidth   | Number  | texture width                      |
+| imageHeight  | Number  | texture height                     |
+| scale        | Number  | texture scale                      |
+| format       | String  | texture format                     |
+| imageName    | String  | texture name                       |
+| imageFile    | String  | texture file (name with extension) |
+| base64Export | Boolean | base64 export flag                 |
+| base64Prefix | String  | prefix for base64 string           |
+| imageData    | String  | base64 image data                  |
 
 **appInfo** (Object) application info
 
-| prop           | type    | description          |
-| ---            | ---     | ---                  |
-| displayName    | String  | App name             |
-| version        | String  | App version          |
-| url            | String  | App url              |
+| prop        | type   | description |
+| ----------- | ------ | ----------- |
+| displayName | String | App name    |
+| version     | String | App version |
+| url         | String | App url     |
 
 **Example:**
+
 ```
 {
   "frames": {

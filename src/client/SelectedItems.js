@@ -12,14 +12,14 @@ class SelectedItemsPool extends EventEmitter {
     }
 
     add(item) {
-        if(this.exists(item)) return;
+        if (this.exists(item)) return;
         this.pool.push(item);
         this.emitChanges();
     }
 
     remove(item) {
         let ix = this.pool.indexOf(item);
-        if(ix >= 0) {
+        if (ix >= 0) {
             this.pool.splice(ix, 1);
             this.emitChanges();
         }
@@ -36,7 +36,7 @@ class SelectedItemsPool extends EventEmitter {
     }
 
     emitChanges() {
-        this.emit("changed", this.pool);
+        this.emit('changed', this.pool);
     }
 }
 

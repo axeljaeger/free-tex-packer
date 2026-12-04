@@ -9,7 +9,6 @@ import Downloader from 'platform/Downloader';
 let INSTANCE = null;
 
 class APP {
-
     constructor() {
         INSTANCE = this;
 
@@ -50,8 +49,7 @@ class APP {
         if (keys.length > 0) {
             Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
             setTimeout(() => this.doPack(), 0);
-        }
-        else {
+        } else {
             this.doPack();
         }
     }
@@ -69,7 +67,7 @@ class APP {
             this.packResult.push({
                 data: data,
                 buffer: renderer.buffer,
-                renderer: renderer
+                renderer: renderer,
             });
         }
 
@@ -84,7 +82,7 @@ class APP {
 
     startExport() {
         if (!this.packResult || !this.packResult.length) {
-            Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f("NO_IMAGES_ERROR"));
+            Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('NO_IMAGES_ERROR'));
             return;
         }
 
@@ -102,24 +100,25 @@ class APP {
 
         let ix = 0;
         for (let item of this.packResult) {
-
-            let fName = textureName + (this.packResult.length > 1 ? "-" + ix : "");
+            let fName = textureName + (this.packResult.length > 1 ? '-' + ix : '');
 
             let buffer = item.renderer.scale(this.packOptions.scale);
 
-            let imageData = filter.apply(buffer).toDataURL(this.packOptions.textureFormat === "png" ? "image/png" : "image/jpeg");
-            let parts = imageData.split(",");
+            let imageData = filter
+                .apply(buffer)
+                .toDataURL(this.packOptions.textureFormat === 'png' ? 'image/png' : 'image/jpeg');
+            let parts = imageData.split(',');
             parts.shift();
-            imageData = parts.join(",");
+            imageData = parts.join(',');
 
             files.push({
                 name: `${fName}.${this.packOptions.textureFormat}`,
                 content: imageData,
-                base64: true
+                base64: true,
             });
 
             //TODO: move to options
-            let pixelFormat = this.packOptions.textureFormat === "png" ? "RGBA8888" : "RGB888";
+            let pixelFormat = this.packOptions.textureFormat === 'png' ? 'RGBA8888' : 'RGB888';
 
             let options = {
                 imageName: `${fName}`,
@@ -133,18 +132,17 @@ class APP {
                 prependFolderName: this.packOptions.prependFolderName,
                 base64Export: this.packOptions.base64Export,
                 scale: this.packOptions.scale,
-                trimMode: this.packOptions.trimMode
+                trimMode: this.packOptions.trimMode,
             };
 
             try {
                 files.push({
-                    name: fName + "." + this.packOptions.exporter.fileExt,
-                    content: await startExporter(exporter, item.data, options)
+                    name: fName + '.' + this.packOptions.exporter.fileExt,
+                    content: await startExporter(exporter, item.data, options),
                 });
-            }
-            catch (e) {
+            } catch (e) {
                 Observer.emit(GLOBAL_EVENT.HIDE_SHADER);
-                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f("EXPORTER_ERROR", e));
+                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('EXPORTER_ERROR', e));
                 return;
             }
 

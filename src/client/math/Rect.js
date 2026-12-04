@@ -1,5 +1,5 @@
 class Rect {
-    constructor(x=0, y=0, width=0, height=0) {
+    constructor(x = 0, y = 0, width = 0, height = 0) {
         this.x = x;
         this.y = y;
         this.width = width;
@@ -15,7 +15,7 @@ class Rect {
     }
 
     static hitTest(a, b) {
-        return a.x >= b.x && a.y >= b.y && a.x+a.width <= b.x+b.width && a.y+a.height <= b.y+b.height;
+        return a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
     }
 }
 

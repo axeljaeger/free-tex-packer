@@ -6,8 +6,7 @@ class XML extends Splitter {
             const atlas = new DOMParser().parseFromString(data, 'application/xml');
             const root = atlas.documentElement;
             cb(root.nodeName === 'TextureAtlas' && root.querySelector('sprite') !== null);
-        }
-        catch (e) {
+        } catch (e) {
             cb(false);
         }
     }
@@ -37,25 +36,23 @@ class XML extends Splitter {
                         x: item.x,
                         y: item.y,
                         w: item.w,
-                        h: item.h
+                        h: item.h,
                     },
                     spriteSourceSize: {
                         x: item.oX,
                         y: item.oY,
                         w: item.w,
-                        h: item.h
+                        h: item.h,
                     },
                     sourceSize: {
                         w: item.oW,
-                        h: item.oH
+                        h: item.oH,
                     },
                     rotated: item.r === 'y',
-                    trimmed: trimmed
+                    trimmed: trimmed,
                 });
             }
-        }
-        catch (e) {
-        }
+        } catch (e) {}
 
         cb(res);
     }

@@ -5,8 +5,7 @@ class JsonArray extends Splitter {
         try {
             let json = JSON.parse(data);
             cb(json && json.frames && Array.isArray(json.frames));
-        }
-        catch(e) {
+        } catch (e) {
             cb(false);
         }
     }
@@ -17,13 +16,11 @@ class JsonArray extends Splitter {
         try {
             let json = JSON.parse(data);
 
-            for(let item of json.frames) {
+            for (let item of json.frames) {
                 item.name = Splitter.fixFileName(item.filename);
                 res.push(item);
             }
-        }
-        catch(e) {
-        }
+        } catch (e) {}
 
         cb(res);
     }
