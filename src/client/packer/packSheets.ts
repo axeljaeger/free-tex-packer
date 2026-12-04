@@ -76,6 +76,25 @@ export function effectivePackOptions(options: PackOptions): EffectivePackOptions
     };
 }
 
+/**
+ * A render context that draws each sprite with its bitmap: the core renderer
+ * passes the sprite itself as the image.
+ */
+export function bitmapRenderContext<TSprite>(
+    ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
+    bitmapOf: (sprite: TSprite) => CanvasImageSource,
+): RenderContext<TSprite> {
+    return {
+        save: () => ctx.save(),
+        restore: () => ctx.restore(),
+        translate: (x, y) => ctx.translate(x, y),
+        rotate: (angle) => ctx.rotate(angle),
+        clearRect: (x, y, w, h) => ctx.clearRect(x, y, w, h),
+        drawImage: (sprite, sx, sy, sw, sh, dx, dy, dw, dh) =>
+            ctx.drawImage(bitmapOf(sprite), sx, sy, sw, sh, dx, dy, dw, dh),
+    };
+}
+
 /** What packing needs from the place it runs in: the page, or a worker with OffscreenCanvas. */
 export interface PackEnvironment<TImage, TCanvas> {
     readPixels(image: TImage): PixelBuffer;

@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { expect, type Page, test } from '@playwright/test';
@@ -197,4 +197,25 @@ test('the sheet splitter shows the grid size only for the grid format', async ({
     await format.selectOption('JSON (hash)');
     await expect(width).toHaveCount(0);
     await expect(dialog.getByLabel('Hold trim:')).toBeChecked();
+});
+
+test('the custom format has a labelled edit button that opens its template', async ({ page }) => {
+    const edit = page.getByRole('button', { name: 'Edit custom format' });
+    await expect(edit).toBeHidden();
+    await page.getByRole('combobox', { name: 'Format:', exact: true }).selectOption('custom');
+    await edit.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('skips a file that is not a valid image and loads the others', async ({ page }, testInfo) => {
+    const errors = collectErrors(page);
+    const broken = testInfo.outputPath('broken.png');
+    await writeFile(broken, 'not a png');
+    await page.getByLabel('Add images').setInputFiles([path.join(fixtures, 'block.png'), broken]);
+    await expect(page.getByRole('treeitem')).toHaveCount(1);
+    await expect(page.getByRole('treeitem')).toContainText('block.png');
+    await expect(page.locator('.texture-view canvas')).toHaveCount(1);
+    expect(errors).toEqual([]);
 });

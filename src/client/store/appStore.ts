@@ -19,13 +19,6 @@ export interface Message {
     buttons: readonly MessageButton[];
 }
 
-/** A release the desktop app offers to install. */
-export interface UpdateInfo {
-    releaseName: string;
-    /** HTML from the release on GitHub. */
-    releaseNotes: string;
-}
-
 export type Dialog = 'about' | 'editCustomExporter' | 'sheetSplitter';
 
 export interface PreviewState {
@@ -47,8 +40,6 @@ export interface AppState {
     shader: { visible: boolean; text: string | null };
     message: Message | null;
     dialogs: Readonly<Record<Dialog, boolean>>;
-    updater: UpdateInfo | null;
-    downloadProgress: number;
     preview: PreviewState;
 }
 
@@ -65,14 +56,12 @@ export const useAppStore = create<AppState>()(() => ({
     shader: { visible: false, text: null },
     message: null,
     dialogs: { about: false, editCustomExporter: false, sheetSplitter: false },
-    updater: null,
-    downloadProgress: 0,
     preview: { enabled: false, canvases: null, info: '' },
 }));
 
 const { getState, setState } = useAppStore;
 
-/** Sorts images by path, with numbers in natural order (walk_2 before walk_10). */
+/** Sorts images by path; numeric file names in one folder in number order (run/2.png before run/10.png). */
 export function sortImages(images: ImageMap): Record<string, LoadedImage> {
     const sorted: Record<string, LoadedImage> = {};
     for (const name of Object.keys(images).sort(smartSortImages)) {
@@ -82,9 +71,19 @@ export function sortImages(images: ImageMap): Record<string, LoadedImage> {
     return sorted;
 }
 
+/** Frees the thumbnail URLs of images that are no longer in the list. */
+function releaseRemoved(previous: ImageMap, next: ImageMap): void {
+    const kept = new Set(Object.values(next));
+    for (const image of Object.values(previous)) {
+        if (!kept.has(image)) URL.revokeObjectURL(image.url);
+    }
+}
+
 function setImages(images: ImageMap): void {
     const paths = Object.keys(images);
+    const previous = getState().images;
     setState((state) => ({ images, selection: pruneSelection(paths, state.selection) }));
+    releaseRemoved(previous, images);
 }
 
 // Images
@@ -103,7 +102,7 @@ export function removeSelectedImages(): void {
 }
 
 export function clearImages(): void {
-    setState({ images: {}, selection: EMPTY_SELECTION });
+    setImages({});
 }
 
 export function selectImage(event: SelectEvent): void {
@@ -124,13 +123,13 @@ export function clearSelection(): void {
 export function setPackOptions(changes: Partial<PackOptions>): void {
     const packOptions = applyPackOptionsDefaults({ ...getState().packOptions, ...changes });
     setState({ packOptions });
-    if (PLATFORM === 'web') savePackOptions();
+    savePackOptions();
 }
 
 /** Replaces all pack options, for example from a project file. */
 export function replacePackOptions(data: unknown): void {
     setState({ packOptions: applyPackOptionsDefaults(data) });
-    if (PLATFORM === 'web') savePackOptions();
+    savePackOptions();
 }
 
 export function savePackOptions(): void {
@@ -163,12 +162,4 @@ export function openDialog(dialog: Dialog): void {
 
 export function closeDialog(dialog: Dialog): void {
     setState((state) => ({ dialogs: { ...state.dialogs, [dialog]: false } }));
-}
-
-export function showUpdater(info: UpdateInfo | null): void {
-    setState({ updater: info, downloadProgress: 0 });
-}
-
-export function setDownloadProgress(downloadProgress: number): void {
-    setState({ downloadProgress });
 }

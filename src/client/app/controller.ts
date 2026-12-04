@@ -223,8 +223,7 @@ export async function startExport(): Promise<void> {
 // Language
 
 export async function setLocale(locale: string): Promise<void> {
-    I18.init(locale);
-    await I18.load();
+    await I18.load(locale);
     Storage.save(STORAGE_LANGUAGE_KEY, I18.currentLocale);
     Controller.updateLocale();
     setState({ locale: I18.currentLocale });

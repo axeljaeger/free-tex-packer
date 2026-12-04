@@ -11,7 +11,7 @@ let registered = false;
  * asked before the page reloads into it.
  */
 export function registerPwa(): void {
-    if (registered || PLATFORM !== 'web' || !('serviceWorker' in navigator)) return;
+    if (registered || !('serviceWorker' in navigator)) return;
     registered = true;
 
     const updateSW = registerSW({

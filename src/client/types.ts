@@ -5,8 +5,17 @@ export interface FsPath {
     folder: string;
 }
 
-/** An image the user added. The data URL identifies equal images for "detect identical". */
-export type LoadedImage = HTMLImageElement & { _base64: string; fsPath?: FsPath };
+/** An image the user added, decoded once. */
+export interface LoadedImage {
+    readonly bitmap: ImageBitmap;
+    readonly width: number;
+    readonly height: number;
+    /** A hash of the file; equal files have equal keys, for "detect identical". */
+    readonly key: string;
+    /** An object URL of the file, for the thumbnail in the images list. */
+    readonly url: string;
+    readonly fsPath?: FsPath;
+}
 
 /** Added images by path, such as `folder/hero.png`, in display order. */
 export type ImageMap = Readonly<Record<string, LoadedImage>>;

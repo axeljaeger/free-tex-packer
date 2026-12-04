@@ -1,26 +1,16 @@
 # Free texture packer
 
-![logo](https://raw.githubusercontent.com/odrick/free-tex-packer/master/electron/build/icons/96x96.png)
+![logo](src/client/resources/static/images/pwa/icon-192.png)
 
-#
+Free texture packer creates sprite sheets for your game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Sheets as PNG (optionally optimized with oxipng), JPEG, WebP, AVIF or KTX2 (Basis Universal, ETC1S or UASTC, optional mipmaps), all encoded locally with WebAssembly. Zip support. Split sheet tool. Works offline and can be installed as an app (PWA).
 
-Free texture packer creates sprite sheets for you game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Sheets as PNG (optionally optimized with oxipng), JPEG, WebP, AVIF or KTX2 (Basis Universal, ETC1S or UASTC, optional mipmaps), all encoded locally with WebAssembly. Zip support. Split sheet tool. Works offline and can be installed as an app (PWA).
-
-![screenshot](https://free-tex-packer.com/wp-content/uploads/2019/01/screenshot.png)
-
-Homepage: [https://free-tex-packer.com](https://free-tex-packer.com)
+![screenshot](docs/screenshot.png)
 
 Web version: [https://axeljaeger.github.io/free-tex-packer/](https://axeljaeger.github.io/free-tex-packer/)
 
 In Chrome or Edge, use **Install app** in the address bar to install the web version as a desktop app (PWA). It works offline afterwards and offers a reload when a new version is available.
 
-Gulp module: [https://github.com/odrick/gulp-free-tex-packer](https://github.com/odrick/gulp-free-tex-packer)
-
-Grunt plugin: [https://github.com/odrick/grunt-free-tex-packer](https://github.com/odrick/grunt-free-tex-packer)
-
-Webpack plugin: [https://github.com/odrick/webpack-free-tex-packer](https://github.com/odrick/webpack-free-tex-packer)
-
-CLI: [https://github.com/odrick/free-tex-packer-cli](https://github.com/odrick/free-tex-packer-cli)
+This is a modernized fork of [odrick/free-tex-packer](https://github.com/odrick/free-tex-packer) ([free-tex-packer.com](https://free-tex-packer.com)). The Gulp, Grunt and Webpack plugins and the CLI of the original project ([free-tex-packer-cli](https://github.com/odrick/free-tex-packer-cli) and its siblings) still use the original packer, not this code.
 
 ## Development
 
@@ -46,7 +36,7 @@ The production artifact is written to `dist/web` and uses relative asset URLs, s
 npm run lint        # Biome: lint + formatting (npm run format fixes formatting)
 npm run typecheck   # TypeScript, strict
 npm test            # Vitest
-npm run test:coverage  # Vitest with coverage; fails below 70 % in packages/core
+npm run test:coverage  # Vitest with coverage; fails below 70 % (core and src/client logic)
 npm run check       # all of the above plus the build
 npm run e2e         # Playwright smoke test against the production build (run npm run build first)
 ```
@@ -64,6 +54,7 @@ The repository is an npm workspace:
     - `app/controller.ts`: work outside React. It repacks when images or layout options change (`needsRepack` in `packer/packSheets.ts` lists those options), exports and renders the compression preview.
     - `packer/`: packing, trimming and rendering run in a web worker with OffscreenCanvas (`pack.worker.ts`). Each image goes to the worker once as an ImageBitmap; where the browser cannot render in a worker, the same `packSheets` runs on the main thread.
     - `encoder/`: the texture encoders in a second worker.
+    - `locales/`: the translations, one JSON file per language. `en.json` defines the keys (`I18.f` only accepts those) and fills what a translation lacks. Tests check that every key is used, that translations have no other keys and keep the `%s`/`%d` placeholders. A new language needs its file and an entry in `languages.json`.
     - `platform/`: what a shell provides (`types.ts`): dialogs, saving files, native menus. `platform/web` is the browser version; Vite's `platform` alias picks it.
 
 KTX2 needs block-aligned sheets, so with KTX2 selected the packer uses sheet sizes that are multiples of 4 px, a padding of at least 2 px (a 4 px gap, so no compression block holds two sprites) and, with mipmaps, power-of-two sizes. `applyTextureConstraints` in `packages/core/src/textures` does this; the encoder also pads a scaled sheet with transparent pixels when needed. The codec tests read every KTX2 file back with the Basis Universal transcoder that three.js ships.
@@ -74,15 +65,15 @@ Every exporter template has a snapshot test (`packages/core/src/exporters/__snap
 
 ### TypeScript
 
-Everything outside the frozen Electron code is strict TypeScript (`tsconfig.base.json`, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`). Biome runs its recommended rules plus the React hook rules, all as errors.
+Everything is strict TypeScript (`tsconfig.base.json`, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`). Biome runs its recommended rules plus the React hook rules, all as errors.
 
 ## Deployment
 
 Pushes to `main` run `.github/workflows/deploy-pages.yml`. The workflow installs from `package-lock.json`, builds the web app, and deploys `dist/web` with GitHub's Pages actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once before the first deployment.
 
-## Desktop app (deprecated)
+## Desktop app
 
-The Electron application under `electron/` and `src/client/platform/electron/` is frozen on its original Electron 4 toolchain and is no longer built or released. It is planned to be replaced by a Tauri app; until then the web app / PWA is the maintained version.
+The original Electron app (Electron 4) has been removed; it is in the Git history before the cleanup that removed it. A Tauri app is planned as its replacement. Until then the web app, installed as a PWA, is the desktop version. A desktop shell plugs in as another folder next to `src/client/platform/web`.
 
 # Custom templates
 
