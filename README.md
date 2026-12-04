@@ -57,7 +57,7 @@ The same checks run in `.github/workflows/ci.yml` on every pull request.
 
 ## Deployment
 
-Pushes to `master` run `.github/workflows/deploy-pages.yml`. The workflow installs from `package-lock.json`, builds the web app, and deploys `dist/web` with GitHub's Pages actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once before the first deployment.
+Pushes to `main` run `.github/workflows/deploy-pages.yml`. The workflow installs from `package-lock.json`, builds the web app, and deploys `dist/web` with GitHub's Pages actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once before the first deployment.
 
 ## Desktop app (deprecated)
 
