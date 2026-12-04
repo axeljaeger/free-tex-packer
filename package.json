@@ -56,7 +56,7 @@
         "build-web": "vite build",
         "preview": "vite preview --host 127.0.0.1 --port 4000",
         "test": "vitest run",
-        "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p packages/core && tsc -p packages/core/tsconfig.test.json",
+        "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p packages/core && tsc -p packages/core/tsconfig.test.json && tsc -p packages/codecs",
         "lint": "biome check .",
         "format": "biome format --write .",
         "check": "npm run lint && npm run typecheck && npm test && npm run build",
@@ -89,6 +89,7 @@
         "node": "^20.19.0 || >=22.12.0"
     },
     "dependencies": {
+        "@free-tex-packer/codecs": "0.0.0",
         "@free-tex-packer/core": "0.0.0",
         "eventemitter3": "5.0.4",
         "file-saver": "2.0.5",

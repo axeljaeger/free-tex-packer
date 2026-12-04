@@ -1,0 +1,24 @@
+{
+    "name": "@free-tex-packer/codecs",
+    "version": "0.0.0",
+    "private": true,
+    "description": "WebAssembly image encoders (PNG, oxipng, JPEG, WebP, AVIF, KTX2/Basis Universal) for @free-tex-packer/core. Runs in a page, a worker and Node.",
+    "license": "ISC",
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "dependencies": {
+        "@free-tex-packer/core": "0.0.0",
+        "@jsquash/avif": "2.1.1",
+        "@jsquash/jpeg": "1.6.0",
+        "@jsquash/oxipng": "2.3.0",
+        "@jsquash/png": "3.1.1",
+        "@jsquash/webp": "1.5.0",
+        "ktx2-encoder": "0.6.0"
+    },
+    "devDependencies": {
+        "ktx-parse": "2.0.0",
+        "three": "0.187.0"
+    }
+}
