@@ -7,13 +7,14 @@ import {
     splitters,
 } from '@free-tex-packer/core';
 import Downloader from 'platform/Downloader';
-import { type ChangeEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 import { closeDialog, hideShader, showMessage, showShader } from '../store/appStore';
 import type { LoadedImage, OutputFile } from '../types';
-import { context2d, createCanvas } from '../utils/canvas';
+import { context2d, createCanvas, drawSprite } from '../utils/canvas';
 import I18 from '../utils/I18';
 import { IMAGE_TYPES, loadLocalImages } from '../utils/imageLoaders';
+import { Checkbox, DraftInput, PropertyRow, Select, toNumber } from './fields';
 import {
     BackgroundPicker,
     ScaleSlider,
@@ -23,41 +24,10 @@ import {
     zoomStep,
 } from './viewControls';
 
-/** Cuts one sprite out of the sheet into `buffer`, restoring its rotation and, unless `holdTrim`, its margins. */
-function drawSprite(
-    buffer: HTMLCanvasElement,
-    texture: CanvasImageSource,
-    item: SplitFrame,
-    holdTrim: boolean,
-    inverseRotation: boolean,
-): void {
-    const trimmed = item.trimmed ? holdTrim : false;
-    buffer.width = trimmed ? item.spriteSourceSize.w : item.sourceSize.w;
-    buffer.height = trimmed ? item.spriteSourceSize.h : item.sourceSize.h;
-
-    const ctx = context2d(buffer);
-    ctx.clearRect(0, 0, buffer.width, buffer.height);
-    const { frame, spriteSourceSize: source } = item;
-
-    if (item.rotated) {
-        ctx.save();
-        ctx.translate(source.x + source.w / 2, source.y + source.h / 2);
-        ctx.rotate(inverseRotation ? Math.PI / 2 : -Math.PI / 2);
-        const dx = trimmed ? source.y - source.h / 2 : -source.h / 2;
-        const dy = trimmed ? -(source.x + source.w / 2) : -source.w / 2;
-        ctx.drawImage(texture, frame.x, frame.y, frame.h, frame.w, dx, dy, source.h, source.w);
-        ctx.restore();
-    } else {
-        const dx = trimmed ? 0 : source.x;
-        const dy = trimmed ? 0 : source.y;
-        ctx.drawImage(texture, frame.x, frame.y, frame.w, frame.h, dx, dy, source.w, source.h);
-    }
-}
-
 function splitToFiles(texture: LoadedImage, frames: readonly SplitFrame[], holdTrim: boolean, splitter: Splitter) {
     const buffer = createCanvas(0, 0);
     return frames.map((item): OutputFile => {
-        drawSprite(buffer, texture, item, holdTrim, splitter.inverseRotation);
+        drawSprite(buffer, texture, item, { keepTrim: holdTrim, inverseRotation: splitter.inverseRotation });
         const ext = item.name.split('.').pop()?.toLowerCase() || 'png';
         const name = item.name.includes('.') ? item.name : `${item.name}.${ext}`;
         const content =
@@ -86,21 +56,16 @@ function drawFrames(ctx: CanvasRenderingContext2D, frames: readonly SplitFrame[]
     }
 }
 
-function positive(value: string, fallback: number): number {
-    return Number(value) || fallback;
-}
-
 export default function SheetSplitter() {
     const [splitter, setSplitter] = useState<Splitter>(getDefaultSplitter);
     const [texture, setTexture] = useState<{ name: string; image: LoadedImage } | null>(null);
     const [data, setData] = useState<{ name: string; content: string } | null>(null);
-    const [grid, setGrid] = useState({ width: '64', height: '64', padding: '0' });
+    const [grid, setGrid] = useState({ width: 64, height: 64, padding: 0 });
     const [holdTrim, setHoldTrim] = useState(false);
     const [textureBack, setTextureBack] = useState<TextureBack>(TEXTURE_BACKS[0]);
     const [scale, setScale] = useState(1);
     const viewRef = useRef<HTMLCanvasElement>(null);
     const wrapperRef = useRef<HTMLDivElement>(null);
-    const id = useId();
 
     useCtrlWheelZoom(wrapperRef, (zoomIn) => setScale((value) => zoomStep(value, zoomIn)));
 
@@ -109,9 +74,9 @@ export default function SheetSplitter() {
         return splitter.split(data?.content ?? '', {
             textureWidth: texture.image.width,
             textureHeight: texture.image.height,
-            width: positive(grid.width, 32),
-            height: positive(grid.height, 32),
-            padding: positive(grid.padding, 0),
+            width: grid.width || 32,
+            height: grid.height || 32,
+            padding: grid.padding,
         });
     }, [texture, data, splitter, grid]);
 
@@ -163,22 +128,20 @@ export default function SheetSplitter() {
     const close = () => closeDialog('sheetSplitter');
     const isGrid = splitter.type === 'Grid';
 
-    const gridInput = (key: keyof typeof grid, label: string) =>
-        isGrid ? (
-            <tr>
-                <td>
-                    <label htmlFor={`${id}-${key}`}>{I18.f(label)}</label>
-                </td>
-                <td>
-                    <input
-                        id={`${id}-${key}`}
-                        type="number"
-                        value={grid[key]}
-                        onChange={(e) => setGrid({ ...grid, [key]: e.target.value })}
-                    />
-                </td>
-            </tr>
-        ) : null;
+    const gridInput = (key: keyof typeof grid, label: string) => (
+        <PropertyRow label={label} title="" hidden={!isGrid}>
+            {(fieldId) => (
+                <DraftInput
+                    id={fieldId}
+                    type="number"
+                    min={0}
+                    live
+                    value={grid[key]}
+                    onCommit={(v) => setGrid({ ...grid, [key]: toNumber(v, grid[key]) })}
+                />
+            )}
+        </PropertyRow>
+    );
 
     return (
         <div className="sheet-splitter-shader">
@@ -241,39 +204,19 @@ export default function SheetSplitter() {
                 <div className="sheet-splitter-controls">
                     <table>
                         <tbody>
-                            <tr>
-                                <td>
-                                    <label htmlFor={`${id}-format`}>{I18.f('FORMAT')}</label>
-                                </td>
-                                <td>
-                                    <select
-                                        id={`${id}-format`}
-                                        className="border-color-gray"
+                            <PropertyRow label="FORMAT" title="">
+                                {(fieldId) => (
+                                    <Select<string>
+                                        id={fieldId}
                                         value={splitter.type}
-                                        onChange={(e) => setSplitter(getSplitterByType(e.target.value) ?? splitter)}
-                                    >
-                                        {splitters.map((node) => (
-                                            <option key={`data-format-${node.type}`} value={node.type}>
-                                                {node.type}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <label htmlFor={`${id}-holdtrim`}>{I18.f('HOLD_TRIM')}</label>
-                                </td>
-                                <td>
-                                    <input
-                                        id={`${id}-holdtrim`}
-                                        type="checkbox"
-                                        className="border-color-gray"
-                                        checked={holdTrim}
-                                        onChange={(e) => setHoldTrim(e.target.checked)}
+                                        options={splitters.map((item) => [item.type, item.type] as const)}
+                                        onChange={(type) => setSplitter(getSplitterByType(type) ?? splitter)}
                                     />
-                                </td>
-                            </tr>
+                                )}
+                            </PropertyRow>
+                            <PropertyRow label="HOLD_TRIM" title="">
+                                {(fieldId) => <Checkbox id={fieldId} checked={holdTrim} onChange={setHoldTrim} />}
+                            </PropertyRow>
                             {gridInput('width', 'WIDTH')}
                             {gridInput('height', 'HEIGHT')}
                             {gridInput('padding', 'PADDING')}

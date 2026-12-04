@@ -1010,6 +1010,11 @@ html, body {
     font-size: 12px;
 }
 
+/* Property rows end in a cell for a button; the splitter has none. */
+.sheet-splitter-controls td:empty {
+    display: none;
+}
+
 .sheet-splitter-bottom {
     clear: both;
     text-align: center;

@@ -47,10 +47,10 @@ export function DraftInput({
     type?: 'text' | 'number';
     value: string | number;
     onCommit: (value: string) => void;
-    live?: boolean;
-    min?: number;
-    max?: number;
-    disabled?: boolean;
+    live?: boolean | undefined;
+    min?: number | undefined;
+    max?: number | undefined;
+    disabled?: boolean | undefined;
 }) {
     const [draft, setDraft] = useState(String(value));
 
@@ -96,7 +96,7 @@ export function Checkbox({
     id: string;
     checked: boolean;
     onChange: (checked: boolean) => void;
-    disabled?: boolean;
+    disabled?: boolean | undefined;
 }) {
     return (
         <input
@@ -122,7 +122,7 @@ export function Select<T extends string | number>({
     /** Values with their labels. */
     options: readonly (readonly [T, string])[];
     onChange: (value: T) => void;
-    disabled?: boolean;
+    disabled?: boolean | undefined;
 }) {
     return (
         <select

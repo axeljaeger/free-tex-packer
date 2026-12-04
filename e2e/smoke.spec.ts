@@ -158,3 +158,43 @@ test('repacks while the padding is typed', async ({ page }) => {
     await expect.poll(() => canvas.evaluate((element: HTMLCanvasElement) => element.width)).toBeGreaterThan(before);
     await expect(padding).toHaveValue('8');
 });
+
+test('pack options follow the format, ignore invalid numbers and survive a reload', async ({ page }) => {
+    const rotation = page.getByLabel('Allow rotation:');
+    await expect(rotation).toBeChecked();
+    // UIKit cannot rotate sprites: the option turns off and cannot be changed.
+    await page.getByRole('combobox', { name: 'Format:', exact: true }).selectOption('UIKit');
+    await expect(rotation).not.toBeChecked();
+    await expect(rotation).toBeDisabled();
+
+    await page.getByLabel('Detect identical:').uncheck();
+    const scale = page.getByRole('spinbutton', { name: 'Scale:' });
+    await scale.fill('0.5');
+    await scale.press('Enter');
+    // An empty entry keeps the stored value.
+    await scale.fill('');
+    await scale.blur();
+    await expect(scale).toHaveValue('0.5');
+
+    await page.reload();
+    await expect(page.getByRole('combobox', { name: 'Format:', exact: true })).toHaveValue('UIKit');
+    await expect(page.getByLabel('Detect identical:')).not.toBeChecked();
+    await expect(page.getByRole('spinbutton', { name: 'Scale:' })).toHaveValue('0.5');
+});
+
+test('the sheet splitter shows the grid size only for the grid format', async ({ page }) => {
+    await page.getByRole('button', { name: 'Split sheet' }).click();
+    const dialog = page.getByRole('dialog');
+    const format = dialog.getByLabel('Format:');
+    const width = dialog.getByLabel('Width:');
+
+    await format.selectOption('Grid');
+    await expect(width).toBeVisible();
+    await width.fill('16');
+    await expect(width).toHaveValue('16');
+    await dialog.getByLabel('Hold trim:').check();
+
+    await format.selectOption('JSON (hash)');
+    await expect(width).toHaveCount(0);
+    await expect(dialog.getByLabel('Hold trim:')).toBeChecked();
+});
