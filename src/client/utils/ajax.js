@@ -2,7 +2,7 @@ function createHTTPQuery(params) {
     let query = params || '';
     if (query && 'string' != typeof query) {
         query = [];
-        for (let key of Object.keys(params)) {
+        for (const key of Object.keys(params)) {
             query.push(`${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`);
         }
         query = query.join('&');
@@ -11,10 +11,10 @@ function createHTTPQuery(params) {
 }
 
 function createXMLHTTPRequest(url, callback = null, errorCallback = null, dataType = '') {
-    let xmlhttp = (window.XMLHttpRequest && new XMLHttpRequest()) || null;
+    const xmlhttp = (window.XMLHttpRequest && new XMLHttpRequest()) || null;
 
     if (xmlhttp) {
-        xmlhttp.onreadystatechange = function () {
+        xmlhttp.onreadystatechange = () => {
             if (xmlhttp.readyState == 4) {
                 let data = null,
                     status = 'success';
@@ -41,9 +41,9 @@ function createXMLHTTPRequest(url, callback = null, errorCallback = null, dataTy
 }
 
 function send(url, method = 'GET', params = '', callback = null, errorCallback = null, dataType = 'text') {
-    let xmlhttp = createXMLHTTPRequest(url, callback, errorCallback, dataType);
+    const xmlhttp = createXMLHTTPRequest(url, callback, errorCallback, dataType);
     if (xmlhttp) {
-        let query = createHTTPQuery(params);
+        const query = createHTTPQuery(params);
 
         if (method == 'GET' && query) url += '?' + query;
 

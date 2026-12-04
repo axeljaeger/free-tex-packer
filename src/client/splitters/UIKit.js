@@ -5,11 +5,11 @@ import * as plist from 'plist';
 class UIKit extends Splitter {
     static check(data, cb) {
         try {
-            let atlas = plist.parse(data);
+            const atlas = plist.parse(data);
 
             if (atlas && atlas.frames) {
-                let names = Object.keys(atlas.frames);
-                let frame = atlas.frames[names[0]];
+                const names = Object.keys(atlas.frames);
+                const frame = atlas.frames[names[0]];
 
                 if (!frame) {
                     cb(false);
@@ -35,16 +35,16 @@ class UIKit extends Splitter {
     }
 
     static split(data, options, cb) {
-        let res = [];
+        const res = [];
 
         try {
-            let atlas = plist.parse(data);
-            let names = Object.keys(atlas.frames);
+            const atlas = plist.parse(data);
+            const names = Object.keys(atlas.frames);
 
-            for (let name of names) {
-                let item = atlas.frames[name];
+            for (const name of names) {
+                const item = atlas.frames[name];
 
-                let trimmed = item.w < item.oW || item.h < item.oH;
+                const trimmed = item.w < item.oW || item.h < item.oH;
 
                 res.push({
                     name: Splitter.fixFileName(name),

@@ -14,8 +14,8 @@ class Base64ImagesLoader {
         this.onProgress = onProgress;
         this.onEnd = onEnd;
 
-        for (let item of data) {
-            let img = new Image();
+        for (const item of data) {
+            const img = new Image();
             img.src = item.url;
             img._base64 = item.url;
             img.fsPath = item.fsPath;
@@ -29,9 +29,9 @@ class Base64ImagesLoader {
     waitImages() {
         let ready = true;
         let loaded = 0;
-        let keys = Object.keys(this.loaded);
+        const keys = Object.keys(this.loaded);
 
-        for (let key of keys) {
+        for (const key of keys) {
             if (!this.loaded[key].complete) {
                 ready = false;
             } else {

@@ -18,7 +18,7 @@ class TextureView extends React.Component {
     }
 
     updateView() {
-        let view = ReactDOM.findDOMNode(this.refs.view);
+        const view = ReactDOM.findDOMNode(this.refs.view);
         if (view) {
             view.width = this.props.data.buffer.width;
             view.height = this.props.data.buffer.height;
@@ -26,7 +26,7 @@ class TextureView extends React.Component {
             view.style.width = Math.floor(view.width * this.props.scale) + 'px';
             view.style.height = Math.floor(view.height * this.props.scale) + 'px';
 
-            let ctx = view.getContext('2d');
+            const ctx = view.getContext('2d');
 
             ctx.clearRect(0, 0, view.width, view.height);
 
@@ -37,7 +37,7 @@ class TextureView extends React.Component {
             ctx.drawImage(this.props.data.buffer, 0, 0, view.width, view.height, 0, 0, view.width, view.height);
 
             if (this.props.displayOutline) {
-                for (let item of this.props.data.data) {
+                for (const item of this.props.data.data) {
                     if (!item.cloned) {
                         this.drawOutline(ctx, item);
                     }
@@ -46,12 +46,12 @@ class TextureView extends React.Component {
 
             ctx.globalAlpha = 1;
 
-            for (let item of this.props.data.data) {
+            for (const item of this.props.data.data) {
                 if (
                     this.props.selectedImages.indexOf(item.file) >= 0 ||
                     this.props.selectedImages.indexOf(item.originalFile) >= 0
                 ) {
-                    let frame = item.frame;
+                    const frame = item.frame;
 
                     let w = frame.w,
                         h = frame.h;
@@ -76,13 +76,13 @@ class TextureView extends React.Component {
                 }
             }
 
-            let back = ReactDOM.findDOMNode(this.refs.back);
+            const back = ReactDOM.findDOMNode(this.refs.back);
             back.className = 'texture-view ' + this.props.textureBack;
         }
     }
 
     drawOutline(ctx, item) {
-        let frame = item.frame;
+        const frame = item.frame;
         let w = frame.w,
             h = frame.h;
         if (item.rotated) {
@@ -105,12 +105,12 @@ class TextureView extends React.Component {
     onViewClick(e) {
         let selectedItem = null;
 
-        let canvas = ReactDOM.findDOMNode(this.refs.view);
-        let rect = canvas.getBoundingClientRect();
-        let x = (e.clientX - rect.left) / this.props.scale;
-        let y = (e.clientY - rect.top) / this.props.scale;
+        const canvas = ReactDOM.findDOMNode(this.refs.view);
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / this.props.scale;
+        const y = (e.clientY - rect.top) / this.props.scale;
 
-        for (let item of this.props.data.data) {
+        for (const item of this.props.data.data) {
             let w = item.frame.w;
             let h = item.frame.h;
             if (item.rotated) {
@@ -141,7 +141,7 @@ class TextureView extends React.Component {
     }
 
     selectCloned(selectedItem) {
-        for (let item of this.props.data.data) {
+        for (const item of this.props.data.data) {
             if (item.cloned && item.file === selectedItem.file) {
                 Observer.emit(GLOBAL_EVENT.IMAGE_ITEM_SELECTED, {
                     isFolder: false,

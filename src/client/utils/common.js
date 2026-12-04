@@ -5,8 +5,8 @@ function smartSortImages(f1, f2) {
     let n1 = t1.pop();
     let n2 = t2.pop();
 
-    let p1 = t1.join('/');
-    let p2 = t2.join('/');
+    const p1 = t1.join('/');
+    const p2 = t2.join('/');
 
     if (p1 === p2) {
         t1 = n1.split('.');

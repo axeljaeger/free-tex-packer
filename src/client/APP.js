@@ -44,7 +44,7 @@ class APP {
     }
 
     pack() {
-        let keys = Object.keys(this.images);
+        const keys = Object.keys(this.images);
 
         if (keys.length > 0) {
             Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
@@ -61,8 +61,8 @@ class APP {
     onPackComplete(res) {
         this.packResult = [];
 
-        for (let data of res) {
-            let renderer = new TextureRenderer(data, this.packOptions);
+        for (const data of res) {
+            const renderer = new TextureRenderer(data, this.packOptions);
 
             this.packResult.push({
                 data: data,
@@ -91,23 +91,23 @@ class APP {
     }
 
     async doExport() {
-        let exporter = this.packOptions.exporter;
-        let textureName = this.packOptions.textureName;
-        let filterClass = getFilterByType(this.packOptions.filter);
-        let filter = new filterClass();
+        const exporter = this.packOptions.exporter;
+        const textureName = this.packOptions.textureName;
+        const filterClass = getFilterByType(this.packOptions.filter);
+        const filter = new filterClass();
 
-        let files = [];
+        const files = [];
 
         let ix = 0;
-        for (let item of this.packResult) {
-            let fName = textureName + (this.packResult.length > 1 ? '-' + ix : '');
+        for (const item of this.packResult) {
+            const fName = textureName + (this.packResult.length > 1 ? '-' + ix : '');
 
-            let buffer = item.renderer.scale(this.packOptions.scale);
+            const buffer = item.renderer.scale(this.packOptions.scale);
 
             let imageData = filter
                 .apply(buffer)
                 .toDataURL(this.packOptions.textureFormat === 'png' ? 'image/png' : 'image/jpeg');
-            let parts = imageData.split(',');
+            const parts = imageData.split(',');
             parts.shift();
             imageData = parts.join(',');
 
@@ -118,9 +118,9 @@ class APP {
             });
 
             //TODO: move to options
-            let pixelFormat = this.packOptions.textureFormat === 'png' ? 'RGBA8888' : 'RGB888';
+            const pixelFormat = this.packOptions.textureFormat === 'png' ? 'RGBA8888' : 'RGB888';
 
-            let options = {
+            const options = {
                 imageName: `${fName}`,
                 imageFile: `${fName}.${this.packOptions.textureFormat}`,
                 imageData: imageData,

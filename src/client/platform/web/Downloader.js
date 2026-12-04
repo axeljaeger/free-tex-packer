@@ -3,13 +3,13 @@ import FileSaver from 'file-saver';
 
 class Downloader {
     static run(files, fileName) {
-        let zip = new JSZip();
+        const zip = new JSZip();
 
-        for (let file of files) {
+        for (const file of files) {
             zip.file(file.name, file.content, { base64: !!file.base64 });
         }
 
-        let ext = fileName.split('.').pop();
+        const ext = fileName.split('.').pop();
         if (ext !== 'zip') fileName = fileName + '.zip';
 
         zip.generateAsync({ type: 'blob' }).then((content) => {

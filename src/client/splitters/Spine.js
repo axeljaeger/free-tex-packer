@@ -2,7 +2,7 @@ import Splitter from './Splitter';
 
 class Spine extends Splitter {
     static check(data, cb) {
-        let lines = data.split('\n');
+        const lines = data.split('\n');
         if (lines[0] === undefined || String(lines[0]).trim() !== '') cb(false);
 
         if (String(lines[lines.length - 1]).trim() !== '') cb(false);
@@ -28,9 +28,9 @@ class Spine extends Splitter {
     }
 
     static split(data, options, cb) {
-        let res = [];
+        const res = [];
 
-        let lines = data.split('\n');
+        const lines = data.split('\n');
 
         let currentItem = null;
 
@@ -47,11 +47,11 @@ class Spine extends Splitter {
                 currentItem = { name: Splitter.fixFileName(line.trim()) };
             } else {
                 line = line.trim();
-                let parts = line.split(':');
-                let name = parts[0].trim();
-                let val = parts[1].trim();
+                const parts = line.split(':');
+                const name = parts[0].trim();
+                const val = parts[1].trim();
 
-                let valParts = val.split(',');
+                const valParts = val.split(',');
                 valParts[0] = valParts[0].trim();
 
                 if (valParts[1]) valParts[1] = valParts[1].trim();

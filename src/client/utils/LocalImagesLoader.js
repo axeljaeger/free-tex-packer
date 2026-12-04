@@ -29,11 +29,11 @@ class LocalImagesLoader {
             return;
         }
 
-        let types = ['image/png', 'image/jpg', 'image/jpeg', 'image/gif'];
-        let item = this.data.shift();
+        const types = ['image/png', 'image/jpg', 'image/jpeg', 'image/gif'];
+        const item = this.data.shift();
 
         if (types.indexOf(item.type) >= 0) {
-            let img = new Image();
+            const img = new Image();
 
             let path = '';
             let name = '';
@@ -52,7 +52,7 @@ class LocalImagesLoader {
                 folder: '',
             };
 
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = (e) => {
                 img.src = e.target.result;
                 img._base64 = e.target.result;
@@ -76,7 +76,7 @@ class LocalImagesLoader {
     waitImages() {
         let ready = true;
 
-        for (let key of Object.keys(this.loaded)) {
+        for (const key of Object.keys(this.loaded)) {
             if (!this.loaded[key].complete) {
                 ready = false;
                 break;

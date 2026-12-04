@@ -18,7 +18,7 @@ class SelectedItemsPool extends EventEmitter {
     }
 
     remove(item) {
-        let ix = this.pool.indexOf(item);
+        const ix = this.pool.indexOf(item);
         if (ix >= 0) {
             this.pool.splice(ix, 1);
             this.emitChanges();

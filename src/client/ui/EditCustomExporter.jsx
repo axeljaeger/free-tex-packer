@@ -21,12 +21,12 @@ class EditCustomExporter extends React.Component {
     }
 
     save() {
-        let exporter = getExporterByType('custom');
+        const exporter = getExporterByType('custom');
 
-        let content = ReactDOM.findDOMNode(this.refs.content).value;
-        let allowTrim = ReactDOM.findDOMNode(this.refs.allowTrim).checked;
-        let allowRotation = ReactDOM.findDOMNode(this.refs.allowRotation).checked;
-        let fileExt = ReactDOM.findDOMNode(this.refs.fileExt).value;
+        const content = ReactDOM.findDOMNode(this.refs.content).value;
+        const allowTrim = ReactDOM.findDOMNode(this.refs.allowTrim).checked;
+        const allowRotation = ReactDOM.findDOMNode(this.refs.allowRotation).checked;
+        const fileExt = ReactDOM.findDOMNode(this.refs.fileExt).value;
 
         try {
             mustache.parse(content);
@@ -45,13 +45,13 @@ class EditCustomExporter extends React.Component {
     }
 
     render() {
-        let exporter = getExporterByType('custom');
+        const exporter = getExporterByType('custom');
 
         return (
             <div className="edit-custom-exporter-shader">
                 <div className="edit-custom-exporter-content">
                     <div>
-                        <a href={appInfo.homepage} className="color-800" target="_blank">
+                        <a href={appInfo.homepage} className="color-800" target="_blank" rel="noopener">
                             {I18.f('DOCUMENTATION')}
                         </a>
                     </div>

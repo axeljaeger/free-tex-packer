@@ -5,7 +5,7 @@ import OptimalPacker from './OptimalPacker';
 const list = [MaxRectsBin, MaxRectsPacker, OptimalPacker];
 
 function getPackerByType(type) {
-    for (let item of list) {
+    for (const item of list) {
         if (item.type === type) {
             return item;
         }

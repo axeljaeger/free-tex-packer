@@ -53,7 +53,7 @@ class MainLayout extends React.Component {
     showMessage(content, buttons = null) {
         if (this.state.messageBox) return;
 
-        let box = <MessageBox content={content} buttons={buttons} closeCallback={this.closeMessage} />;
+        const box = <MessageBox content={content} buttons={buttons} closeCallback={this.closeMessage} />;
         this.setState({ messageBox: box });
     }
 
@@ -94,11 +94,11 @@ class MainLayout extends React.Component {
     }
 
     render() {
-        let shader = this.state.shader ? <ProcessingShader /> : null;
-        let about = this.state.about ? <About /> : null;
-        let editCustomExporter = this.state.editCustomExporter ? <EditCustomExporter /> : null;
-        let updater = this.state.updater ? <Updater data={this.state.updater} /> : null;
-        let sheetSplitter = this.state.sheetSplitter ? <SheetSplitter /> : null;
+        const shader = this.state.shader ? <ProcessingShader /> : null;
+        const about = this.state.about ? <About /> : null;
+        const editCustomExporter = this.state.editCustomExporter ? <EditCustomExporter /> : null;
+        const updater = this.state.updater ? <Updater data={this.state.updater} /> : null;
+        const sheetSplitter = this.state.sheetSplitter ? <SheetSplitter /> : null;
 
         return (
             <div className="main-wrapper">

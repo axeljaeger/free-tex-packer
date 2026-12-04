@@ -34,7 +34,7 @@ class Updater extends React.Component {
     }
 
     skip() {
-        let buttons = {
+        const buttons = {
             yes: { caption: I18.f('YES'), callback: this.doSkip },
             no: { caption: I18.f('NO') },
         };

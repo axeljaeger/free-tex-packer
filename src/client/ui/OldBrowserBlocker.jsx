@@ -17,7 +17,7 @@ class OldBrowserBlocker extends React.Component {
         if (!window.FileReader) ok = false;
 
         //check canvas
-        let canvas = document.createElement('canvas');
+        const canvas = document.createElement('canvas');
         if (!canvas.getContext) ok = false;
 
         //check ajax
@@ -35,22 +35,22 @@ class OldBrowserBlocker extends React.Component {
                         <br />
                         <br />
 
-                        <a href="https://www.google.ru/chrome/browser/" target="_blank" title="Google Chrome">
+                        <a href="https://www.google.ru/chrome/browser/" target="_blank" title="Google Chrome" rel="noopener">
                             <img src="static/images/browser/chrome.png" />
                         </a>
 
-                        <a href="https://www.mozilla.org/firefox/" target="_blank" title="Firefox">
+                        <a href="https://www.mozilla.org/firefox/" target="_blank" title="Firefox" rel="noopener">
                             <img src="static/images/browser/firefox.png" />
                         </a>
 
-                        <a href="https://www.opera.com/download" target="_blank" title="Google Chrome">
+                        <a href="https://www.opera.com/download" target="_blank" title="Google Chrome" rel="noopener">
                             <img src="static/images/browser/opera.png" />
                         </a>
 
                         <a
                             href="https://www.microsoft.com/windows/microsoft-edge"
                             target="_blank"
-                            title="Microsoft Edge"
+                            title="Microsoft Edge" rel="noopener"
                         >
                             <img src="static/images/browser/edge.png" />
                         </a>

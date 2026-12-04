@@ -53,9 +53,9 @@ class PackProperties extends React.Component {
     }
 
     loadCustomExporter() {
-        let data = Storage.load(STORAGE_CUSTOM_EXPORTER_KEY);
+        const data = Storage.load(STORAGE_CUSTOM_EXPORTER_KEY);
         if (data) {
-            let exporter = getExporterByType('custom');
+            const exporter = getExporterByType('custom');
             exporter.allowTrim = data.allowTrim;
             exporter.allowRotation = data.allowRotation;
             exporter.fileExt = data.fileExt;
@@ -94,9 +94,9 @@ class PackProperties extends React.Component {
         data.packer = getPackerByType(data.packer) ? data.packer : packers[0].type;
 
         let methodValid = false;
-        let packer = getPackerByType(data.packer);
-        let packerMethods = Object.keys(packer.methods);
-        for (let method of packerMethods) {
+        const packer = getPackerByType(data.packer);
+        const packerMethods = Object.keys(packer.methods);
+        for (const method of packerMethods) {
             if (method == data.packerMethod) {
                 methodValid = true;
                 break;
@@ -120,7 +120,7 @@ class PackProperties extends React.Component {
     }
 
     updatePackOptions() {
-        let data = {};
+        const data = {};
 
         data.textureName = ReactDOM.findDOMNode(this.refs.textureName).value;
         data.textureFormat = ReactDOM.findDOMNode(this.refs.textureFormat).value;
@@ -176,7 +176,7 @@ class PackProperties extends React.Component {
     }
 
     getPackOptions() {
-        let data = Object.assign({}, this.packOptions);
+        const data = Object.assign({}, this.packOptions);
         data.exporter = getExporterByType(data.exporter);
         data.packer = getPackerByType(data.packer);
         return data;
@@ -199,11 +199,11 @@ class PackProperties extends React.Component {
     }
 
     onExporterChanged() {
-        let exporter = getExporterByType(ReactDOM.findDOMNode(this.refs.exporter).value);
-        let allowTrimInput = ReactDOM.findDOMNode(this.refs.allowTrim);
-        let allowRotationInput = ReactDOM.findDOMNode(this.refs.allowRotation);
+        const exporter = getExporterByType(ReactDOM.findDOMNode(this.refs.exporter).value);
+        const allowTrimInput = ReactDOM.findDOMNode(this.refs.allowTrim);
+        const allowRotationInput = ReactDOM.findDOMNode(this.refs.allowRotation);
 
-        let doRefresh =
+        const doRefresh =
             allowTrimInput.checked !== exporter.allowTrim || allowRotationInput.checked !== exporter.allowRotation;
 
         allowTrimInput.checked = exporter.allowTrim;
@@ -216,7 +216,7 @@ class PackProperties extends React.Component {
     }
 
     updateEditCustomTemplateButton() {
-        let exporter = getExporterByType(ReactDOM.findDOMNode(this.refs.exporter).value);
+        const exporter = getExporterByType(ReactDOM.findDOMNode(this.refs.exporter).value);
         ReactDOM.findDOMNode(this.refs.editCustomFormat).style.visibility =
             exporter.type === 'custom' ? 'visible' : 'hidden';
     }
@@ -230,7 +230,7 @@ class PackProperties extends React.Component {
 
     forceUpdate(e) {
         if (e) {
-            let key = e.keyCode || e.which;
+            const key = e.keyCode || e.which;
             if (key === 13) this.onPropChanged();
         }
     }
@@ -244,7 +244,7 @@ class PackProperties extends React.Component {
     }
 
     selectSavePath() {
-        let dir = FileSystem.selectFolder();
+        const dir = FileSystem.selectFolder();
         if (dir) {
             ReactDOM.findDOMNode(this.refs.savePath).value = dir;
             this.onExporterPropChanged();
@@ -252,11 +252,11 @@ class PackProperties extends React.Component {
     }
 
     render() {
-        let exporter = getExporterByType(this.packOptions.exporter);
-        let allowRotation = this.packOptions.allowRotation && exporter.allowRotation;
-        let exporterRotationDisabled = exporter.allowRotation ? '' : 'disabled';
-        let allowTrim = this.packOptions.allowTrim && exporter.allowTrim;
-        let exporterTrimDisabled = exporter.allowTrim ? '' : 'disabled';
+        const exporter = getExporterByType(this.packOptions.exporter);
+        const allowRotation = this.packOptions.allowRotation && exporter.allowRotation;
+        const exporterRotationDisabled = exporter.allowRotation ? '' : 'disabled';
+        const allowTrim = this.packOptions.allowTrim && exporter.allowTrim;
+        const exporterTrimDisabled = exporter.allowTrim ? '' : 'disabled';
 
         return (
             <div className="props-list back-white">
@@ -633,16 +633,16 @@ class PackProperties extends React.Component {
 
 class PackerMethods extends React.Component {
     render() {
-        let packer = getPackerByType(this.props.packer);
+        const packer = getPackerByType(this.props.packer);
 
         if (!packer) {
             throw new Error('Unknown packer ' + this.props.packer);
         }
 
-        let items = [];
+        const items = [];
 
-        let methods = Object.keys(packer.methods);
-        for (let item of methods) {
+        const methods = Object.keys(packer.methods);
+        for (const item of methods) {
             items.push(
                 <option value={item} key={'packer-method-' + item}>
                     {item}

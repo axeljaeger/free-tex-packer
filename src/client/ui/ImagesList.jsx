@@ -57,24 +57,24 @@ class ImagesList extends React.Component {
 
     handleKeys(e) {
         if (e) {
-            let key = e.keyCode || e.which;
+            const key = e.keyCode || e.which;
             if (key === 65 && e.ctrlKey) this.selectAllImages();
         }
     }
 
     componentDidMount() {
-        let dropZone = ReactDOM.findDOMNode(this.refs.imagesTree);
+        const dropZone = ReactDOM.findDOMNode(this.refs.imagesTree);
         if (dropZone) {
             dropZone.ondrop = this.onFilesDrop;
 
             dropZone.ondragover = () => {
-                let help = ReactDOM.findDOMNode(this.refs.dropHelp);
+                const help = ReactDOM.findDOMNode(this.refs.dropHelp);
                 if (help) help.className = 'image-drop-help selected';
                 return false;
             };
 
             dropZone.ondragleave = () => {
-                let help = ReactDOM.findDOMNode(this.refs.dropHelp);
+                const help = ReactDOM.findDOMNode(this.refs.dropHelp);
                 if (help) help.className = 'image-drop-help';
                 return false;
             };
@@ -90,7 +90,7 @@ class ImagesList extends React.Component {
         e.preventDefault();
 
         if (e.dataTransfer.files.length) {
-            let loader = new LocalImagesLoader();
+            const loader = new LocalImagesLoader();
             loader.load(e.dataTransfer.files, null, (data) => this.loadImagesComplete(data));
         }
 
@@ -101,17 +101,17 @@ class ImagesList extends React.Component {
         if (e.target.files.length) {
             Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
 
-            let loader = new LocalImagesLoader();
+            const loader = new LocalImagesLoader();
             loader.load(e.target.files, null, (data) => this.loadImagesComplete(data));
         }
     }
 
     addZip(e) {
-        let file = e.target.files[0];
+        const file = e.target.files[0];
         if (file) {
             Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
 
-            let loader = new ZipLoader();
+            const loader = new ZipLoader();
             loader.load(file, null, (data) => this.loadImagesComplete(data));
         }
     }
@@ -128,12 +128,12 @@ class ImagesList extends React.Component {
 
     handleFsChanges(data) {
         let image = null;
-        let images = this.state.images;
+        const images = this.state.images;
         let imageKey = '';
 
-        let keys = Object.keys(images);
-        for (let key of keys) {
-            let item = images[key];
+        const keys = Object.keys(images);
+        for (const key of keys) {
+            const item = images[key];
             if (item.fsPath.path === data.path) {
                 image = item;
                 imageKey = key;
@@ -151,8 +151,8 @@ class ImagesList extends React.Component {
             let folder = '';
             let addPath = '';
 
-            for (let key of keys) {
-                let item = images[key];
+            for (const key of keys) {
+                const item = images[key];
 
                 if (item.fsPath.folder && data.path.substr(0, item.fsPath.folder.length) === item.fsPath.folder) {
                     folder = item.fsPath.folder;
@@ -179,12 +179,12 @@ class ImagesList extends React.Component {
             ReactDOM.findDOMNode(this.refs.addZipInput).value = '';
         }
 
-        let names = Object.keys(data);
+        const names = Object.keys(data);
 
         if (names.length) {
             let images = this.state.images;
 
-            for (let name of names) {
+            for (const name of names) {
                 images[name] = data[name];
             }
 
@@ -196,12 +196,12 @@ class ImagesList extends React.Component {
     }
 
     sortImages(images) {
-        let names = Object.keys(images);
+        const names = Object.keys(images);
         names.sort(smartSortImages);
 
-        let sorted = {};
+        const sorted = {};
 
-        for (let name of names) {
+        for (const name of names) {
             sorted[name] = images[name];
         }
 
@@ -209,9 +209,9 @@ class ImagesList extends React.Component {
     }
 
     clear() {
-        let keys = Object.keys(this.state.images);
+        const keys = Object.keys(this.state.images);
         if (keys.length) {
-            let buttons = {
+            const buttons = {
                 yes: { caption: I18.f('YES'), callback: this.doClear },
                 no: { caption: I18.f('NO') },
             };
@@ -227,8 +227,8 @@ class ImagesList extends React.Component {
     }
 
     selectAllImages() {
-        let images = this.state.images;
-        for (let key in images) {
+        const images = this.state.images;
+        for (const key in images) {
             images[key].selected = true;
         }
 
@@ -237,15 +237,15 @@ class ImagesList extends React.Component {
     }
 
     removeImagesSelect() {
-        let images = this.state.images;
-        for (let key in images) {
+        const images = this.state.images;
+        for (const key in images) {
             images[key].selected = false;
         }
     }
 
     getCurrentImage() {
-        let images = this.state.images;
-        for (let key in images) {
+        const images = this.state.images;
+        for (const key in images) {
             if (images[key].current) return images[key];
         }
 
@@ -255,8 +255,8 @@ class ImagesList extends React.Component {
     getImageIx(image) {
         let ix = 0;
 
-        let images = this.state.images;
-        for (let key in images) {
+        const images = this.state.images;
+        for (const key in images) {
             if (images[key] === image) return ix;
             ix++;
         }
@@ -265,18 +265,18 @@ class ImagesList extends React.Component {
     }
 
     bulkSelectImages(to) {
-        let current = this.getCurrentImage();
+        const current = this.getCurrentImage();
         if (!current) {
             to.selected = true;
             return;
         }
 
-        let fromIx = this.getImageIx(current);
-        let toIx = this.getImageIx(to);
+        const fromIx = this.getImageIx(current);
+        const toIx = this.getImageIx(to);
 
-        let images = this.state.images;
+        const images = this.state.images;
         let ix = 0;
-        for (let key in images) {
+        for (const key in images) {
             if (fromIx < toIx && ix >= fromIx && ix <= toIx) images[key].selected = true;
             if (fromIx > toIx && ix <= fromIx && ix >= toIx) images[key].selected = true;
             ix++;
@@ -284,10 +284,10 @@ class ImagesList extends React.Component {
     }
 
     selectImagesFolder(path, selected) {
-        let images = this.state.images;
+        const images = this.state.images;
 
         let first = false;
-        for (let key in images) {
+        for (const key in images) {
             if (key.substr(0, path.length + 1) === path + '/') {
                 if (!first) {
                     first = true;
@@ -300,16 +300,16 @@ class ImagesList extends React.Component {
     }
 
     clearCurrentImage() {
-        let images = this.state.images;
-        for (let key in images) {
+        const images = this.state.images;
+        for (const key in images) {
             images[key].current = false;
         }
     }
 
     getFirstImageInFolder(path) {
-        let images = this.state.images;
+        const images = this.state.images;
 
-        for (let key in images) {
+        for (const key in images) {
             if (key.substr(0, path.length + 1) === path + '/') return images[key];
         }
 
@@ -317,10 +317,10 @@ class ImagesList extends React.Component {
     }
 
     getLastImageInFolder(path) {
-        let images = this.state.images;
+        const images = this.state.images;
 
         let ret = null;
-        for (let key in images) {
+        for (const key in images) {
             if (key.substr(0, path.length + 1) === path + '/') ret = images[key];
         }
 
@@ -328,8 +328,8 @@ class ImagesList extends React.Component {
     }
 
     handleImageItemSelected(e) {
-        let path = e.path;
-        let images = this.state.images;
+        const path = e.path;
+        const images = this.state.images;
 
         if (e.isFolder) {
             if (e.ctrlKey) {
@@ -349,7 +349,7 @@ class ImagesList extends React.Component {
                 this.selectImagesFolder(path, true);
             }
         } else {
-            let image = images[path];
+            const image = images[path];
             if (image) {
                 if (e.ctrlKey) {
                     image.selected = !image.selected;
@@ -378,11 +378,11 @@ class ImagesList extends React.Component {
     }
 
     emitSelectedChanges() {
-        let selected = [];
+        const selected = [];
 
-        let images = this.state.images;
+        const images = this.state.images;
 
-        for (let key in images) {
+        for (const key in images) {
             if (images[key].selected) selected.push(key);
         }
 
@@ -405,11 +405,11 @@ class ImagesList extends React.Component {
         let folder = null;
 
         while (parts.length) {
-            let name = parts.shift();
+            const name = parts.shift();
 
             folder = null;
 
-            for (let item of root.items) {
+            for (const item of root.items) {
                 if (item.isFolder && item.name === name) {
                     folder = item;
                     break;
@@ -417,7 +417,7 @@ class ImagesList extends React.Component {
             }
 
             if (!folder) {
-                let p = [];
+                const p = [];
                 if (root.path) p.unshift(root.path);
                 p.push(name);
 
@@ -432,14 +432,14 @@ class ImagesList extends React.Component {
     }
 
     getImagesTree() {
-        let res = this.createImagesFolder();
+        const res = this.createImagesFolder();
 
-        let keys = Object.keys(this.state.images);
+        const keys = Object.keys(this.state.images);
 
-        for (let key of keys) {
-            let parts = key.split('/');
-            let name = parts.pop();
-            let folder = this.getImageSubFolder(res, parts);
+        for (const key of keys) {
+            const parts = key.split('/');
+            const name = parts.pop();
+            const folder = this.getImageSubFolder(res, parts);
 
             folder.items.push({
                 img: this.state.images[key],
@@ -458,8 +458,8 @@ class ImagesList extends React.Component {
 
         let deletedCount = 0;
 
-        let keys = Object.keys(images);
-        for (let key of keys) {
+        const keys = Object.keys(images);
+        for (const key of keys) {
             if (images[key].selected) {
                 deletedCount++;
                 delete images[key];
@@ -527,9 +527,9 @@ class ImagesList extends React.Component {
     }
 
     render() {
-        let data = this.getImagesTree(this.state.images);
+        const data = this.getImagesTree(this.state.images);
 
-        let dropHelp =
+        const dropHelp =
             Object.keys(this.state.images).length > 0 ? null : (
                 <div ref="dropHelp" className="image-drop-help">
                     {I18.f('IMAGE_DROP_HELP')}

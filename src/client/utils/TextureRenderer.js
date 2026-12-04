@@ -12,14 +12,14 @@ class TextureRenderer {
         let width = options.width || 0;
         let height = options.height || 0;
 
-        let padding = options.padding || 0;
-        let extrude = options.extrude || 0;
+        const padding = options.padding || 0;
+        const extrude = options.extrude || 0;
 
         if (!options.fixedSize) {
             width = 0;
             height = 0;
 
-            for (let item of data) {
+            for (const item of data) {
                 let w = item.frame.x + item.frame.w;
                 let h = item.frame.y + item.frame.h;
 
@@ -41,14 +41,14 @@ class TextureRenderer {
         }
 
         if (options.powerOfTwo) {
-            let sw = Math.round(Math.log(width) / Math.log(2));
-            let sh = Math.round(Math.log(height) / Math.log(2));
+            const sw = Math.round(Math.log(width) / Math.log(2));
+            const sh = Math.round(Math.log(height) / Math.log(2));
 
-            let pw = Math.pow(2, sw);
-            let ph = Math.pow(2, sh);
+            let pw = 2 ** sw;
+            let ph = 2 ** sh;
 
-            if (pw < width) pw = Math.pow(2, sw + 1);
-            if (ph < height) ph = Math.pow(2, sh + 1);
+            if (pw < width) pw = 2 ** (sw + 1);
+            if (ph < height) ph = 2 ** (sh + 1);
 
             width = pw;
             height = ph;
@@ -58,9 +58,9 @@ class TextureRenderer {
     }
 
     render(data, options = {}) {
-        let ctx = this.buffer.getContext('2d');
+        const ctx = this.buffer.getContext('2d');
 
-        let { width, height } = TextureRenderer.getSize(data, options);
+        const { width, height } = TextureRenderer.getSize(data, options);
 
         this.width = width;
         this.height = height;
@@ -69,7 +69,7 @@ class TextureRenderer {
 
         ctx.clearRect(0, 0, width, height);
 
-        for (let item of data) {
+        for (const item of data) {
             this.renderItem(ctx, item, options);
         }
     }
@@ -77,11 +77,11 @@ class TextureRenderer {
     scale(val) {
         if (val === 1) return this.buffer;
 
-        let tempBuffer = document.createElement('canvas');
+        const tempBuffer = document.createElement('canvas');
         tempBuffer.width = Math.round(this.buffer.width * val) || 1;
         tempBuffer.height = Math.round(this.buffer.height * val) || 1;
 
-        let tempCtx = tempBuffer.getContext('2d');
+        const tempCtx = tempBuffer.getContext('2d');
         tempCtx.drawImage(
             this.buffer,
             0,
@@ -108,7 +108,7 @@ class TextureRenderer {
             dy = 0;
         }
 
-        let img = item.image;
+        const img = item.image;
 
         //Draw corners
         ctx.drawImage(img, 0, 0, 1, 1, dx - options.extrude, dy - options.extrude, options.extrude, options.extrude);
@@ -201,7 +201,7 @@ class TextureRenderer {
 
     renderItem(ctx, item, options) {
         if (!item.skipRender) {
-            let img = item.image;
+            const img = item.image;
 
             if (item.rotated) {
                 ctx.save();

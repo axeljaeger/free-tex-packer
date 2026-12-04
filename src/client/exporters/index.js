@@ -20,13 +20,13 @@ mustache.Formatters = {
         return v1 / v2;
     },
     offsetLeft: (start, size1, size2) => {
-        let x1 = start + size1 / 2;
-        let x2 = size2 / 2;
+        const x1 = start + size1 / 2;
+        const x2 = size2 / 2;
         return x1 - x2;
     },
     offsetRight: (start, size1, size2) => {
-        let x1 = start + size1 / 2;
-        let x2 = size2 / 2;
+        const x1 = start + size1 / 2;
+        const x2 = size2 / 2;
         return x2 - x1;
     },
     mirror: (start, size1, size2) => {
@@ -44,7 +44,7 @@ mustache.Formatters = {
 };
 
 function getExporterByType(type) {
-    for (let item of list) {
+    for (const item of list) {
         if (item.type === type) {
             return item;
         }
@@ -53,7 +53,7 @@ function getExporterByType(type) {
 }
 
 function prepareData(data, options) {
-    let opt = Object.assign({}, options);
+    const opt = Object.assign({}, options);
 
     opt.imageName = opt.imageName || 'texture';
     opt.imageFile = opt.imageFile || opt.imageName + '.' + options.textureFormat;
@@ -61,9 +61,9 @@ function prepareData(data, options) {
     opt.scale = opt.scale || 1;
     opt.base64Prefix = options.textureFormat === 'png' ? 'data:image/png;base64,' : 'data:image/jpeg;base64,';
 
-    let ret = [];
+    const ret = [];
 
-    for (let item of data) {
+    for (const item of data) {
         let name = item.originalFile || item.file;
 
         if (options.trimSpriteNames) {
@@ -71,7 +71,7 @@ function prepareData(data, options) {
         }
 
         if (options.removeFileExtension) {
-            let parts = name.split('.');
+            const parts = name.split('.');
             if (parts.length > 1) parts.pop();
             name = parts.join('.');
         }
@@ -80,7 +80,7 @@ function prepareData(data, options) {
             name = name.split('/').pop();
         }
 
-        let frame = {
+        const frame = {
             x: item.frame.x,
             y: item.frame.y,
             w: item.frame.w,
@@ -88,13 +88,13 @@ function prepareData(data, options) {
             hw: item.frame.w / 2,
             hh: item.frame.h / 2,
         };
-        let spriteSourceSize = {
+        const spriteSourceSize = {
             x: item.spriteSourceSize.x,
             y: item.spriteSourceSize.y,
             w: item.spriteSourceSize.w,
             h: item.spriteSourceSize.h,
         };
-        let sourceSize = { w: item.sourceSize.w, h: item.sourceSize.h };
+        const sourceSize = { w: item.sourceSize.w, h: item.sourceSize.h };
 
         let trimmed = item.trimmed;
 
@@ -143,8 +143,8 @@ function prepareData(data, options) {
 
 function startExporter(exporter, data, options) {
     return new Promise((resolve, reject) => {
-        let { rects, config } = prepareData(data, options);
-        let renderOptions = {
+        const { rects, config } = prepareData(data, options);
+        const renderOptions = {
             rects: rects,
             config: config,
             appInfo: appInfo,
@@ -169,7 +169,7 @@ function startExporter(exporter, data, options) {
 
 function finishExporter(exporter, renderOptions, resolve, reject) {
     try {
-        let ret = mustache.render(exporter.content, renderOptions);
+        const ret = mustache.render(exporter.content, renderOptions);
         resolve(ret);
     } catch (e) {
         reject(e.message);

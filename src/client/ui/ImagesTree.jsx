@@ -24,7 +24,7 @@ class TreePart extends React.Component {
         return (
             <div>
                 {this.props.data.items.map((item) => {
-                    let key = item.path;
+                    const key = item.path;
 
                     if (item.isFolder) {
                         return (
@@ -114,9 +114,9 @@ class TreeView extends React.Component {
     }
 
     render() {
-        let collapsed = this.state.collapsed;
-        let label = this.props.data.name;
-        let children = this.props.children;
+        const collapsed = this.state.collapsed;
+        const label = this.props.data.name;
+        const children = this.props.children;
 
         let arrowClass = 'tree-view-arrow';
         let containerClass = 'tree-view-children';
@@ -125,8 +125,8 @@ class TreeView extends React.Component {
             containerClass += ' tree-view-children-collapsed';
         }
 
-        let arrow = <div className={arrowClass} onClick={this.handleCollapse} />;
-        let folderIcon = <div className="tree-view-folder"></div>;
+        const arrow = <div className={arrowClass} onClick={this.handleCollapse} />;
+        const folderIcon = <div className="tree-view-folder"></div>;
 
         return (
             <div className="tree-view" onClick={this.handleClick}>

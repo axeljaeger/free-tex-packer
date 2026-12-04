@@ -62,11 +62,11 @@ class Trimmer {
     }
 
     static trim(rects, threshold = 0) {
-        let cns = document.createElement('canvas');
-        let ctx = cns.getContext('2d');
+        const cns = document.createElement('canvas');
+        const ctx = cns.getContext('2d');
 
-        for (let item of rects) {
-            let img = item.image;
+        for (const item of rects) {
+            const img = item.image;
 
             cns.width = img.width;
             cns.height = img.height;
@@ -75,9 +75,9 @@ class Trimmer {
 
             ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, img.width, img.height);
 
-            let data = ctx.getImageData(0, 0, img.width, img.height).data;
+            const data = ctx.getImageData(0, 0, img.width, img.height).data;
 
-            let spaces = { left: 0, right: 0, top: 0, bottom: 0 };
+            const spaces = { left: 0, right: 0, top: 0, bottom: 0 };
 
             spaces.left = this.getLeftSpace(data, img.width, img.height, threshold);
             if (spaces.left !== img.width) {

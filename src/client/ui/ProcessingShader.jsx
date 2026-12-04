@@ -11,7 +11,7 @@ class ProcessingShader extends React.Component {
     }
 
     componentDidMount() {
-        let shader = ReactDOM.findDOMNode(this.refs.shader);
+        const shader = ReactDOM.findDOMNode(this.refs.shader);
         if (shader) {
             shader.style.visibility = 'hidden';
 

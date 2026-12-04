@@ -48,7 +48,7 @@ function renderLayout() {
 }
 
 function injectCss(path) {
-    let el = document.createElement('link');
+    const el = document.createElement('link');
     el.rel = 'stylesheet';
     el.type = 'text/css';
     el.href = path;

@@ -22,7 +22,7 @@ class About extends React.Component {
                     <b>{I18.f('ABOUT_WEB')}</b>
                 </td>
                 <td>
-                    <a href={appInfo.webApp} target="_blank" className="color-800">
+                    <a href={appInfo.webApp} target="_blank" className="color-800" rel="noopener">
                         {appInfo.webApp}
                     </a>
                 </td>
@@ -49,7 +49,7 @@ class About extends React.Component {
                                         <b>{I18.f('ABOUT_HOMEPAGE')}</b>
                                     </td>
                                     <td>
-                                        <a href={appInfo.url} target="_blank" className="color-800">
+                                        <a href={appInfo.url} target="_blank" className="color-800" rel="noopener">
                                             {appInfo.url}
                                         </a>
                                     </td>
@@ -60,7 +60,7 @@ class About extends React.Component {
                                         <b>{I18.f('ABOUT_SOURCES')}</b>
                                     </td>
                                     <td>
-                                        <a href={appInfo.homepage} target="_blank" className="color-800">
+                                        <a href={appInfo.homepage} target="_blank" className="color-800" rel="noopener">
                                             {appInfo.homepage}
                                         </a>
                                     </td>
@@ -71,7 +71,7 @@ class About extends React.Component {
                                         <b>{I18.f('ABOUT_BUGS')}</b>
                                     </td>
                                     <td>
-                                        <a href={appInfo.bugs.url} target="_blank" className="color-800">
+                                        <a href={appInfo.bugs.url} target="_blank" className="color-800" rel="noopener">
                                             {appInfo.bugs.url}
                                         </a>
                                     </td>
@@ -88,7 +88,7 @@ class About extends React.Component {
                                             <a
                                                 href="https://facebook.github.io/react"
                                                 target="_blank"
-                                                className="color-800"
+                                                className="color-800" rel="noopener"
                                             >
                                                 React
                                             </a>
@@ -97,7 +97,7 @@ class About extends React.Component {
                                             <a
                                                 href="https://stuk.github.io/jszip"
                                                 target="_blank"
-                                                className="color-800"
+                                                className="color-800" rel="noopener"
                                             >
                                                 JSZip
                                             </a>
@@ -106,7 +106,7 @@ class About extends React.Component {
                                             <a
                                                 href="https://github.com/eligrey/FileSaver.js"
                                                 target="_blank"
-                                                className="color-800"
+                                                className="color-800" rel="noopener"
                                             >
                                                 FileSaver.js
                                             </a>
@@ -115,7 +115,7 @@ class About extends React.Component {
                                             <a
                                                 href="https://github.com/janl/mustache.js"
                                                 target="_blank"
-                                                className="color-800"
+                                                className="color-800" rel="noopener"
                                             >
                                                 mustache.js
                                             </a>
@@ -124,7 +124,7 @@ class About extends React.Component {
                                             <a
                                                 href="https://github.com/06wj/MaxRectsBinPack"
                                                 target="_blank"
-                                                className="color-800"
+                                                className="color-800" rel="noopener"
                                             >
                                                 MaxRectsBinPack
                                             </a>
@@ -133,7 +133,7 @@ class About extends React.Component {
                                             <a
                                                 href="https://www.npmjs.com/package/maxrects-packer"
                                                 target="_blank"
-                                                className="color-800"
+                                                className="color-800" rel="noopener"
                                             >
                                                 MaxRectsPacker
                                             </a>
@@ -153,7 +153,7 @@ class About extends React.Component {
                                                         key={'contributor-' + contributor.name}
                                                         href={contributor.homepage}
                                                         target="_blank"
-                                                        className="color-800"
+                                                        className="color-800" rel="noopener"
                                                     >
                                                         {contributor.name}
                                                     </a>

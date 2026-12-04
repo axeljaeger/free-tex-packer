@@ -6,15 +6,15 @@ class Grid extends Splitter {
     }
 
     static split(data, options, cb) {
-        let res = [];
+        const res = [];
 
-        let fw = options.width + options.padding * 2;
-        let fh = options.height + options.padding * 2;
+        const fw = options.width + options.padding * 2;
+        const fh = options.height + options.padding * 2;
 
-        let cols = Math.floor(options.textureWidth / fw);
-        let rows = Math.floor(options.textureHeight / fh);
+        const cols = Math.floor(options.textureWidth / fw);
+        const rows = Math.floor(options.textureHeight / fh);
 
-        let nc = cols * rows + '';
+        const nc = cols * rows + '';
 
         let ix = 0;
         for (let y = 0; y < rows; y++) {

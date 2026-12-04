@@ -21,7 +21,7 @@ class MaxRectsPacker extends Packer {
     }
 
     pack(data, method) {
-        let options = {
+        const options = {
             smart:
                 method === METHOD.Smart ||
                 method === METHOD.SmartArea ||
@@ -40,22 +40,22 @@ class MaxRectsPacker extends Packer {
                     : PACKING_LOGIC.MAX_AREA,
         };
 
-        let packer = new MaxRectsPackerEngine(this.binWidth, this.binHeight, 0, options);
+        const packer = new MaxRectsPackerEngine(this.binWidth, this.binHeight, 0, options);
 
-        let input = [];
+        const input = [];
 
-        for (let item of data) {
+        for (const item of data) {
             input.push({ width: item.frame.w, height: item.frame.h, data: item });
         }
 
         packer.addArray(input);
 
-        let bin = packer.bins[0];
-        let rects = bin.rects;
+        const bin = packer.bins[0];
+        const rects = bin.rects;
 
-        let res = [];
+        const res = [];
 
-        for (let item of rects) {
+        for (const item of rects) {
             item.data.frame.x = item.x;
             item.data.frame.y = item.y;
             if (item.rot) {

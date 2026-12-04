@@ -47,8 +47,8 @@ class PackResults extends React.Component {
     }
 
     setBack(e) {
-        let classNames = e.target.className.split(' ');
-        for (let name of classNames) {
+        const classNames = e.target.className.split(' ');
+        for (const name of classNames) {
             if (this.textureBackColors.indexOf(name) >= 0) {
                 this.setState({ textureBack: name });
                 return;
@@ -105,7 +105,7 @@ class PackResults extends React.Component {
         let views = [],
             ix = 0;
         if (this.state.packResult) {
-            for (let item of this.state.packResult) {
+            for (const item of this.state.packResult) {
                 views.push(
                     <TextureView
                         key={'tex-view-' + ix}

@@ -5,7 +5,7 @@ import Grayscale from './Grayscale';
 const list = [Filter, Mask, Grayscale];
 
 function getFilterByType(type) {
-    for (let item of list) {
+    for (const item of list) {
         if (item.type === type) {
             return item;
         }

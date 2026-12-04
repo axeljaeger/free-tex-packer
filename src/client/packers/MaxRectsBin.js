@@ -24,14 +24,14 @@ class MaxRectsBin extends Packer {
     }
 
     pack(data, method) {
-        let res = this.insert2(data, method);
+        const res = this.insert2(data, method);
         return res;
     }
 
     insert(width, height, method = METHOD.BestShortSideFit) {
         let newNode = new Rect();
-        let score1 = { value: 0 };
-        let score2 = { value: 0 };
+        const score1 = { value: 0 };
+        const score2 = { value: 0 };
 
         switch (method) {
             case METHOD.BestShortSideFit:
@@ -60,7 +60,7 @@ class MaxRectsBin extends Packer {
     }
 
     insert2(rectangles, method) {
-        let res = [];
+        const res = [];
 
         while (rectangles.length > 0) {
             let bestScore1 = Infinity;
@@ -69,9 +69,9 @@ class MaxRectsBin extends Packer {
             let bestNode = new Rect();
 
             for (let i = 0; i < rectangles.length; i++) {
-                let score1 = { value: 0 };
-                let score2 = { value: 0 };
-                let newNode = this._scoreRectangle(
+                const score1 = { value: 0 };
+                const score2 = { value: 0 };
+                const newNode = this._scoreRectangle(
                     rectangles[i].frame.w,
                     rectangles[i].frame.h,
                     method,
@@ -92,7 +92,7 @@ class MaxRectsBin extends Packer {
             }
 
             this._placeRectangle(bestNode);
-            let rect = rectangles.splice(bestRectangleIndex, 1)[0];
+            const rect = rectangles.splice(bestRectangleIndex, 1)[0];
             rect.frame.x = bestNode.x;
             rect.frame.y = bestNode.y;
 
@@ -151,7 +151,7 @@ class MaxRectsBin extends Packer {
     }
 
     _occupancy() {
-        let usedRectangles = this.usedRectangles;
+        const usedRectangles = this.usedRectangles;
         let usedSurfaceArea = 0;
         for (let i = 0; i < usedRectangles.length; i++) {
             usedSurfaceArea += usedRectangles[i].width * usedRectangles[i].height;
@@ -161,8 +161,8 @@ class MaxRectsBin extends Packer {
     }
 
     _findPositionForNewNodeBottomLeft(width, height, bestY, bestX) {
-        let freeRectangles = this.freeRectangles;
-        let bestNode = new Rect();
+        const freeRectangles = this.freeRectangles;
+        const bestNode = new Rect();
 
         bestY.value = Infinity;
         let rect;
@@ -196,8 +196,8 @@ class MaxRectsBin extends Packer {
     }
 
     _findPositionForNewNodeBestShortSideFit(width, height, bestShortSideFit, bestLongSideFit) {
-        let freeRectangles = this.freeRectangles;
-        let bestNode = new Rect();
+        const freeRectangles = this.freeRectangles;
+        const bestNode = new Rect();
 
         bestShortSideFit.value = Infinity;
 
@@ -250,8 +250,8 @@ class MaxRectsBin extends Packer {
     }
 
     _findPositionForNewNodeBestLongSideFit(width, height, bestShortSideFit, bestLongSideFit) {
-        let freeRectangles = this.freeRectangles;
-        let bestNode = new Rect();
+        const freeRectangles = this.freeRectangles;
+        const bestNode = new Rect();
         bestLongSideFit.value = Infinity;
 
         let rect, leftoverHoriz, leftoverVert, shortSideFit, longSideFit;
@@ -301,8 +301,8 @@ class MaxRectsBin extends Packer {
     }
 
     _findPositionForNewNodeBestAreaFit(width, height, bestAreaFit, bestShortSideFit) {
-        let freeRectangles = this.freeRectangles;
-        let bestNode = new Rect();
+        const freeRectangles = this.freeRectangles;
+        const bestNode = new Rect();
 
         bestAreaFit.value = Infinity;
 
@@ -359,7 +359,7 @@ class MaxRectsBin extends Packer {
     }
 
     _contactPointScoreNode(x, y, width, height) {
-        let usedRectangles = this.usedRectangles;
+        const usedRectangles = this.usedRectangles;
         let score = 0;
 
         if (x == 0 || x + width === this.binWidth) score += height;
@@ -376,8 +376,8 @@ class MaxRectsBin extends Packer {
     }
 
     _findPositionForNewNodeContactPoint(width, height, bestContactScore) {
-        let freeRectangles = this.freeRectangles;
-        let bestNode = new Rect();
+        const freeRectangles = this.freeRectangles;
+        const bestNode = new Rect();
 
         bestContactScore.value = -1;
 
@@ -410,7 +410,7 @@ class MaxRectsBin extends Packer {
     }
 
     _splitFreeNode(freeNode, usedNode) {
-        let freeRectangles = this.freeRectangles;
+        const freeRectangles = this.freeRectangles;
         if (
             usedNode.x >= freeNode.x + freeNode.width ||
             usedNode.x + usedNode.width <= freeNode.x ||
@@ -453,7 +453,7 @@ class MaxRectsBin extends Packer {
     }
 
     _pruneFreeList() {
-        let freeRectangles = this.freeRectangles;
+        const freeRectangles = this.freeRectangles;
         for (let i = 0; i < freeRectangles.length; i++)
             for (let j = i + 1; j < freeRectangles.length; j++) {
                 if (Rect.hitTest(freeRectangles[i], freeRectangles[j])) {

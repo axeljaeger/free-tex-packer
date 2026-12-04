@@ -8,7 +8,7 @@ import Spine from './Spine';
 const list = [Grid, JsonHash, JsonArray, XML, UIKit, Spine];
 
 function getSplitterByType(type) {
-    for (let item of list) {
+    for (const item of list) {
         if (item.type === type) {
             return item;
         }
@@ -17,7 +17,7 @@ function getSplitterByType(type) {
 }
 
 function getSplitterByData(data, cb) {
-    for (let item of list) {
+    for (const item of list) {
         if (item.type !== Grid.type) {
             item.check(data, (checked) => {
                 if (checked) {

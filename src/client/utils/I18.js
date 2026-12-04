@@ -67,7 +67,7 @@ class I18 {
     }
 
     static init(locale = null) {
-        let lang = window.navigator.userLanguage || window.navigator.language || '';
+        const lang = window.navigator.userLanguage || window.navigator.language || '';
         if (!locale) locale = lang.substr(0, 2);
         if (I18.supportedLanguages.indexOf(locale) < 0) locale = I18.supportedLanguages[0];
 
@@ -83,7 +83,7 @@ class I18 {
             let parts = data.split('\n'),
                 keyVal;
 
-            for (let part of parts) {
+            for (const part of parts) {
                 keyVal = part.split(I18.iniSeparator);
                 if (keyVal[0].trim()) strings[keyVal[0].trim()] = keyVal[1].trim();
             }
@@ -93,7 +93,7 @@ class I18 {
     }
 
     static load(callback) {
-        let url = I18.path + '/' + I18.iniPrefix + I18.currentLocale + '.' + I18.iniExt + '?v=' + new Date().getTime();
+        const url = I18.path + '/' + I18.iniPrefix + I18.currentLocale + '.' + I18.iniExt + '?v=' + new Date().getTime();
         GET(url, null, (data) => {
             I18.setup(I18.parse(data));
             if (callback) callback();
@@ -117,7 +117,7 @@ class I18 {
     static getString(key, values) {
         if (typeof values == 'undefined') values = null;
 
-        let str = I18.getStringOrNull(key, values);
+        const str = I18.getStringOrNull(key, values);
         if (str == null) return '{' + key + '}';
 
         return str;
@@ -154,19 +154,19 @@ class I18 {
     }
 
     static sprintf(...values) {
-        let regex = /%%|%(\d+\$)?([-+\'#0 ]*)(\*\d+\$|\*|\d+)?(\.(\*\d+\$|\*|\d+))?([scboxXuideEfFgG])/g;
-        let a = values;
+        const regex = /%%|%(\d+\$)?([-+'#0 ]*)(\*\d+\$|\*|\d+)?(\.(\*\d+\$|\*|\d+))?([scboxXuideEfFgG])/g;
+        const a = values;
         let i = 0;
-        let format = a[i++];
+        const format = a[i++];
 
-        let pad = function (str, len, chr, leftJustify) {
+        const pad = (str, len, chr, leftJustify) => {
             if (!chr) chr = ' ';
-            let padding = str.length >= len ? '' : new Array((1 + len - str.length) >>> 0).join(chr);
+            const padding = str.length >= len ? '' : new Array((1 + len - str.length) >>> 0).join(chr);
             return leftJustify ? str + padding : padding + str;
         };
 
-        let justify = function (value, prefix, leftJustify, minWidth, zeroPad, customPadChar) {
-            let diff = minWidth - value.length;
+        const justify = (value, prefix, leftJustify, minWidth, zeroPad, customPadChar) => {
+            const diff = minWidth - value.length;
             if (diff > 0) {
                 if (leftJustify || !zeroPad) value = pad(value, minWidth, customPadChar, leftJustify);
                 else value = value.slice(0, prefix.length) + pad('', diff, '0', true) + value.slice(prefix.length);
@@ -174,19 +174,19 @@ class I18 {
             return value;
         };
 
-        let formatBaseX = function (value, base, prefix, leftJustify, minWidth, precision, zeroPad) {
-            let number = value >>> 0;
+        const formatBaseX = (value, base, prefix, leftJustify, minWidth, precision, zeroPad) => {
+            const number = value >>> 0;
             prefix = (prefix && number && { 2: '0b', 8: '0', 16: '0x' }[base]) || '';
             value = prefix + pad(number.toString(base), precision || 0, '0', false);
             return justify(value, prefix, leftJustify, minWidth, zeroPad);
         };
 
-        let formatString = function (value, leftJustify, minWidth, precision, zeroPad, customPadChar) {
+        const formatString = (value, leftJustify, minWidth, precision, zeroPad, customPadChar) => {
             if (precision != null) value = value.slice(0, precision);
             return justify(value, '', leftJustify, minWidth, zeroPad, customPadChar);
         };
 
-        let doFormat = function (substring, valueIndex, flags, minWidth, _, precision, type) {
+        const doFormat = (substring, valueIndex, flags, minWidth, _, precision, type) => {
             let number, prefix, method, textTransform, value;
 
             if (substring === '%%') return '%';
@@ -196,7 +196,7 @@ class I18 {
             let zeroPad = false;
             let prefixBaseX = false;
             let customPadChar = ' ';
-            let flagsl = flags.length;
+            const flagsl = flags.length;
             for (let j = 0; flags && j < flagsl; j++) {
                 switch (flags.charAt(j)) {
                     case ' ':

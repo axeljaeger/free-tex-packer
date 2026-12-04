@@ -86,13 +86,13 @@ class SheetSplitter extends React.Component {
             return;
         }
 
-        let ctx = this.buffer.getContext('2d');
-        let files = [];
+        const ctx = this.buffer.getContext('2d');
+        const files = [];
 
-        let holdTrim = ReactDOM.findDOMNode(this.refs.holdtrim).checked;
+        const holdTrim = ReactDOM.findDOMNode(this.refs.holdtrim).checked;
 
-        for (let item of this.frames) {
-            let trimmed = item.trimmed ? holdTrim : false;
+        for (const item of this.frames) {
+            const trimmed = item.trimmed ? holdTrim : false;
 
             this.buffer.width = holdTrim && trimmed ? item.spriteSourceSize.w : item.sourceSize.w;
             this.buffer.height = holdTrim && trimmed ? item.spriteSourceSize.h : item.sourceSize.h;
@@ -108,8 +108,8 @@ class SheetSplitter extends React.Component {
                 );
                 ctx.rotate(this.state.splitter.inverseRotation ? Math.PI / 2 : -Math.PI / 2);
 
-                let dx = trimmed ? item.spriteSourceSize.y - item.spriteSourceSize.h / 2 : -item.spriteSourceSize.h / 2;
-                let dy = trimmed
+                const dx = trimmed ? item.spriteSourceSize.y - item.spriteSourceSize.h / 2 : -item.spriteSourceSize.h / 2;
+                const dy = trimmed
                     ? -(item.spriteSourceSize.x + item.spriteSourceSize.w / 2)
                     : -item.spriteSourceSize.w / 2;
 
@@ -127,8 +127,8 @@ class SheetSplitter extends React.Component {
 
                 ctx.restore();
             } else {
-                let dx = trimmed ? 0 : item.spriteSourceSize.x;
-                let dy = trimmed ? 0 : item.spriteSourceSize.y;
+                const dx = trimmed ? 0 : item.spriteSourceSize.x;
+                const dy = trimmed ? 0 : item.spriteSourceSize.y;
 
                 ctx.drawImage(
                     this.texture,
@@ -168,9 +168,9 @@ class SheetSplitter extends React.Component {
         if (e.target.files.length) {
             Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
 
-            let loader = new LocalImagesLoader();
+            const loader = new LocalImagesLoader();
             loader.load(e.target.files, null, (data) => {
-                let keys = Object.keys(data);
+                const keys = Object.keys(data);
 
                 this.textureName = keys[0];
 
@@ -185,14 +185,14 @@ class SheetSplitter extends React.Component {
     }
 
     updateTexture() {
-        let canvas = ReactDOM.findDOMNode(this.refs.view);
+        const canvas = ReactDOM.findDOMNode(this.refs.view);
 
         if (this.texture) {
             canvas.width = this.texture.width;
             canvas.height = this.texture.height;
             canvas.style.display = '';
 
-            let ctx = canvas.getContext('2d');
+            const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(this.texture, 0, 0);
 
@@ -205,9 +205,9 @@ class SheetSplitter extends React.Component {
 
     selectDataFile(e) {
         if (e.target.files.length) {
-            let item = e.target.files[0];
+            const item = e.target.files[0];
 
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = (e) => {
                 let content = e.target.result;
                 content = content.split(',');
@@ -245,11 +245,11 @@ class SheetSplitter extends React.Component {
                 if (frames) {
                     this.frames = frames;
 
-                    let canvas = ReactDOM.findDOMNode(this.refs.view);
-                    let ctx = canvas.getContext('2d');
+                    const canvas = ReactDOM.findDOMNode(this.refs.view);
+                    const ctx = canvas.getContext('2d');
 
-                    for (let item of this.frames) {
-                        let frame = item.frame;
+                    for (const item of this.frames) {
+                        const frame = item.frame;
 
                         let w = frame.w,
                             h = frame.h;
@@ -280,7 +280,7 @@ class SheetSplitter extends React.Component {
     }
 
     changeSplitter(e) {
-        let splitter = getSplitterByType(e.target.value);
+        const splitter = getSplitterByType(e.target.value);
 
         this.state.splitter = splitter;
 
@@ -289,12 +289,12 @@ class SheetSplitter extends React.Component {
     }
 
     setBack(e) {
-        let classNames = e.target.className.split(' ');
-        for (let name of classNames) {
+        const classNames = e.target.className.split(' ');
+        for (const name of classNames) {
             if (this.textureBackColors.indexOf(name) >= 0) {
                 this.setState({ textureBack: name });
 
-                let canvas = ReactDOM.findDOMNode(this.refs.view);
+                const canvas = ReactDOM.findDOMNode(this.refs.view);
                 canvas.className = name;
 
                 return;
@@ -304,17 +304,17 @@ class SheetSplitter extends React.Component {
 
     updateTextureScale(val = this.state.scale) {
         if (this.texture) {
-            let w = Math.floor(this.texture.width * val);
-            let h = Math.floor(this.texture.height * val);
+            const w = Math.floor(this.texture.width * val);
+            const h = Math.floor(this.texture.height * val);
 
-            let canvas = ReactDOM.findDOMNode(this.refs.view);
+            const canvas = ReactDOM.findDOMNode(this.refs.view);
             canvas.style.width = w + 'px';
             canvas.style.height = h + 'px';
         }
     }
 
     changeScale(e) {
-        let val = Number(e.target.value);
+        const val = Number(e.target.value);
         this.setState({ scale: val });
         this.updateTextureScale(val);
     }
@@ -324,7 +324,7 @@ class SheetSplitter extends React.Component {
     }
 
     render() {
-        let displayType = this.state.splitter.type;
+        const displayType = this.state.splitter.type;
 
         let displayGridProperties = 'none';
 

@@ -22,10 +22,10 @@ class MessageBox extends React.Component {
     }
 
     render() {
-        let buttons = [];
+        const buttons = [];
 
-        for (let key of Object.keys(this.buttons)) {
-            let btn = this.buttons[key];
+        for (const key of Object.keys(this.buttons)) {
+            const btn = this.buttons[key];
             buttons.push(
                 <MessageBoxButton key={'btn-' + key} caption={btn.caption} callback={btn.callback} parentBox={this} />,
             );

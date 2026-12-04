@@ -32,16 +32,16 @@ class ZipLoader {
     }
 
     parseZip() {
-        let extensions = ['png', 'jpg', 'jpeg', 'gif'];
+        const extensions = ['png', 'jpg', 'jpeg', 'gif'];
         this.filesList = [];
 
-        let files = Object.keys(this.zip.files);
+        const files = Object.keys(this.zip.files);
 
-        for (let name of files) {
-            let file = this.zip.files[name];
+        for (const name of files) {
+            const file = this.zip.files[name];
 
             if (!file.dir) {
-                let ext = name.split('.').pop().toLowerCase();
+                const ext = name.split('.').pop().toLowerCase();
                 if (extensions.indexOf(ext) >= 0 && name.toUpperCase().indexOf('__MACOSX') < 0) {
                     this.filesList.push(name);
                 }
@@ -59,16 +59,16 @@ class ZipLoader {
             return;
         }
 
-        let name = this.filesList.shift();
+        const name = this.filesList.shift();
 
         this.zip
             .file(name)
             .async('base64')
             .then((d) => {
-                let ext = name.split('.').pop().toLowerCase();
-                let content = 'data:image/' + ext + ';base64,' + d;
+                const ext = name.split('.').pop().toLowerCase();
+                const content = 'data:image/' + ext + ';base64,' + d;
 
-                let img = new Image();
+                const img = new Image();
 
                 img.src = content;
                 img._base64 = content;
@@ -87,7 +87,7 @@ class ZipLoader {
     waitImages() {
         let ready = true;
 
-        for (let key of Object.keys(this.loaded)) {
+        for (const key of Object.keys(this.loaded)) {
             if (!this.loaded[key].complete) {
                 ready = false;
                 break;

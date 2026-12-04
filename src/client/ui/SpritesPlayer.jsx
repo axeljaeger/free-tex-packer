@@ -53,10 +53,10 @@ class SpritesPlayer extends React.Component {
         this.width = 0;
         this.height = 0;
 
-        for (let part of this.props.data) {
-            let baseTexture = part.buffer;
+        for (const part of this.props.data) {
+            const baseTexture = part.buffer;
 
-            for (let config of part.data) {
+            for (const config of part.data) {
                 if (this.width < config.sourceSize.w) this.width = config.sourceSize.w;
                 if (this.height < config.sourceSize.h) this.height = config.sourceSize.h;
 
@@ -70,7 +70,7 @@ class SpritesPlayer extends React.Component {
         if (this.width < 256) this.width = 256;
         if (this.height < 200) this.height = 200;
 
-        let canvas = ReactDOM.findDOMNode(this.refs.view);
+        const canvas = ReactDOM.findDOMNode(this.refs.view);
         canvas.width = this.width;
         canvas.height = this.height;
 
@@ -78,7 +78,7 @@ class SpritesPlayer extends React.Component {
     }
 
     forceUpdate(e) {
-        let key = e.keyCode || e.which;
+        const key = e.keyCode || e.which;
         if (key === 13) this.updateCurrentTextures();
     }
 
@@ -89,7 +89,7 @@ class SpritesPlayer extends React.Component {
     updateCurrentTextures() {
         let textures = [];
 
-        for (let tex of this.textures) {
+        for (const tex of this.textures) {
             if (!tex.config.cloned && this.selectedImages.indexOf(tex.config.file) >= 0) {
                 textures.push(tex);
             }
@@ -123,21 +123,21 @@ class SpritesPlayer extends React.Component {
     }
 
     renderTexture() {
-        let ctx = ReactDOM.findDOMNode(this.refs.view).getContext('2d');
+        const ctx = ReactDOM.findDOMNode(this.refs.view).getContext('2d');
 
         ctx.clearRect(0, 0, this.width, this.height);
 
-        let texture = this.currentTextures[this.currentFrame];
+        const texture = this.currentTextures[this.currentFrame];
         if (!texture) return;
 
-        let buffer = ReactDOM.findDOMNode(this.refs.buffer);
+        const buffer = ReactDOM.findDOMNode(this.refs.buffer);
         buffer.width = texture.config.sourceSize.w;
         buffer.height = texture.config.sourceSize.h;
 
-        let bufferCtx = buffer.getContext('2d');
+        const bufferCtx = buffer.getContext('2d');
         bufferCtx.clearRect(0, 0, texture.config.sourceSize.w, texture.config.sourceSize.h);
 
-        let x = this.width / 2,
+        const x = this.width / 2,
             y = this.height / 2;
 
         if (texture.config.rotated) {

@@ -1,8 +1,8 @@
 import EventEmitter from 'eventemitter3';
 
-let Observer = new EventEmitter();
+const Observer = new EventEmitter();
 
-let GLOBAL_EVENT = {
+const GLOBAL_EVENT = {
     IMAGES_LIST_CHANGED: 'IMAGES_LIST_CHANGED',
     IMAGES_LIST_SELECTED_CHANGED: 'IMAGES_LIST_SELECTED_CHANGED',
     IMAGE_ITEM_SELECTED: 'IMAGE_ITEM_SELECTED',
