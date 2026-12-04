@@ -1,6 +1,6 @@
 import { type ReactNode, useId, useLayoutEffect, useState } from 'react';
 
-import I18 from '../utils/I18';
+import I18, { type MessageKey } from '../utils/I18';
 
 /** A row of the properties table: label, control and an optional button. Hidden rows stay out of the layout. */
 export function PropertyRow({
@@ -10,7 +10,8 @@ export function PropertyRow({
     extra,
     children,
 }: {
-    label: string;
+    label: MessageKey;
+    /** The tooltip; by default the text of `<label>_TITLE`, if there is one. */
     title?: string;
     hidden?: boolean;
     extra?: ReactNode;
@@ -18,8 +19,10 @@ export function PropertyRow({
 }) {
     const id = useId();
     if (hidden) return null;
+    const titleKey = `${label}_TITLE`;
+    const tooltip = title ?? (I18.has(titleKey) ? I18.f(titleKey) : undefined);
     return (
-        <tr title={title === undefined ? I18.f(`${label}_TITLE`) : title}>
+        <tr title={tooltip}>
             <td>
                 <label htmlFor={id}>{I18.f(label)}</label>
             </td>

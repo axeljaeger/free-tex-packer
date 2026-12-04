@@ -37,10 +37,8 @@ export default defineConfig({
                 ],
             },
             workbox: {
-                // Templates, translations and styles are fetched at runtime, so they are precached too.
-                globPatterns: ['**/*.{html,js,css,json,csv,mst,png,gif,ico}'],
-                // Runtime fetches append ?v=<timestamp> as a cache buster; the precache ignores it.
-                ignoreURLParametersMatching: [/^v$/],
+                // Templates and translations are bundled into JS chunks; styles and images are plain files.
+                globPatterns: ['**/*.{html,js,css,png,gif,ico}'],
                 navigateFallback: 'index.html',
                 cleanupOutdatedCaches: true,
                 // The encoders are several MB of WebAssembly each and only load when their

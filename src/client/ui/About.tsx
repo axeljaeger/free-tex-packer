@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 
 import appInfo from '../../../package.json';
 import { closeDialog } from '../store/appStore';
-import I18 from '../utils/I18';
+import I18, { type MessageKey } from '../utils/I18';
 
 const LIBS = [
     { name: 'React', href: 'https://react.dev' },
@@ -24,7 +24,7 @@ function Link({ href, children }: { href: string; children: string }) {
     );
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({ label, children }: { label: MessageKey; children: React.ReactNode }) {
     return (
         <tr>
             <td>

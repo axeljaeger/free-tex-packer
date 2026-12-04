@@ -12,7 +12,7 @@ import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { closeDialog, hideShader, showMessage, showShader } from '../store/appStore';
 import type { LoadedImage, OutputFile } from '../types';
 import { context2d, createCanvas, drawSprite } from '../utils/canvas';
-import I18 from '../utils/I18';
+import I18, { type MessageKey } from '../utils/I18';
 import { IMAGE_TYPES, loadLocalImages } from '../utils/imageLoaders';
 import { Checkbox, DraftInput, PropertyRow, Select, toNumber } from './fields';
 import {
@@ -128,7 +128,7 @@ export default function SheetSplitter() {
     const close = () => closeDialog('sheetSplitter');
     const isGrid = splitter.type === 'Grid';
 
-    const gridInput = (key: keyof typeof grid, label: string) => (
+    const gridInput = (key: keyof typeof grid, label: MessageKey) => (
         <PropertyRow label={label} title="" hidden={!isGrid}>
             {(fieldId) => (
                 <DraftInput

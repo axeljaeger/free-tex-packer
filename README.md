@@ -54,6 +54,7 @@ The repository is an npm workspace:
     - `app/controller.ts`: work outside React. It repacks when images or layout options change (`needsRepack` in `packer/packSheets.ts` lists those options), exports and renders the compression preview.
     - `packer/`: packing, trimming and rendering run in a web worker with OffscreenCanvas (`pack.worker.ts`). Each image goes to the worker once as an ImageBitmap; where the browser cannot render in a worker, the same `packSheets` runs on the main thread.
     - `encoder/`: the texture encoders in a second worker.
+    - `locales/`: the translations, one JSON file per language. `en.json` defines the keys (`I18.f` only accepts those) and fills what a translation lacks. Tests check that every key is used, that translations have no other keys and keep the `%s`/`%d` placeholders. A new language needs its file and an entry in `languages.json`.
     - `platform/`: what a shell provides (`types.ts`): dialogs, saving files, native menus. `platform/web` is the browser version; Vite's `platform` alias picks it.
 
 KTX2 needs block-aligned sheets, so with KTX2 selected the packer uses sheet sizes that are multiples of 4 px, a padding of at least 2 px (a 4 px gap, so no compression block holds two sprites) and, with mipmaps, power-of-two sizes. `applyTextureConstraints` in `packages/core/src/textures` does this; the encoder also pads a scaled sheet with transparent pixels when needed. The codec tests read every KTX2 file back with the Basis Universal transcoder that three.js ships.

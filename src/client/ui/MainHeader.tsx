@@ -1,6 +1,6 @@
 import appInfo from '../../../package.json';
 import { setLocale } from '../app/controller';
-import languages from '../resources/static/localization/languages.json';
+import languages from '../locales/languages.json';
 import { openDialog } from '../store/appStore';
 import I18 from '../utils/I18';
 

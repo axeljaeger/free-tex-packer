@@ -14,14 +14,14 @@ import {
 } from '../store/appStore';
 import { buildImageTree } from '../store/imageTree';
 import type { LoadedImage } from '../types';
-import I18 from '../utils/I18';
+import I18, { type MessageKey } from '../utils/I18';
 import { IMAGE_TYPES, loadFolderInputImages, loadLocalImages, loadZipImages } from '../utils/imageLoaders';
 import ImagesTree from './ImagesTree';
 
 const ZIP_TYPES = '.zip,application/octet-stream,application/zip,application/x-zip,application/x-zip-compressed';
 
 /** Shows the busy overlay while `load` runs and adds what it loaded. */
-async function load(task: () => Promise<Record<string, LoadedImage>>, errorKey?: string): Promise<void> {
+async function load(task: () => Promise<Record<string, LoadedImage>>, errorKey?: MessageKey): Promise<void> {
     showShader();
     try {
         addImages(await task());

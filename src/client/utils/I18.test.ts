@@ -1,28 +1,92 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
-import languages from '../resources/static/localization/languages.json';
-import I18, { formatString, parseStrings } from './I18';
+import en from '../locales/en.json';
+import languages from '../locales/languages.json';
+import I18, { formatString, resolveLocale } from './I18';
 
-const localization = path.join(__dirname, '../resources/static/localization');
+const locales = path.join(__dirname, '../locales');
 
-describe('parseStrings', () => {
-    it('reads KEY;text lines with CRLF and skips blank lines', () => {
-        expect(parseStrings('OK;Okay\r\n\r\nTITLE; Hello world \r\n')).toEqual({ OK: 'Okay', TITLE: 'Hello world' });
+function readLocale(lang: string): Record<string, unknown> {
+    return JSON.parse(readFileSync(path.join(locales, `${lang}.json`), 'utf8')) as Record<string, unknown>;
+}
+
+/** The source of the app, without tests, where every key must appear. */
+function appSource(dir: string): string {
+    return readdirSync(dir, { withFileTypes: true, recursive: true })
+        .filter((entry) => entry.isFile() && /\.tsx?$/.test(entry.name) && !entry.name.includes('.test.'))
+        .map((entry) => readFileSync(path.join(entry.parentPath, entry.name), 'utf8'))
+        .join('\n');
+}
+
+afterEach(async () => {
+    await I18.load('en');
+});
+
+describe('translations', () => {
+    it('has a file for every language in languages.json, and no other', () => {
+        const files = readdirSync(locales)
+            .filter((name) => name !== 'languages.json')
+            .map((name) => name.replace('.json', ''));
+        expect(files.sort()).toEqual(languages.map((item) => item.lang).sort());
     });
 
-    it('cuts values at a second separator, like the old parser', () => {
-        expect(parseStrings('A;one;two')).toEqual({ A: 'one' });
+    it.each(languages.map((item) => item.lang))('%s has only English keys, and only texts', (lang) => {
+        const strings = readLocale(lang);
+        expect(Object.keys(strings).filter((key) => !(key in en))).toEqual([]);
+        expect(Object.values(strings).filter((value) => typeof value !== 'string' || value === '')).toEqual([]);
     });
 
-    it.each(languages.map((item) => item.lang))('has every English key in %s', (lang) => {
-        const english = parseStrings(readFileSync(path.join(localization, 'en.csv'), 'utf8'));
-        const strings = parseStrings(readFileSync(path.join(localization, `${lang}.csv`), 'utf8'));
-        const missing = Object.keys(english).filter((key) => !(key in strings));
-        // Older translations miss a few keys; new keys must be added to every language.
-        expect(missing.filter((key) => key === 'ABOUT' || key === 'BACKGROUND')).toEqual([]);
+    it.each(languages.map((item) => item.lang))('%s keeps the placeholders of the English text', (lang) => {
+        const placeholders = (text: string) => (text.match(/%(\d+\$)?[sd]/g) ?? []).length;
+        const strings = readLocale(lang) as Record<string, string>;
+        const wrong = Object.entries(strings).filter(
+            ([key, text]) => placeholders(text) !== placeholders(en[key as keyof typeof en]),
+        );
+        expect(wrong).toEqual([]);
+    });
+
+    it('uses every English key in the app', () => {
+        const source = appSource(path.join(__dirname, '..'));
+        const used = (key: string) => source.includes(`'${key}'`) || source.includes(`"${key}"`);
+        // `<LABEL>_TITLE` is the tooltip of a property row labelled LABEL.
+        const unused = Object.keys(en).filter(
+            (key) => !used(key) && !(key.endsWith('_TITLE') && used(key.slice(0, -6))),
+        );
+        expect(unused).toEqual([]);
+    });
+});
+
+describe('resolveLocale', () => {
+    it('prefers the stored locale, then the browser language, then English', () => {
+        expect(resolveLocale('de', 'ru-RU')).toBe('de');
+        expect(resolveLocale(null, 'ru-RU')).toBe('ru');
+        expect(resolveLocale('xx', 'zh-CN')).toBe('zh-cn');
+        expect(resolveLocale(null, 'fr-FR')).toBe('en');
+    });
+});
+
+describe('I18', () => {
+    it('loads a translation and fills missing keys with English', async () => {
+        await I18.load('de');
+        expect(I18.currentLocale).toBe('de');
+        expect(I18.f('EXPORT')).toBe(readLocale('de')['EXPORT']);
+
+        I18.setStrings({ EXPORT: 'Exportieren' });
+        expect(I18.f('CANCEL')).toBe(en.CANCEL);
+    });
+
+    it('falls back to English for an unknown locale', async () => {
+        await I18.load('xx');
+        expect(I18.currentLocale).toBe('en');
+        expect(I18.f('EXPORT')).toBe(en.EXPORT);
+    });
+
+    it('knows which keys exist', () => {
+        expect(I18.has('WIDTH_TITLE')).toBe(true);
+        expect(I18.has('HOLD_TRIM_TITLE')).toBe(false);
     });
 });
 
@@ -32,13 +96,5 @@ describe('formatString', () => {
             'Encoding WebP: sheet 1 of 3...',
         );
         expect(formatString('%2$s-%1$s 100%%', ['a', 'b'])).toBe('b-a 100%');
-    });
-});
-
-describe('I18.f', () => {
-    it('returns {KEY} for a missing string', () => {
-        I18.setStrings({ SIZE: 'Min: %sx%s' });
-        expect(I18.f('SIZE', 4, 8)).toBe('Min: 4x8');
-        expect(I18.f('MISSING')).toBe('{MISSING}');
     });
 });

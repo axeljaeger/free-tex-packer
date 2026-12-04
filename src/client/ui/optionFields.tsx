@@ -2,6 +2,7 @@ import type { PackOptions } from '@free-tex-packer/core';
 import type { ReactNode } from 'react';
 
 import { setPackOptions, useAppStore } from '../store/appStore';
+import type { MessageKey } from '../utils/I18';
 import { Checkbox, DraftInput, PropertyRow, Select, toNumber } from './fields';
 
 /** The pack options whose value is a `V`. */
@@ -18,7 +19,7 @@ function setOption<K extends keyof PackOptions>(name: K, value: PackOptions[K]):
 
 interface RowProps {
     /** I18 key of the label; `<label>_TITLE` is the tooltip. */
-    label: string;
+    label: MessageKey;
     hidden?: boolean;
     extra?: ReactNode;
 }
