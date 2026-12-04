@@ -1,3 +1,4 @@
+import FileSystem from 'platform/FileSystem';
 import { Fragment } from 'react';
 
 import appInfo from '../../../package.json';
@@ -57,11 +58,11 @@ export default function About() {
                             <Row label="ABOUT_BUGS">
                                 <Link href={appInfo.bugs.url}>{appInfo.bugs.url}</Link>
                             </Row>
-                            {PLATFORM === 'web' ? null : (
+                            {FileSystem.native ? (
                                 <Row label="ABOUT_WEB">
                                     <Link href={appInfo.webApp}>{appInfo.webApp}</Link>
                                 </Row>
-                            )}
+                            ) : null}
                             <Row label="ABOUT_LIBS">
                                 {LIBS.map((lib) => (
                                     <div key={lib.name}>

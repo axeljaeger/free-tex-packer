@@ -9,8 +9,6 @@
         "includes": [
             "**",
             "!!**/dist",
-            "!!electron",
-            "!!src/client/platform/electron",
             "!**/package-lock.json",
             // Snapshots are generated output and must stay byte for byte as the templates write them.
             "!**/__snapshots__",

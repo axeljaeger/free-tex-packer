@@ -19,13 +19,6 @@ export interface Message {
     buttons: readonly MessageButton[];
 }
 
-/** A release the desktop app offers to install. */
-export interface UpdateInfo {
-    releaseName: string;
-    /** HTML from the release on GitHub. */
-    releaseNotes: string;
-}
-
 export type Dialog = 'about' | 'editCustomExporter' | 'sheetSplitter';
 
 export interface PreviewState {
@@ -47,8 +40,6 @@ export interface AppState {
     shader: { visible: boolean; text: string | null };
     message: Message | null;
     dialogs: Readonly<Record<Dialog, boolean>>;
-    updater: UpdateInfo | null;
-    downloadProgress: number;
     preview: PreviewState;
 }
 
@@ -65,8 +56,6 @@ export const useAppStore = create<AppState>()(() => ({
     shader: { visible: false, text: null },
     message: null,
     dialogs: { about: false, editCustomExporter: false, sheetSplitter: false },
-    updater: null,
-    downloadProgress: 0,
     preview: { enabled: false, canvases: null, info: '' },
 }));
 
@@ -124,13 +113,13 @@ export function clearSelection(): void {
 export function setPackOptions(changes: Partial<PackOptions>): void {
     const packOptions = applyPackOptionsDefaults({ ...getState().packOptions, ...changes });
     setState({ packOptions });
-    if (PLATFORM === 'web') savePackOptions();
+    savePackOptions();
 }
 
 /** Replaces all pack options, for example from a project file. */
 export function replacePackOptions(data: unknown): void {
     setState({ packOptions: applyPackOptionsDefaults(data) });
-    if (PLATFORM === 'web') savePackOptions();
+    savePackOptions();
 }
 
 export function savePackOptions(): void {
@@ -163,12 +152,4 @@ export function openDialog(dialog: Dialog): void {
 
 export function closeDialog(dialog: Dialog): void {
     setState((state) => ({ dialogs: { ...state.dialogs, [dialog]: false } }));
-}
-
-export function showUpdater(info: UpdateInfo | null): void {
-    setState({ updater: info, downloadProgress: 0 });
-}
-
-export function setDownloadProgress(downloadProgress: number): void {
-    setState({ downloadProgress });
 }

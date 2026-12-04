@@ -1,26 +1,16 @@
 # Free texture packer
 
-![logo](https://raw.githubusercontent.com/odrick/free-tex-packer/master/electron/build/icons/96x96.png)
+![logo](src/client/resources/static/images/pwa/icon-192.png)
 
-#
+Free texture packer creates sprite sheets for your game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Sheets as PNG (optionally optimized with oxipng), JPEG, WebP, AVIF or KTX2 (Basis Universal, ETC1S or UASTC, optional mipmaps), all encoded locally with WebAssembly. Zip support. Split sheet tool. Works offline and can be installed as an app (PWA).
 
-Free texture packer creates sprite sheets for you game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Sheets as PNG (optionally optimized with oxipng), JPEG, WebP, AVIF or KTX2 (Basis Universal, ETC1S or UASTC, optional mipmaps), all encoded locally with WebAssembly. Zip support. Split sheet tool. Works offline and can be installed as an app (PWA).
-
-![screenshot](https://free-tex-packer.com/wp-content/uploads/2019/01/screenshot.png)
-
-Homepage: [https://free-tex-packer.com](https://free-tex-packer.com)
+![screenshot](docs/screenshot.png)
 
 Web version: [https://axeljaeger.github.io/free-tex-packer/](https://axeljaeger.github.io/free-tex-packer/)
 
 In Chrome or Edge, use **Install app** in the address bar to install the web version as a desktop app (PWA). It works offline afterwards and offers a reload when a new version is available.
 
-Gulp module: [https://github.com/odrick/gulp-free-tex-packer](https://github.com/odrick/gulp-free-tex-packer)
-
-Grunt plugin: [https://github.com/odrick/grunt-free-tex-packer](https://github.com/odrick/grunt-free-tex-packer)
-
-Webpack plugin: [https://github.com/odrick/webpack-free-tex-packer](https://github.com/odrick/webpack-free-tex-packer)
-
-CLI: [https://github.com/odrick/free-tex-packer-cli](https://github.com/odrick/free-tex-packer-cli)
+This is a modernized fork of [odrick/free-tex-packer](https://github.com/odrick/free-tex-packer) ([free-tex-packer.com](https://free-tex-packer.com)). The Gulp, Grunt and Webpack plugins and the CLI of the original project ([free-tex-packer-cli](https://github.com/odrick/free-tex-packer-cli) and its siblings) still use the original packer, not this code.
 
 ## Development
 
@@ -74,15 +64,15 @@ Every exporter template has a snapshot test (`packages/core/src/exporters/__snap
 
 ### TypeScript
 
-Everything outside the frozen Electron code is strict TypeScript (`tsconfig.base.json`, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`). Biome runs its recommended rules plus the React hook rules, all as errors.
+Everything is strict TypeScript (`tsconfig.base.json`, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`). Biome runs its recommended rules plus the React hook rules, all as errors.
 
 ## Deployment
 
 Pushes to `main` run `.github/workflows/deploy-pages.yml`. The workflow installs from `package-lock.json`, builds the web app, and deploys `dist/web` with GitHub's Pages actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once before the first deployment.
 
-## Desktop app (deprecated)
+## Desktop app
 
-The Electron application under `electron/` and `src/client/platform/electron/` is frozen on its original Electron 4 toolchain and is no longer built or released. It is planned to be replaced by a Tauri app; until then the web app / PWA is the maintained version.
+The original Electron app (Electron 4) has been removed; it is in the Git history before the cleanup that removed it. A Tauri app is planned as its replacement. Until then the web app, installed as a PWA, is the desktop version. A desktop shell plugs in as another folder next to `src/client/platform/web`.
 
 # Custom templates
 

@@ -58,9 +58,6 @@ export default defineConfig({
             },
         }),
     ],
-    define: {
-        PLATFORM: JSON.stringify('web'),
-    },
     resolve: {
         alias: {
             platform: path.resolve(rootDir, 'src/client/platform/web'),
