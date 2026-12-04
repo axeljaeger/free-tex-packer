@@ -2,8 +2,8 @@
  * Packs, trims and renders sheets off the main thread with OffscreenCanvas.
  * The page sends each image once as an ImageBitmap; later requests refer to it by id.
  */
-import { PackError, type PixelBuffer, type RenderContext } from '@free-tex-packer/core';
-import { type PackEnvironment, type PackedSheet, packSheets } from './packSheets';
+import { PackError, type PixelBuffer } from '@free-tex-packer/core';
+import { bitmapRenderContext, type PackEnvironment, type PackedSheet, packSheets } from './packSheets';
 import type { PackRequest, PackResponse } from './protocol';
 
 interface StoredImage {
@@ -26,19 +26,6 @@ function context2d(canvas: OffscreenCanvas): OffscreenCanvasRenderingContext2D {
     return ctx;
 }
 
-/** Draws sprites by their bitmap; the core renderer passes the sprite as the image. */
-function spriteContext(ctx: OffscreenCanvasRenderingContext2D): RenderContext<WorkerSprite> {
-    return {
-        save: () => ctx.save(),
-        restore: () => ctx.restore(),
-        translate: (x, y) => ctx.translate(x, y),
-        rotate: (angle) => ctx.rotate(angle),
-        clearRect: (x, y, w, h) => ctx.clearRect(x, y, w, h),
-        drawImage: (sprite, sx, sy, sw, sh, dx, dy, dw, dh) =>
-            ctx.drawImage(sprite.stored.bitmap, sx, sy, sw, sh, dx, dy, dw, dh),
-    };
-}
-
 const env: PackEnvironment<WorkerSprite, ImageBitmap> = {
     readPixels(sprite): PixelBuffer {
         const canvas = new OffscreenCanvas(sprite.width, sprite.height);
@@ -49,7 +36,7 @@ const env: PackEnvironment<WorkerSprite, ImageBitmap> = {
     imageKey: (sprite) => sprite.stored.key,
     createSheet(width, height, draw) {
         const canvas = new OffscreenCanvas(Math.max(width, 1), Math.max(height, 1));
-        draw(spriteContext(context2d(canvas)));
+        draw(bitmapRenderContext(context2d(canvas), (sprite) => sprite.stored.bitmap));
         return canvas.transferToImageBitmap();
     },
 };

@@ -23,7 +23,7 @@ import {
 const initial = useAppStore.getState();
 
 function image(name: string): LoadedImage {
-    return { _base64: `data:${name}` } as LoadedImage;
+    return { key: name, url: `blob:${name}`, width: 8, height: 8 } as LoadedImage;
 }
 
 function images(...paths: string[]): ImageMap {
@@ -76,6 +76,17 @@ describe('images', () => {
         const before = useAppStore.getState().images;
         removeSelectedImages();
         expect(useAppStore.getState().images).toBe(before);
+    });
+
+    it('frees the thumbnails of replaced and removed images', () => {
+        const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+        addImages(images('a.png', 'b.png'));
+        addImages(images('a.png'));
+        expect(revoke.mock.calls).toEqual([['blob:a.png']]);
+
+        clearImages();
+        expect(revoke.mock.calls.slice(1).flat().sort()).toEqual(['blob:a.png', 'blob:b.png']);
+        revoke.mockRestore();
     });
 
     it('selects all and clears everything', () => {

@@ -1,7 +1,7 @@
-import { type PackOptions, PackError, type RenderContext } from '@free-tex-packer/core';
+import { type PackOptions, PackError } from '@free-tex-packer/core';
 import type { ImageMap, LoadedImage } from '../types';
 import { context2d, createCanvas, readPixels } from '../utils/canvas';
-import { type PackedSheet, packSheets } from './packSheets';
+import { bitmapRenderContext, type PackedSheet, packSheets } from './packSheets';
 import type { PackFailure, PackRequest, PackResponse, WorkerImage } from './protocol';
 
 export type { PackedRect, PackedSheet } from './packSheets';
@@ -33,11 +33,11 @@ function bitmapToCanvas(sheet: PackedSheet<ImageBitmap>): Sheet {
 function packOnMainThread(images: ImageMap, options: PackOptions): Sheet[] {
     try {
         return packSheets<LoadedImage, HTMLCanvasElement>(images, options, {
-            readPixels,
-            imageKey: (image) => image._base64,
+            readPixels: (image) => readPixels(image.bitmap),
+            imageKey: (image) => image.key,
             createSheet(width, height, draw) {
                 const canvas = createCanvas(width, height);
-                draw(context2d(canvas) as RenderContext<LoadedImage>);
+                draw(bitmapRenderContext(context2d(canvas), (image: LoadedImage) => image.bitmap));
                 return canvas;
             },
         });
@@ -110,7 +110,7 @@ class PackWorkerClient {
             request.images[path] = imageId;
             used.add(imageId);
             if (!this.sent.has(imageId)) {
-                const added: WorkerImage = { imageId, bitmap: await createImageBitmap(image), key: image._base64 };
+                const added: WorkerImage = { imageId, bitmap: await createImageBitmap(image.bitmap), key: image.key };
                 request.added.push(added);
                 this.sent.add(imageId);
             }

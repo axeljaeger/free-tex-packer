@@ -44,7 +44,7 @@ function TreeItem({ item, images, selected, current, onSelect }: TreeProps & { i
             onKeyDown={onActivateKey(select)}
         >
             <div className="image-list-image-container">
-                <img src={image?.src} className="image-list-image" alt="" />
+                <img src={image?.url} className="image-list-image" alt="" />
             </div>
             <div className="image-list-name-container">{item.name}</div>
         </div>

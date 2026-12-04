@@ -71,9 +71,19 @@ export function sortImages(images: ImageMap): Record<string, LoadedImage> {
     return sorted;
 }
 
+/** Frees the thumbnail URLs of images that are no longer in the list. */
+function releaseRemoved(previous: ImageMap, next: ImageMap): void {
+    const kept = new Set(Object.values(next));
+    for (const image of Object.values(previous)) {
+        if (!kept.has(image)) URL.revokeObjectURL(image.url);
+    }
+}
+
 function setImages(images: ImageMap): void {
     const paths = Object.keys(images);
+    const previous = getState().images;
     setState((state) => ({ images, selection: pruneSelection(paths, state.selection) }));
+    releaseRemoved(previous, images);
 }
 
 // Images
@@ -92,7 +102,7 @@ export function removeSelectedImages(): void {
 }
 
 export function clearImages(): void {
-    setState({ images: {}, selection: EMPTY_SELECTION });
+    setImages({});
 }
 
 export function selectImage(event: SelectEvent): void {

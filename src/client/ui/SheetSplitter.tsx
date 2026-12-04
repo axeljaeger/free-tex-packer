@@ -24,7 +24,7 @@ import {
     zoomStep,
 } from './viewControls';
 
-function splitToFiles(texture: LoadedImage, frames: readonly SplitFrame[], holdTrim: boolean, splitter: Splitter) {
+function splitToFiles(texture: ImageBitmap, frames: readonly SplitFrame[], holdTrim: boolean, splitter: Splitter) {
     const buffer = createCanvas(0, 0);
     return frames.map((item): OutputFile => {
         drawSprite(buffer, texture, item, { keepTrim: holdTrim, inverseRotation: splitter.inverseRotation });
@@ -87,7 +87,7 @@ export default function SheetSplitter() {
         canvas.height = texture.image.height;
         const ctx = context2d(canvas);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(texture.image, 0, 0);
+        ctx.drawImage(texture.image.bitmap, 0, 0);
         drawFrames(ctx, frames);
     }, [texture, frames]);
 
@@ -119,7 +119,7 @@ export default function SheetSplitter() {
         }
         showShader();
         try {
-            await Downloader.run(splitToFiles(texture.image, frames, holdTrim, splitter), `${texture.name}.zip`);
+            await Downloader.run(splitToFiles(texture.image.bitmap, frames, holdTrim, splitter), `${texture.name}.zip`);
         } finally {
             hideShader();
         }
