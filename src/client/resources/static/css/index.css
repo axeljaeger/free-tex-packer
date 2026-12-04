@@ -8,6 +8,13 @@ html, body {
     background-color: #f1f1f1;
 }
 
+/* App shell: the page itself never scrolls or rubber-bands (Safari trackpad);
+   only .main-container (below the minimum window size) and the panels scroll. */
+html, body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 * {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -26,6 +33,18 @@ html, body {
     width: 100%;
     height: 100%;
     text-align: center;
+    overflow: auto;
+    overscroll-behavior: none;
+}
+
+/* Scrolling panels keep their own scroll and never hand it on to the page. */
+.props-list,
+.images-tree,
+.results-view-container,
+.message-box-content,
+.updater-release-notes,
+.sheet-splitter-view {
+    overscroll-behavior: contain;
 }
 
 .main-wrapper {
