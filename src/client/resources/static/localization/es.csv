@@ -67,6 +67,11 @@ FILE_NAME;Nombre de fichero:
 FILE_NAME_TITLE;Nombre de fichero final
 SAVE_PATH;Guardar ruta
 SAVE_PATH_TITLE;Ruta donde se guarda el paquete final
+SAVE_PATH_SELECT;Elegir la carpeta de exportación
+SAVE_PATH_CLEAR;Descargar como ZIP de nuevo
+SAVE_PATH_ZIP;Descarga ZIP
+SAVE_PATH_DENIED;Sin permiso para escribir en la carpeta %s.
+READ_FILES_ERROR;No se pudieron leer los ficheros
 WIDTH;Ancho:
 WIDTH_TITLE;Máximo ancho de textura
 HEIGHT;Alto:

@@ -17,6 +17,15 @@ function collectErrors(page: Page): string[] {
     return errors;
 }
 
+/** Makes Chromium look like a browser without the File System Access API. */
+async function hideFilePickers(page: Page): Promise<void> {
+    await page.addInitScript(() => {
+        for (const name of ['showOpenFilePicker', 'showDirectoryPicker', 'showSaveFilePicker']) {
+            Object.defineProperty(window, name, { value: undefined, configurable: true, writable: true });
+        }
+    });
+}
+
 async function addSprites(page: Page): Promise<void> {
     await page.getByLabel('Add images').setInputFiles(SPRITES.map((name) => path.join(fixtures, name)));
     await expect(page.getByRole('treeitem')).toHaveCount(SPRITES.length);
@@ -33,6 +42,8 @@ async function exportZip(page: Page): Promise<JSZip> {
 }
 
 test.beforeEach(async ({ page }) => {
+    // These tests use the file inputs every browser has; fileAccess.spec.ts covers the pickers of Chromium.
+    await hideFilePickers(page);
     await page.goto('./');
     await expect(page.getByRole('button', { name: 'Split sheet' })).toBeVisible();
 });
@@ -77,6 +88,19 @@ test('exports WebP with the WASM encoder', async ({ page }) => {
     expect(Object.keys(zip.files).sort()).toEqual(['texture.json', 'texture.webp']);
     const webp = await zip.file('texture.webp')?.async('uint8array');
     expect(new TextDecoder().decode(webp?.slice(8, 12))).toBe('WEBP');
+});
+
+test('adds a folder through the folder input and keeps its structure in the names', async ({ page }) => {
+    await page.getByLabel('Add folder').setInputFiles(fixtures);
+    await expect(page.getByRole('treeitem')).toHaveCount(SPRITES.length + 1);
+    // Without a folder to write to, the export stays a ZIP download.
+    await expect(page.getByLabel('Save path')).toHaveCount(0);
+
+    const zip = await exportZip(page);
+    const data = JSON.parse((await zip.file('texture.json')?.async('string')) ?? '{}') as {
+        frames: Record<string, unknown>;
+    };
+    expect(Object.keys(data.frames).sort()).toEqual(SPRITES.map((name) => `sprites/${name}`));
 });
 
 test('selects with click, Shift and Ctrl+A, and deletes the selection', async ({ page }) => {

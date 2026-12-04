@@ -15,7 +15,7 @@ import {
 import { buildImageTree } from '../store/imageTree';
 import type { LoadedImage } from '../types';
 import I18 from '../utils/I18';
-import { IMAGE_TYPES, loadLocalImages, loadZipImages } from '../utils/imageLoaders';
+import { IMAGE_TYPES, loadFolderInputImages, loadLocalImages, loadZipImages } from '../utils/imageLoaders';
 import ImagesTree from './ImagesTree';
 
 const ZIP_TYPES = '.zip,application/octet-stream,application/zip,application/x-zip,application/x-zip-compressed';
@@ -30,6 +30,11 @@ async function load(task: () => Promise<Record<string, LoadedImage>>, errorKey?:
         hideShader();
         if (errorKey) showMessage(I18.f(errorKey));
     }
+}
+
+/** Turns a file input into a folder picker; every browser supports the prefixed attribute. */
+function enableDirectoryPicking(input: HTMLInputElement | null): void {
+    if (input) input.webkitdirectory = true;
 }
 
 const TEXT_INPUT_TYPES = new Set(['text', 'number', 'search', 'email', 'url', 'password', 'tel']);
@@ -69,6 +74,12 @@ export default function ImagesList() {
         if (files.length) void load(() => loadLocalImages(files));
     };
 
+    const onAddFolder = (e: ChangeEvent<HTMLInputElement>) => {
+        const files = [...(e.target.files ?? [])];
+        e.target.value = '';
+        if (files.length) void load(() => loadFolderInputImages(files), 'READ_FILES_ERROR');
+    };
+
     const onAddZip = (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         e.target.value = '';
@@ -93,12 +104,12 @@ export default function ImagesList() {
     return (
         <div className="images-list border-color-gray back-white">
             <div className="images-controllers border-color-gray">
-                {FileSystem.native ? (
+                {FileSystem.native || FileSystem.canOpenDialogs ? (
                     <span>
                         <button
                             type="button"
                             className="btn back-800 border-color-gray color-white"
-                            onClick={() => void load(() => FileSystem.addImages())}
+                            onClick={() => void load(() => FileSystem.addImages(), 'READ_FILES_ERROR')}
                             title={I18.f('ADD_IMAGES_TITLE')}
                         >
                             {I18.f('ADD_IMAGES')}
@@ -106,7 +117,7 @@ export default function ImagesList() {
                         <button
                             type="button"
                             className="btn back-800 border-color-gray color-white"
-                            onClick={() => void load(() => FileSystem.addFolder())}
+                            onClick={() => void load(() => FileSystem.addFolder(), 'READ_FILES_ERROR')}
                             title={I18.f('ADD_FOLDER_TITLE')}
                         >
                             {I18.f('ADD_FOLDER')}
@@ -129,12 +140,26 @@ export default function ImagesList() {
                         </div>
                         <div
                             className="btn back-800 border-color-gray color-white file-upload"
-                            title={I18.f('ADD_ZIP_TITLE')}
+                            title={I18.f('ADD_FOLDER_TITLE')}
                         >
-                            {I18.f('ADD_ZIP')}
-                            <input type="file" aria-label={I18.f('ADD_ZIP')} accept={ZIP_TYPES} onChange={onAddZip} />
+                            {I18.f('ADD_FOLDER')}
+                            <input
+                                type="file"
+                                aria-label={I18.f('ADD_FOLDER')}
+                                ref={enableDirectoryPicking}
+                                onChange={onAddFolder}
+                            />
                         </div>
                     </span>
+                )}
+                {FileSystem.native ? null : (
+                    <div
+                        className="btn back-800 border-color-gray color-white file-upload"
+                        title={I18.f('ADD_ZIP_TITLE')}
+                    >
+                        {I18.f('ADD_ZIP')}
+                        <input type="file" aria-label={I18.f('ADD_ZIP')} accept={ZIP_TYPES} onChange={onAddZip} />
+                    </div>
                 )}
 
                 <button

@@ -67,6 +67,11 @@ FILE_NAME;Имя файла:
 FILE_NAME_TITLE;Имя результирующего файла
 SAVE_PATH;Путь для сохранения
 SAVE_PATH_TITLE;Путь для сохранения результатов упаковки
+SAVE_PATH_SELECT;Выбрать папку для экспорта
+SAVE_PATH_CLEAR;Снова скачивать ZIP
+SAVE_PATH_ZIP;Скачать ZIP
+SAVE_PATH_DENIED;Нет разрешения на запись в папку %s.
+READ_FILES_ERROR;Не удалось прочитать файлы
 WIDTH;Ширина:
 WIDTH_TITLE;Максимальная ширина текстуры
 HEIGHT;Высота:

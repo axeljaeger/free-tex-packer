@@ -1061,3 +1061,17 @@ html, body {
     outline: 2px solid #888;
     outline-offset: -2px;
 }
+
+.clear-btn {
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 2px;
+    padding: 0 4px;
+    line-height: 20px;
+    font-weight: bold;
+}
+
+.pack-properties-containter td > input[readonly] {
+    cursor: default;
+}

@@ -27,21 +27,49 @@ function readAsDataUrl(file: Blob): Promise<string> {
     });
 }
 
-/** Loads the PNG, JPEG and GIF files among `files`, keyed by file name; other files are skipped. */
-export async function loadLocalImages(files: Iterable<File>): Promise<Record<string, LoadedImage>> {
+/** True for PNG, JPEG and GIF files, by type or, where the browser gives none, by extension. */
+export function isImageFile(file: File): boolean {
+    if (file.type) return IMAGE_TYPES.includes(file.type);
+    return IMAGE_EXTENSIONS.includes(file.name.split('.').pop()?.toLowerCase() ?? '');
+}
+
+/** True for a file name with the extension of a PNG, JPEG or GIF image. */
+export function hasImageExtension(name: string): boolean {
+    return IMAGE_EXTENSIONS.includes(name.split('.').pop()?.toLowerCase() ?? '');
+}
+
+/** Loads the images among `entries`, keyed by their path; other files are skipped. */
+export async function loadImageFiles(
+    entries: Iterable<{ path: string; file: File }>,
+): Promise<Record<string, LoadedImage>> {
     const loaded: Record<string, LoadedImage> = {};
-    for (const file of files) {
-        if (!IMAGE_TYPES.includes(file.type)) continue;
-        const fsPath: FsPath = { name: file.name, path: file.name, folder: '' };
-        loaded[file.name] = await createImage(await readAsDataUrl(file), fsPath);
+    for (const { path, file } of entries) {
+        if (!isImageFile(file)) continue;
+        const fsPath: FsPath = { name: path, path, folder: '' };
+        loaded[path] = await createImage(await readAsDataUrl(file), fsPath);
     }
     return loaded;
 }
 
+/** Loads the PNG, JPEG and GIF files among `files`, keyed by file name; other files are skipped. */
+export function loadLocalImages(files: Iterable<File>): Promise<Record<string, LoadedImage>> {
+    return loadImageFiles(Array.from(files, (file) => ({ path: file.name, file })));
+}
+
+/**
+ * Loads the images of a folder chosen with a directory input, keyed by their
+ * path from that folder on, such as `sprites/hero/walk_1.png`.
+ */
+export function loadFolderInputImages(files: Iterable<File>): Promise<Record<string, LoadedImage>> {
+    const entries = Array.from(files, (file) => ({ path: file.webkitRelativePath || file.name, file })).filter(
+        ({ path }) => !path.toUpperCase().includes('__MACOSX') && !path.split('/').some((part) => part.startsWith('.')),
+    );
+    return loadImageFiles(entries);
+}
+
 /** True for the image files of a ZIP, without the `__MACOSX` resource forks. */
 export function isZipImage(name: string): boolean {
-    const ext = name.split('.').pop()?.toLowerCase() ?? '';
-    return IMAGE_EXTENSIONS.includes(ext) && !name.toUpperCase().includes('__MACOSX');
+    return hasImageExtension(name) && !name.toUpperCase().includes('__MACOSX');
 }
 
 /** Loads the images in a ZIP archive, keyed by their path inside it. Rejects for an invalid archive. */

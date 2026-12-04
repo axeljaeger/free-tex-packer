@@ -67,6 +67,11 @@ FILE_NAME;File name:
 FILE_NAME_TITLE;Result file name
 SAVE_PATH;Save path
 SAVE_PATH_TITLE;Path to save pack results
+SAVE_PATH_SELECT;Choose the folder to export into
+SAVE_PATH_CLEAR;Download as ZIP again
+SAVE_PATH_ZIP;ZIP download
+SAVE_PATH_DENIED;No permission to write to the folder %s.
+READ_FILES_ERROR;The files could not be read
 WIDTH;Width:
 WIDTH_TITLE;Max texture width
 HEIGHT;Height:

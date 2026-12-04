@@ -15,7 +15,7 @@ import {
 import FileSystem from 'platform/FileSystem';
 
 import { startExport } from '../app/controller';
-import { openDialog, setPackOptions, useAppStore } from '../store/appStore';
+import { openDialog, setPackOptions, showMessage, useAppStore } from '../store/appStore';
 import I18 from '../utils/I18';
 import { Checkbox, DraftInput, PropertyRow, Select, toNumber } from './fields';
 
@@ -54,8 +54,17 @@ export default function PackProperties() {
     const packer = getPackerByType(options.packer);
 
     const selectSavePath = async () => {
-        const dir = await FileSystem.selectFolder();
-        if (dir) set({ savePath: dir });
+        try {
+            const dir = await FileSystem.selectFolder();
+            if (dir) set({ savePath: dir });
+        } catch (error) {
+            showMessage(I18.f('EXPORTER_ERROR', error instanceof Error ? error.message : String(error)));
+        }
+    };
+
+    const clearSavePath = async () => {
+        await FileSystem.clearFolder();
+        set({ savePath: '' });
     };
 
     return (
@@ -243,26 +252,57 @@ export default function PackProperties() {
                                 />
                             )}
                         </PropertyRow>
-                        <PropertyRow label="FILE_NAME" hidden={FileSystem.native}>
+                        {/* The name of the ZIP download; an export into a folder keeps the texture names. */}
+                        <PropertyRow label="FILE_NAME" hidden={FileSystem.native || !!options.savePath}>
                             {(id) => (
                                 <DraftInput id={id} value={options.fileName} onCommit={(v) => set({ fileName: v })} />
                             )}
                         </PropertyRow>
                         <PropertyRow
                             label="SAVE_PATH"
-                            hidden={!FileSystem.native}
+                            hidden={!FileSystem.native && !FileSystem.canSaveToFolder}
                             extra={
-                                <button
-                                    type="button"
-                                    className="folder-btn back-800"
-                                    aria-label={I18.f('SAVE_PATH')}
-                                    onClick={() => void selectSavePath()}
-                                ></button>
+                                <>
+                                    <button
+                                        type="button"
+                                        className="folder-btn back-800"
+                                        aria-label={I18.f('SAVE_PATH_SELECT')}
+                                        title={I18.f('SAVE_PATH_SELECT')}
+                                        onClick={() => void selectSavePath()}
+                                    ></button>
+                                    {!FileSystem.native && options.savePath ? (
+                                        <button
+                                            type="button"
+                                            className="clear-btn back-800 color-white"
+                                            aria-label={I18.f('SAVE_PATH_CLEAR')}
+                                            title={I18.f('SAVE_PATH_CLEAR')}
+                                            onClick={() => void clearSavePath()}
+                                        >
+                                            ×
+                                        </button>
+                                    ) : null}
+                                </>
                             }
                         >
-                            {(id) => (
-                                <DraftInput id={id} value={options.savePath} onCommit={(v) => set({ savePath: v })} />
-                            )}
+                            {(id) =>
+                                FileSystem.native ? (
+                                    <DraftInput
+                                        id={id}
+                                        value={options.savePath}
+                                        onCommit={(v) => set({ savePath: v })}
+                                    />
+                                ) : (
+                                    // The browser only names the folder it may write to; it can't be typed in.
+                                    <input
+                                        id={id}
+                                        type="text"
+                                        readOnly
+                                        className="border-color-gray"
+                                        value={options.savePath}
+                                        placeholder={I18.f('SAVE_PATH_ZIP')}
+                                    />
+                                )
+                            }
                         </PropertyRow>
                         <tr>
                             <td colSpan={3} className="center-align">

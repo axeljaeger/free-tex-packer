@@ -66,6 +66,11 @@ FILE_NAME;Dateiname:
 FILE_NAME_TITLE;Dateiname der Ausgabedatei
 SAVE_PATH;Speicherpfad
 SAVE_PATH_TITLE;Speicherpfad der Datei
+SAVE_PATH_SELECT;Ordner für den Export wählen
+SAVE_PATH_CLEAR;Wieder als ZIP herunterladen
+SAVE_PATH_ZIP;ZIP-Download
+SAVE_PATH_DENIED;Keine Berechtigung, in den Ordner %s zu schreiben.
+READ_FILES_ERROR;Die Dateien konnten nicht gelesen werden
 WIDTH;Breite (px):
 WIDTH_TITLE;Maximale Breite der Textur
 HEIGHT;Höhe (px):
