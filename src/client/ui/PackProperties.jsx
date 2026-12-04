@@ -11,6 +11,7 @@ import filters from '../filters';
 import { getFilterByType } from '../filters';
 
 import I18 from '../utils/I18';
+import { removeLegacyOptions } from '../utils/packOptions';
 
 import {Observer, GLOBAL_EVENT} from '../Observer';
 
@@ -67,7 +68,7 @@ class PackProperties extends React.Component {
     }
     
     applyOptionsDefaults(data) {
-        if(!data) data = {};
+        data = removeLegacyOptions(data || {});
         
         data.textureName = data.textureName || "texture";
         data.textureFormat = data.textureFormat || "png";
@@ -77,8 +78,6 @@ class PackProperties extends React.Component {
         data.filter = getFilterByType(data.filter) ? data.filter : filters[0].type;
         data.exporter = getExporterByType(data.exporter) ? data.exporter : exporters[0].type;
         data.base64Export = data.base64Export === undefined ? false : data.base64Export;
-        data.tinify = data.tinify === undefined ? false : data.tinify;
-        data.tinifyKey = data.tinifyKey === undefined ? "" : data.tinifyKey;
         data.fileName = data.fileName || "pack-result";
         data.savePath = data.savePath || "";
         data.width = data.width === undefined ? 2048 : data.width;
@@ -128,8 +127,6 @@ class PackProperties extends React.Component {
         data.removeFileExtension = ReactDOM.findDOMNode(this.refs.removeFileExtension).checked;
         data.prependFolderName = ReactDOM.findDOMNode(this.refs.prependFolderName).checked;
         data.base64Export = ReactDOM.findDOMNode(this.refs.base64Export).checked;
-        data.tinify = ReactDOM.findDOMNode(this.refs.tinify).checked;
-        data.tinifyKey = ReactDOM.findDOMNode(this.refs.tinifyKey).value;
         data.scale = Number(ReactDOM.findDOMNode(this.refs.scale).value);
         data.filter = ReactDOM.findDOMNode(this.refs.filter).value;
         data.exporter = ReactDOM.findDOMNode(this.refs.exporter).value;
@@ -158,8 +155,6 @@ class PackProperties extends React.Component {
         ReactDOM.findDOMNode(this.refs.removeFileExtension).checked = this.packOptions.removeFileExtension;
         ReactDOM.findDOMNode(this.refs.prependFolderName).checked = this.packOptions.prependFolderName;
         ReactDOM.findDOMNode(this.refs.base64Export).checked = this.packOptions.base64Export;
-        ReactDOM.findDOMNode(this.refs.tinify).checked = this.packOptions.tinify;
-        ReactDOM.findDOMNode(this.refs.tinifyKey).value = this.packOptions.tinifyKey;
         ReactDOM.findDOMNode(this.refs.scale).value = Number(this.packOptions.scale);
         ReactDOM.findDOMNode(this.refs.filter).value = this.packOptions.filter;
         ReactDOM.findDOMNode(this.refs.exporter).value = this.packOptions.exporter;
@@ -296,16 +291,6 @@ class PackProperties extends React.Component {
                             <tr title={I18.f("BASE64_EXPORT_TITLE")}>
                                 <td>{I18.f("BASE64_EXPORT")}</td>
                                 <td><input ref="base64Export" className="border-color-gray" type="checkbox" defaultChecked={this.packOptions.base64Export ? "checked" : ""} onChange={this.onExporterPropChanged} /></td>
-                                <td></td>
-                            </tr>
-                            <tr title={I18.f("TINIFY_TITLE")}>
-                                <td>{I18.f("TINIFY")}</td>
-                                <td><input ref="tinify" className="border-color-gray" type="checkbox" defaultChecked={this.packOptions.tinify ? "checked" : ""} onChange={this.onExporterPropChanged} /></td>
-                                <td></td>
-                            </tr>
-                            <tr title={I18.f("TINIFY_KEY_TITLE")}>
-                                <td>{I18.f("TINIFY_KEY")}</td>
-                                <td><input ref="tinifyKey" type="text" className="border-color-gray" defaultValue={this.packOptions.tinifyKey} onBlur={this.onExporterPropChanged} /></td>
                                 <td></td>
                             </tr>
                             <tr title={I18.f("SCALE_TITLE")}>

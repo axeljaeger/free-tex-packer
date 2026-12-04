@@ -4,7 +4,6 @@ import TextureRenderer from './utils/TextureRenderer';
 import { getFilterByType } from './filters';
 import I18 from './utils/I18';
 import { startExporter } from './exporters';
-import Tinifyer from 'platform/Tinifyer';
 import Downloader from 'platform/Downloader';
 
 let INSTANCE = null;
@@ -89,11 +88,6 @@ class APP {
             return;
         }
 
-        if (this.packOptions.tinify && !this.packOptions.tinifyKey) {
-            Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f("NO_TINIFY_KEY_ERROR"));
-            return;
-        }
-
         Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
         setTimeout(() => this.doExport(), 0);
     }
@@ -117,15 +111,6 @@ class APP {
             let parts = imageData.split(",");
             parts.shift();
             imageData = parts.join(",");
-
-            try {
-                imageData = await Tinifyer.start(imageData, this.packOptions);
-            }
-            catch (e) {
-                Observer.emit(GLOBAL_EVENT.HIDE_SHADER);
-                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, e);
-                return;
-            }
 
             files.push({
                 name: `${fName}.${this.packOptions.textureFormat}`,

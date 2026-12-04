@@ -1,5 +1,4 @@
 const path = require('path');
-const tinify = require('tinify');
 const argv = require('optimist').argv;
 const windowStateKeeper = require('electron-window-state');
 const {app, BrowserWindow, ipcMain, Menu, shell} = require('electron');
@@ -330,26 +329,6 @@ app.on('activate', function () {
     if (mainWindow === null) {
         createWindow();
     }
-});
-
-ipcMain.on('tinify', (e, data) => {
-    tinify.key = data.key;
-    tinify.fromBuffer(Buffer.from(data.imageData, 'base64')).toBuffer((err, res) => {
-        if (err) {
-            e.sender.send('tinify-complete', {
-                success: false,
-                uid: data.uid,
-                error: err.message
-            });
-            return;
-        }
-        
-        e.sender.send('tinify-complete', {
-            success: true,
-            uid: data.uid,
-            data: res.toString('base64')
-        });
-    });
 });
 
 ipcMain.on('update-app-info', (e, data) => {

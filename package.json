@@ -4,10 +4,8 @@
   "version": "0.6.7",
   "description": "Free online texture packer",
   "url": "https://axeljaeger.github.io/free-tex-packer/",
-  "download": "https://github.com/odrick/free-tex-packer/releases",
   "webApp": "https://axeljaeger.github.io/free-tex-packer/",
   "main": "src/index.js",
-  "tinifyUrl": "https://free-tex-packer.com/server/tinify.php",
   "localizations": [
     "en",
     "es",
