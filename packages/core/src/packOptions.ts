@@ -1,6 +1,7 @@
 import exporters, { getExporterByType } from './exporters';
 import filters, { getFilterByType } from './filters';
 import packers, { getPackerByType } from './packers';
+import { applyTextureSettingsDefaults, type TextureSettings } from './textures/settings';
 
 /**
  * Pack options that older versions wrote into projects and localStorage
@@ -18,10 +19,8 @@ export function removeLegacyOptions<T extends object>(data: T): Omit<T, (typeof 
 }
 
 /** The pack settings as the app stores them in localStorage and project files. */
-export interface PackOptions {
+export interface PackOptions extends TextureSettings {
     textureName: string;
-    /** Image format of the sheet, `png` or `jpg`. */
-    textureFormat: string;
     removeFileExtension: boolean;
     prependFolderName: boolean;
     base64Export: boolean;
@@ -76,7 +75,7 @@ export function applyPackOptionsDefaults(input: unknown): PackOptions {
 
     return {
         textureName: str(data['textureName']) || 'texture',
-        textureFormat: str(data['textureFormat']) || 'png',
+        ...applyTextureSettingsDefaults(data),
         removeFileExtension: bool(data['removeFileExtension'], false),
         prependFolderName: bool(data['prependFolderName'], true),
         base64Export: bool(data['base64Export'], false),

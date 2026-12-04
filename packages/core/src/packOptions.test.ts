@@ -24,6 +24,13 @@ describe('applyPackOptionsDefaults', () => {
         expect(applyPackOptionsDefaults(null)).toEqual({
             textureName: 'texture',
             textureFormat: 'png',
+            textureQuality: 80,
+            textureLossless: false,
+            pngOptimizeLevel: 0,
+            ktx2Mode: 'uastc',
+            ktx2Mipmaps: false,
+            ktx2Zstd: true,
+            premultiplyAlpha: false,
             removeFileExtension: false,
             prependFolderName: true,
             base64Export: false,

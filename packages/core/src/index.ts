@@ -20,6 +20,7 @@ export * from './project';
 export * from './sheet';
 export * from './splitters';
 export { default as splitters } from './splitters';
+export * from './textures';
 export * from './trim';
 export type * from './types';
 export { smartSortImages } from './utils/smartSort';

@@ -7,6 +7,8 @@ export interface SheetSizeOptions {
     powerOfTwo?: boolean;
     padding?: number;
     extrude?: number;
+    /** Rounds width and height up to a multiple of this, such as 4 for block-compressed KTX2. */
+    sizeMultiple?: number;
 }
 
 /** The smallest power of two that is at least `value`. */
@@ -43,6 +45,12 @@ export function getSheetSize(
     if (options.powerOfTwo) {
         width = nextPowerOfTwo(width);
         height = nextPowerOfTwo(height);
+    }
+
+    const multiple = options.sizeMultiple || 1;
+    if (multiple > 1) {
+        width = Math.ceil(width / multiple) * multiple;
+        height = Math.ceil(height / multiple) * multiple;
     }
 
     return { width, height };
