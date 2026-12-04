@@ -42,6 +42,12 @@ KTX2_ZSTD_TITLE;Дополнительно сжать данные UASTC чер�
 PREMULTIPLY_ALPHA;Premultiplied alpha:
 PREMULTIPLY_ALPHA_TITLE;Умножить цвет на альфу перед сжатием
 KTX2_NOTE;KTX2 использует размеры, кратные 4 px, и отступ не меньше 2 px, с мипмапами — степени двойки.
+FALLBACK_FORMAT;Запасной формат:
+FALLBACK_FORMAT_TITLE;Дополнительно сохранить каждую текстуру в этом формате того же размера, для движков и устройств без основного формата
+FALLBACK_NONE;нет
+COMPRESSION_PREVIEW;Предпросмотр:
+COMPRESSION_PREVIEW_TITLE;Показать текстуры такими, какими они станут после кодирования, и размер файлов
+PREVIEW_ENCODING;Кодирование...
 ENCODING_PROGRESS;Кодирование %s: текстура %d из %d...
 REMOVE_FILE_EXT;Удалить расширение:
 REMOVE_FILE_EXT_TITLE;Удаляет расширения файла при экспорте

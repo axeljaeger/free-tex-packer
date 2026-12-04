@@ -161,3 +161,25 @@ describe('KTX2', () => {
         expect(pixels[i]).toBeLessThan(156);
     });
 });
+
+describe('decode', () => {
+    it.each(['etc1s', 'uastc'] as const)(
+        'reads KTX2 (%s) back with the transcoder in the encoder module, like three.js does',
+        async (mode) => {
+            const texture = await encodeTexture(
+                gradient(),
+                settings({ textureFormat: 'ktx2', ktx2Mode: mode }),
+                codecs,
+            );
+            const decoded = await codecs.decode(texture);
+            const reference = await transcodeKtx2(texture.bytes);
+            expect([decoded.width, decoded.height]).toEqual([16, 12]);
+            expect([...decoded.data]).toEqual([...(reference.pixels[0] ?? [])]);
+        },
+    );
+
+    it('needs the platform decoder for other formats', async () => {
+        const texture = await encodeTexture(gradient(), settings({ textureFormat: 'webp' }), codecs);
+        await expect(codecs.decode(texture)).rejects.toThrow('Cannot decode image/webp here');
+    });
+});

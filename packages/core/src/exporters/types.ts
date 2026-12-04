@@ -21,6 +21,15 @@ export interface AppInfo {
     url: string;
 }
 
+/** One image file of a sheet, as templates see it in `config.images` and `config.fallback`. */
+export interface ExportImage {
+    imageFile: string;
+    /** Pixel format, such as `RGBA8888` or `UASTC`. */
+    format: string;
+    textureFormat: string;
+    mime: string;
+}
+
 /** Settings for one exported sheet, passed to the template as `config`. */
 export interface ExportOptions {
     /** Base name of the image file, without extension. Defaults to `texture`. */
@@ -42,6 +51,8 @@ export interface ExportOptions {
     base64Export?: boolean;
     trimMode?: 'trim' | 'crop';
     trimSpriteNames?: boolean;
+    /** The same sheet in a second format, such as PNG next to KTX2. */
+    fallback?: ExportImage;
 }
 
 /** What a template sees as `config`. */
@@ -51,6 +62,8 @@ export interface ExportConfig extends ExportOptions {
     format: string;
     scale: number;
     base64Prefix: string;
+    /** Every image of the sheet: the main one first, then the fallback if there is one. */
+    images: ExportImage[];
 }
 
 /** What a template sees for each entry of `rects`. */

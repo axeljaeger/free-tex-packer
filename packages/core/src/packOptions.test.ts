@@ -31,6 +31,7 @@ describe('applyPackOptionsDefaults', () => {
             ktx2Mipmaps: false,
             ktx2Zstd: true,
             premultiplyAlpha: false,
+            fallbackFormat: 'none',
             removeFileExtension: false,
             prependFolderName: true,
             base64Export: false,

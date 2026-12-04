@@ -140,3 +140,31 @@ describe('formatters', () => {
         expect(formatters.escapeName('a/b\\c%d#e:f;g')).toBe('a-b-c%25d%23e%3Af%3Bg');
     });
 });
+
+describe('fallback image', () => {
+    const fallback = { imageFile: 'atlas.png', format: 'RGBA8888', textureFormat: 'png', mime: 'image/png' };
+    const ktx2 = {
+        ...SAMPLE_OPTIONS,
+        imageFile: 'atlas.ktx2',
+        format: 'UASTC',
+        textureFormat: 'ktx2',
+        mime: 'image/ktx2',
+        fallback,
+    };
+
+    it('lists every image in config.images, main image first', () => {
+        expect(prepareData([], ktx2).config.images).toEqual([
+            { imageFile: 'atlas.ktx2', format: 'UASTC', textureFormat: 'ktx2', mime: 'image/ktx2' },
+            fallback,
+        ]);
+        expect(prepareData([], SAMPLE_OPTIONS).config.images).toHaveLength(1);
+    });
+
+    it.each(['JsonHash.mst', 'JsonArray.mst', 'Unreal.mst'])('%s names the fallback in meta', (template) => {
+        const output = renderExporter(readTemplate(template), sampleSheet(), ktx2, TEST_APP_INFO);
+        const meta = (JSON.parse(output) as { meta: Record<string, unknown> }).meta;
+        expect(meta['image']).toBe('atlas.ktx2');
+        expect(meta['format']).toBe('UASTC');
+        expect(meta['fallback']).toEqual({ image: 'atlas.png', format: 'RGBA8888' });
+    });
+});

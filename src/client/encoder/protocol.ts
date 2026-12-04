@@ -1,7 +1,9 @@
-import type { EncodedTexture, TextureSettings } from '@free-tex-packer/core';
+import type { EncodedTexture, RgbaImage, TextureSettings } from '@free-tex-packer/core';
 
-export interface EncodeRequest {
+export interface WorkerRequest {
     id: number;
+    /** `encode` returns the file; `preview` encodes, decodes again and returns the pixels. */
+    kind: 'encode' | 'preview';
     width: number;
     height: number;
     /** RGBA pixels; transferred to the worker. */
@@ -9,6 +11,12 @@ export interface EncodeRequest {
     settings: TextureSettings;
 }
 
-export type EncodeResponse =
-    | { id: number; ok: true; texture: EncodedTexture }
-    | { id: number; ok: false; error: string };
+/** What a compressed sheet looks like after decoding, and how big its file is. */
+export interface TexturePreview {
+    image: RgbaImage;
+    byteLength: number;
+}
+
+export type WorkerResult = EncodedTexture | TexturePreview;
+
+export type WorkerResponse = { id: number; ok: true; result: WorkerResult } | { id: number; ok: false; error: string };

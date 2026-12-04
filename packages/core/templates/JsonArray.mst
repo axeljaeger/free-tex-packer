@@ -33,6 +33,12 @@
     "version": "{{appInfo.version}}",
     "image": "{{^config.base64Export}}{{config.imageFile}}{{/config.base64Export}}{{#config.base64Export}}{{{config.base64Prefix}}}{{{config.imageData}}}{{/config.base64Export}}",
     "format": "{{config.format}}",
+    {{#config.fallback}}
+    "fallback": {
+      "image": "{{imageFile}}",
+      "format": "{{format}}"
+    },
+    {{/config.fallback}}
     "size": {
       "w": {{config.imageWidth}},
       "h": {{config.imageHeight}}
