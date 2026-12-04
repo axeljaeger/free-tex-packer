@@ -1,11 +1,35 @@
 version: 2
 updates:
+  # The root lockfile covers the npm workspaces in packages/*.
+  # electron/ is frozen until it is replaced by Tauri and is not updated.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    # Wait a few days before proposing a fresh release, so a compromised or
+    # broken publish is usually pulled before it reaches a PR.
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
+    commit-message:
+      prefix: deps
+      prefix-development: deps-dev
+    # A dependency goes into the first group it matches. The families come
+    # first, so packages that must move together arrive in one PR, majors included.
     groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom", "@vitejs/plugin-react"]
+      vite:
+        patterns: ["vite", "vite-plugin-pwa", "workbox-*"]
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
+      playwright:
+        patterns: ["@playwright/*", "playwright"]
+      codecs:
+        patterns: ["@jsquash/*", "ktx2-encoder", "ktx-parse", "three"]
+      mustache:
+        patterns: ["mustache", "@types/mustache", "@jvitela/mustache-wax"]
       dev-dependencies:
         dependency-type: development
         update-types: [minor, patch]
@@ -17,6 +41,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci
     groups:
       actions:
         patterns: ["*"]

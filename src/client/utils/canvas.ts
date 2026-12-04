@@ -1,4 +1,4 @@
-import type { Filter, PixelBuffer } from '@free-tex-packer/core';
+import type { Filter, PixelBuffer, SpriteFrame } from '@free-tex-packer/core';
 
 export function createCanvas(width: number, height: number): HTMLCanvasElement {
     const canvas = document.createElement('canvas');
@@ -44,4 +44,39 @@ export function scaleCanvas(canvas: HTMLCanvasElement, scale: number): HTMLCanva
     const scaled = createCanvas(Math.round(canvas.width * scale) || 1, Math.round(canvas.height * scale) || 1);
     context2d(scaled).drawImage(canvas, 0, 0, canvas.width, canvas.height, 0, 0, scaled.width, scaled.height);
     return scaled;
+}
+
+/**
+ * Draws one sprite of `sheet` into `buffer`, rotated back to how it was added.
+ * The buffer gets the original image size with the trimmed margins, or only the
+ * trimmed area with `keepTrim` for a trimmed sprite. `inverseRotation` is for
+ * sheets whose tool rotated sprites the other way round.
+ */
+export function drawSprite(
+    buffer: HTMLCanvasElement,
+    sheet: CanvasImageSource,
+    sprite: SpriteFrame,
+    { keepTrim = false, inverseRotation = false }: { keepTrim?: boolean; inverseRotation?: boolean } = {},
+): void {
+    const trimmed = sprite.trimmed && keepTrim;
+    const { frame, spriteSourceSize: source, sourceSize } = sprite;
+    buffer.width = trimmed ? source.w : sourceSize.w;
+    buffer.height = trimmed ? source.h : sourceSize.h;
+
+    const ctx = context2d(buffer);
+    ctx.clearRect(0, 0, buffer.width, buffer.height);
+
+    if (sprite.rotated) {
+        ctx.save();
+        ctx.translate(source.x + source.w / 2, source.y + source.h / 2);
+        ctx.rotate(inverseRotation ? Math.PI / 2 : -Math.PI / 2);
+        const dx = trimmed ? source.y - source.h / 2 : -source.h / 2;
+        const dy = trimmed ? -(source.x + source.w / 2) : -source.w / 2;
+        ctx.drawImage(sheet, frame.x, frame.y, frame.h, frame.w, dx, dy, source.h, source.w);
+        ctx.restore();
+    } else {
+        const dx = trimmed ? 0 : source.x;
+        const dy = trimmed ? 0 : source.y;
+        ctx.drawImage(sheet, frame.x, frame.y, frame.w, frame.h, dx, dy, source.w, source.h);
+    }
 }
