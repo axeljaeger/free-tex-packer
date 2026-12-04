@@ -1,16 +1,12 @@
-import MaxRectsPacker from "./MaxRectsPacker";
-import MaxRectsBin from "./MaxRectsBin";
-import OptimalPacker from "./OptimalPacker";
+import MaxRectsPacker from './MaxRectsPacker';
+import MaxRectsBin from './MaxRectsBin';
+import OptimalPacker from './OptimalPacker';
 
-const list = [
-    MaxRectsBin,
-    MaxRectsPacker,
-    OptimalPacker
-];
+const list = [MaxRectsBin, MaxRectsPacker, OptimalPacker];
 
 function getPackerByType(type) {
-    for(let item of list) {
-        if(item.type === type) {
+    for (const item of list) {
+        if (item.type === type) {
             return item;
         }
     }

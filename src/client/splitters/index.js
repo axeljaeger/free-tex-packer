@@ -5,18 +5,11 @@ import XML from './XML';
 import UIKit from './UIKit';
 import Spine from './Spine';
 
-const list = [
-    Grid,
-    JsonHash,
-    JsonArray,
-    XML,
-    UIKit,
-    Spine
-];
+const list = [Grid, JsonHash, JsonArray, XML, UIKit, Spine];
 
 function getSplitterByType(type) {
-    for(let item of list) {
-        if(item.type === type) {
+    for (const item of list) {
+        if (item.type === type) {
             return item;
         }
     }
@@ -24,11 +17,11 @@ function getSplitterByType(type) {
 }
 
 function getSplitterByData(data, cb) {
-    for(let item of list) {
-        if(item.type !== Grid.type) {
+    for (const item of list) {
+        if (item.type !== Grid.type) {
             item.check(data, (checked) => {
-                if(checked) {
-                    if(cb) {
+                if (checked) {
+                    if (cb) {
                         cb(item);
                         cb = null;
                     }
@@ -36,7 +29,7 @@ function getSplitterByData(data, cb) {
             });
         }
     }
-    
+
     return getDefaultSplitter();
 }
 

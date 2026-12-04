@@ -32,10 +32,6 @@ PREPEND_FOLDER;Mantener carpetas
 PREPEND_FOLDER_TITLE;Mantiene el nombre de carpetas
 BASE64_EXPORT_TITLE;Exporta a formato base64 (si es posible)
 BASE64_EXPORT;Exporta a base64
-TINIFY_TITLE;Tinify usando https://tinypng.com
-TINIFY;Tinify
-TINIFY_KEY_TITLE;TinyPNG key https://tinypng.com/developers 
-TINIFY_KEY;TinyPNG key
 DISABLE_SMOOTHING;Deshabilitar suavizado
 DISABLE_SMOOTHING_TITLE;Deshabilitar suavizado de imagen
 SCALE;Escala:
@@ -80,15 +76,11 @@ INVALID_SIZE_ERROR;Tamaño incorrecto. Min: %sx%s
 NO_IMAGES_ERROR;Por favor, primero añada imágenes
 CLEAR_WARNING;¿Quiéres borrar todas las imágenes?
 INVALID_ZIP_ERROR;Fichero zip incorrecto
-NO_TINIFY_KEY_ERROR;Por favor, escriba su TinyPNG key https://tinypng.com/developers
-TINIFY_ERROR;Tinify error: %s
-TINIFY_ERROR_COMMON;Tinify error...
 OLD_BROWSER_MESSAGE1;Lo sentimos, su navegador es muy viejo para esta aplicación...
 OLD_BROWSER_MESSAGE2;Por favor, utilice un navegador más actualizado.
 ABOUT_HOMEPAGE;Página principal:
 ABOUT_SOURCES;Sources:
 ABOUT_BUGS;Bugtracker:
-ABOUT_APPS;Download app:
 ABOUT_WEB;Web version:
 ABOUT_LIBS;Used libs:
 ABOUT_GULP_VERSION;Gulp module:
@@ -138,3 +130,6 @@ SELECT_DATA_FILE;Datos
 SPLITTER;Desembalaje atlas
 SPLITTER_ERROR_NO_FRAMES;No se ha encontrado ningún sprite. Quizás el formato del atlas sea incorrecto.
 HOLD_TRIM;Mantener corte:
+PWA_UPDATE_AVAILABLE;Hay una nueva versión de Free texture packer disponible. ¿Recargar ahora?
+PWA_RELOAD;Recargar
+PWA_LATER;Más tarde

@@ -1,0 +1,35 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "lib": ["ES2023", "DOM", "DOM.Iterable", "WebWorker.ImportScripts"],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "useUnknownInCatchVariables": true,
+
+        "allowJs": true,
+        "checkJs": false,
+
+        "types": ["vite/client", "vite-plugin-pwa/client"],
+        "paths": {
+            "platform/*": ["./src/client/platform/web/*"]
+        }
+    },
+    "include": ["src"],
+    "exclude": ["node_modules", "dist", "electron", "src/client/platform/electron"]
+}

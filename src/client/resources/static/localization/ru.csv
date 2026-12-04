@@ -32,10 +32,6 @@ PREPEND_FOLDER;Добавить путь:
 PREPEND_FOLDER_TITLE;Добавить путь к имени файла
 BASE64_EXPORT_TITLE;Экспортировать в формате base64 (при возможности)
 BASE64_EXPORT;Экспортировать в base64
-TINIFY_TITLE;Оптимизировать, используя TinyPNG https://tinypng.com
-TINIFY;Оптимизировать TinyPNG
-TINIFY_KEY_TITLE;Ключ TinyPNG https://tinypng.com/developers 
-TINIFY_KEY;Ключ TinyPNG
 DISABLE_SMOOTHING;Отключить сглаживание
 DISABLE_SMOOTHING_TITLE;Отключить сглаживание изображения
 SCALE;Масштаб:
@@ -80,15 +76,11 @@ INVALID_SIZE_ERROR;Неверный размер. Минимально возм�
 NO_IMAGES_ERROR;Добавьте сначала изображения
 CLEAR_WARNING;Действительно удалить все изображения?
 INVALID_ZIP_ERROR;Неверный zip файл
-NO_TINIFY_KEY_ERROR;Пожалуйста, укажите Ваш ключ TinyPNG https://tinypng.com/developers
-TINIFY_ERROR;Ошибка при оптимизации: %s
-TINIFY_ERROR_COMMON;Ошибка при оптимизации...
 OLD_BROWSER_MESSAGE1;Извините, но Ваш браузер устарел...
 OLD_BROWSER_MESSAGE2;Пожалуйста, установите и используйте один из современных браузеров:
 ABOUT_HOMEPAGE;Домашняя страница:
 ABOUT_SOURCES;Исходники:
 ABOUT_BUGS;Сообщить об ошибке:
-ABOUT_APPS;Скачать приложение:
 ABOUT_WEB;Web-версия:
 ABOUT_LIBS;Используемые библиотеки:
 ABOUT_GULP_VERSION;Модуль для gulp:
@@ -138,3 +130,6 @@ SELECT_DATA_FILE;Данные
 SPLITTER;Распаковка атласа
 SPLITTER_ERROR_NO_FRAMES;Не найдено ни одного спрайта. Возможно, формат атласа неверен.
 HOLD_TRIM;Обрезать:
+PWA_UPDATE_AVAILABLE;Доступна новая версия Free texture packer. Перезагрузить сейчас?
+PWA_RELOAD;Перезагрузить
+PWA_LATER;Позже

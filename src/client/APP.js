@@ -4,13 +4,11 @@ import TextureRenderer from './utils/TextureRenderer';
 import { getFilterByType } from './filters';
 import I18 from './utils/I18';
 import { startExporter } from './exporters';
-import Tinifyer from 'platform/Tinifyer';
 import Downloader from 'platform/Downloader';
 
 let INSTANCE = null;
 
 class APP {
-
     constructor() {
         INSTANCE = this;
 
@@ -46,13 +44,12 @@ class APP {
     }
 
     pack() {
-        let keys = Object.keys(this.images);
+        const keys = Object.keys(this.images);
 
         if (keys.length > 0) {
             Observer.emit(GLOBAL_EVENT.SHOW_SHADER);
             setTimeout(() => this.doPack(), 0);
-        }
-        else {
+        } else {
             this.doPack();
         }
     }
@@ -64,13 +61,13 @@ class APP {
     onPackComplete(res) {
         this.packResult = [];
 
-        for (let data of res) {
-            let renderer = new TextureRenderer(data, this.packOptions);
+        for (const data of res) {
+            const renderer = new TextureRenderer(data, this.packOptions);
 
             this.packResult.push({
                 data: data,
                 buffer: renderer.buffer,
-                renderer: renderer
+                renderer: renderer,
             });
         }
 
@@ -84,13 +81,8 @@ class APP {
     }
 
     startExport() {
-        if (!this.packResult || !this.packResult.length) {
-            Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f("NO_IMAGES_ERROR"));
-            return;
-        }
-
-        if (this.packOptions.tinify && !this.packOptions.tinifyKey) {
-            Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f("NO_TINIFY_KEY_ERROR"));
+        if (!this.packResult?.length) {
+            Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('NO_IMAGES_ERROR'));
             return;
         }
 
@@ -99,44 +91,36 @@ class APP {
     }
 
     async doExport() {
-        let exporter = this.packOptions.exporter;
-        let textureName = this.packOptions.textureName;
-        let filterClass = getFilterByType(this.packOptions.filter);
-        let filter = new filterClass();
+        const exporter = this.packOptions.exporter;
+        const textureName = this.packOptions.textureName;
+        const filterClass = getFilterByType(this.packOptions.filter);
+        const filter = new filterClass();
 
-        let files = [];
+        const files = [];
 
         let ix = 0;
-        for (let item of this.packResult) {
+        for (const item of this.packResult) {
+            const fName = textureName + (this.packResult.length > 1 ? `-${ix}` : '');
 
-            let fName = textureName + (this.packResult.length > 1 ? "-" + ix : "");
+            const buffer = item.renderer.scale(this.packOptions.scale);
 
-            let buffer = item.renderer.scale(this.packOptions.scale);
-
-            let imageData = filter.apply(buffer).toDataURL(this.packOptions.textureFormat === "png" ? "image/png" : "image/jpeg");
-            let parts = imageData.split(",");
+            let imageData = filter
+                .apply(buffer)
+                .toDataURL(this.packOptions.textureFormat === 'png' ? 'image/png' : 'image/jpeg');
+            const parts = imageData.split(',');
             parts.shift();
-            imageData = parts.join(",");
-
-            try {
-                imageData = await Tinifyer.start(imageData, this.packOptions);
-            }
-            catch (e) {
-                Observer.emit(GLOBAL_EVENT.HIDE_SHADER);
-                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, e);
-                return;
-            }
+            imageData = parts.join(',');
 
             files.push({
                 name: `${fName}.${this.packOptions.textureFormat}`,
                 content: imageData,
-                base64: true
+                base64: true,
             });
 
             //TODO: move to options
-            let pixelFormat = this.packOptions.textureFormat === "png" ? "RGBA8888" : "RGB888";
+            const pixelFormat = this.packOptions.textureFormat === 'png' ? 'RGBA8888' : 'RGB888';
 
-            let options = {
+            const options = {
                 imageName: `${fName}`,
                 imageFile: `${fName}.${this.packOptions.textureFormat}`,
                 imageData: imageData,
@@ -148,18 +132,17 @@ class APP {
                 prependFolderName: this.packOptions.prependFolderName,
                 base64Export: this.packOptions.base64Export,
                 scale: this.packOptions.scale,
-                trimMode: this.packOptions.trimMode
+                trimMode: this.packOptions.trimMode,
             };
 
             try {
                 files.push({
-                    name: fName + "." + this.packOptions.exporter.fileExt,
-                    content: await startExporter(exporter, item.data, options)
+                    name: `${fName}.${this.packOptions.exporter.fileExt}`,
+                    content: await startExporter(exporter, item.data, options),
                 });
-            }
-            catch (e) {
+            } catch (e) {
                 Observer.emit(GLOBAL_EVENT.HIDE_SHADER);
-                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f("EXPORTER_ERROR", e));
+                Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('EXPORTER_ERROR', e));
                 return;
             }
 

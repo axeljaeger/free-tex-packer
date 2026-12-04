@@ -1,48 +1,32 @@
 import React from 'react';
-import {GLOBAL_EVENT, Observer} from "../Observer";
+import { GLOBAL_EVENT, Observer } from '../Observer';
 
 class ImagesTree extends React.Component {
-    
-    constructor(props) {
-        super(props);
-    }
-
     render() {
-        return (
-            <TreePart data={this.props.data} />
-        );
+        return <TreePart data={this.props.data} />;
     }
 }
 
 class TreePart extends React.Component {
-
-    constructor(props) {
-        super(props);
-    }
-
     render() {
-        if(!this.props.data || !this.props.data.items.length) {
-            return (<span>&nbsp;</span>);
+        if (!this.props.data?.items.length) {
+            return <span>&nbsp;</span>;
         }
 
         return (
             <div>
                 {this.props.data.items.map((item) => {
+                    const key = item.path;
 
-                    let key = item.path;
-
-                    if(item.isFolder) {
-
+                    if (item.isFolder) {
                         return (
-                            <TreeView key={"tree-folder-" + key} data={item}>
-                                <TreePart data={item}/>
+                            <TreeView key={`tree-folder-${key}`} data={item}>
+                                <TreePart data={item} />
                             </TreeView>
                         );
                     }
 
-                    return (
-                        <TreeItem key={"tree-item-" + key} data={item}/>
-                    );
+                    return <TreeItem key={`tree-item-${key}`} data={item} />;
                 })}
             </div>
         );
@@ -50,10 +34,9 @@ class TreePart extends React.Component {
 }
 
 class TreeItem extends React.Component {
-
     constructor(props) {
         super(props);
-        
+
         this.onSelect = this.onSelect.bind(this);
     }
 
@@ -62,9 +45,9 @@ class TreeItem extends React.Component {
             isFolder: false,
             path: this.props.data.path,
             ctrlKey: e.ctrlKey,
-            shiftKey: e.shiftKey
+            shiftKey: e.shiftKey,
         });
-        
+
         e.preventDefault();
         e.stopPropagation();
         return false;
@@ -72,20 +55,24 @@ class TreeItem extends React.Component {
 
     render() {
         return (
-            <div className={"image-list-item" + (this.props.data.img.selected ? " back-400" : "") + (this.props.data.img.current ? " image-list-item-current" : "")} onClick={this.onSelect} >
+            <div
+                className={
+                    'image-list-item' +
+                    (this.props.data.img.selected ? ' back-400' : '') +
+                    (this.props.data.img.current ? ' image-list-item-current' : '')
+                }
+                onClick={this.onSelect}
+            >
                 <div className="image-list-image-container">
-                    <img src={this.props.data.img.src} className="image-list-image" />
+                    <img src={this.props.data.img.src} className="image-list-image" alt="" />
                 </div>
-                <div className="image-list-name-container">
-                    {this.props.data.name}
-                </div>
+                <div className="image-list-name-container">{this.props.data.name}</div>
             </div>
         );
     }
 }
 
 class TreeView extends React.Component {
-
     constructor(props) {
         super(props);
 
@@ -93,13 +80,13 @@ class TreeView extends React.Component {
         this.handleCollapse = this.handleCollapse.bind(this);
 
         this.state = {
-            collapsed: this.props.defaultCollapsed
+            collapsed: this.props.defaultCollapsed,
         };
     }
 
     handleCollapse(e) {
-        this.setState({collapsed: !this.state.collapsed});
-        
+        this.setState({ collapsed: !this.state.collapsed });
+
         e.preventDefault();
         e.stopPropagation();
         return false;
@@ -110,7 +97,7 @@ class TreeView extends React.Component {
             isFolder: true,
             path: this.props.data.path,
             ctrlKey: e.ctrlKey,
-            shiftKey: e.shiftKey
+            shiftKey: e.shiftKey,
         });
 
         e.preventDefault();
@@ -119,9 +106,9 @@ class TreeView extends React.Component {
     }
 
     render() {
-        let collapsed = this.state.collapsed;
-        let label = this.props.data.name;
-        let children = this.props.children;
+        const collapsed = this.state.collapsed;
+        const label = this.props.data.name;
+        const children = this.props.children;
 
         let arrowClass = 'tree-view-arrow';
         let containerClass = 'tree-view-children';
@@ -130,19 +117,17 @@ class TreeView extends React.Component {
             containerClass += ' tree-view-children-collapsed';
         }
 
-        let arrow = (<div className={arrowClass} onClick={this.handleCollapse}/>);
-        let folderIcon = (<div className="tree-view-folder"></div>);
+        const arrow = <div className={arrowClass} onClick={this.handleCollapse} />;
+        const folderIcon = <div className="tree-view-folder"></div>;
 
         return (
             <div className="tree-view" onClick={this.handleClick}>
-                <div className={'tree-view-item' + (this.props.data.selected ? " back-400" : "")}>
+                <div className={`tree-view-item${this.props.data.selected ? ' back-400' : ''}`}>
                     {arrow}
                     {folderIcon}
                     {label}
                 </div>
-                <div className={containerClass}>
-                    {children}
-                </div>
+                <div className={containerClass}>{children}</div>
             </div>
         );
     }

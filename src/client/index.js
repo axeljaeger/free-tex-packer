@@ -1,38 +1,38 @@
 import React from 'react';
-import {createRoot} from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 
 import I18 from './utils/I18';
 import APP from './APP';
 import MainLayout from './ui/MainLayout.jsx';
 
 import Storage from './utils/Storage';
-import {Observer, GLOBAL_EVENT} from './Observer';
+import { Observer, GLOBAL_EVENT } from './Observer';
 
 import languages from './resources/static/localization/languages.json';
 
 import Controller from 'platform/Controller';
+import { registerPwa } from './pwa';
 
-let app = null;
 let root = null;
 
-const STORAGE_LANGUAGE_KEY = "language";
+const STORAGE_LANGUAGE_KEY = 'language';
 
 function run() {
     Controller.init();
-    if(PLATFORM === "electron") {
-        injectCss("static/css/index-electron.css");
+    if (PLATFORM === 'electron') {
+        injectCss('static/css/index-electron.css');
     }
     loadLocalization();
 }
 
 function loadLocalization() {
-    for(let i = 1; i < languages.length; i++) {
+    for (let i = 1; i < languages.length; i++) {
         I18.supportedLanguages.push(languages[i].lang);
     }
-    I18.path = "static/localization";
+    I18.path = 'static/localization';
     I18.init(Storage.load(STORAGE_LANGUAGE_KEY, false));
 
-    app = new APP();
+    new APP();
 
     I18.load(renderLayout);
 
@@ -42,22 +42,23 @@ function loadLocalization() {
 function renderLayout() {
     Controller.updateLocale();
     if (!root) {
-        root = createRoot(document.getElementById("root"));
+        root = createRoot(document.getElementById('root'));
     }
     root.render(React.createElement(MainLayout));
+    registerPwa();
 }
 
 function injectCss(path) {
-    let el = document.createElement("link");
-    el.rel = "stylesheet";
-    el.type = "text/css";
+    const el = document.createElement('link');
+    el.rel = 'stylesheet';
+    el.type = 'text/css';
     el.href = path;
     document.head.appendChild(el);
 }
 
 function setLocale(locale) {
-    if(!root) return;
-    
+    if (!root) return;
+
     I18.init(locale);
     I18.load(() => {
         Storage.save(STORAGE_LANGUAGE_KEY, I18.currentLocale);
@@ -66,4 +67,4 @@ function setLocale(locale) {
     });
 }
 
-window.addEventListener("load", run, false);
+window.addEventListener('load', run, false);

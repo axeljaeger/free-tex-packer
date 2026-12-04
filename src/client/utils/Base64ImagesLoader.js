@@ -8,43 +8,41 @@ class Base64ImagesLoader {
         this.waitImages = this.waitImages.bind(this);
     }
 
-    load(data, onProgress=null, onEnd=null) {
+    load(data, onProgress = null, onEnd = null) {
         this.data = data.slice();
-        
+
         this.onProgress = onProgress;
         this.onEnd = onEnd;
-        
-        for(let item of data) {
-            let img = new Image();
+
+        for (const item of data) {
+            const img = new Image();
             img.src = item.url;
             img._base64 = item.url;
             img.fsPath = item.fsPath;
 
             this.loaded[item.name] = img;
         }
-        
+
         this.waitImages();
     }
 
     waitImages() {
         let ready = true;
         let loaded = 0;
-        let keys = Object.keys(this.loaded);
-        
-        for(let key of keys) {
-            if(!this.loaded[key].complete) {
+        const keys = Object.keys(this.loaded);
+
+        for (const key of keys) {
+            if (!this.loaded[key].complete) {
                 ready = false;
-            }
-            else {
+            } else {
                 loaded++;
             }
         }
 
-        if(ready) {
-            if(this.onEnd) this.onEnd(this.loaded);
-        }
-        else {
-            if(this.onProgress) this.onProgress(loaded / keys.length);
+        if (ready) {
+            if (this.onEnd) this.onEnd(this.loaded);
+        } else {
+            if (this.onProgress) this.onProgress(loaded / keys.length);
             setTimeout(this.waitImages, 50);
         }
     }

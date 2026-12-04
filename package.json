@@ -1,101 +1,110 @@
 {
-  "name": "free-tex-packer",
-  "displayName": "Free texture packer",
-  "version": "0.6.7",
-  "description": "Free online texture packer",
-  "url": "https://axeljaeger.github.io/free-tex-packer/",
-  "download": "https://github.com/odrick/free-tex-packer/releases",
-  "webApp": "https://axeljaeger.github.io/free-tex-packer/",
-  "main": "src/index.js",
-  "tinifyUrl": "https://free-tex-packer.com/server/tinify.php",
-  "localizations": [
-    "en",
-    "es",
-    "ru",
-    "zh-cn",
-    "de"
-  ],
-  "contributors": [
-    {
-      "name": "Alexander Norinchak",
-      "homepage": "https://github.com/odrick"
+    "name": "free-tex-packer",
+    "displayName": "Free texture packer",
+    "version": "0.6.7",
+    "description": "Free online texture packer",
+    "url": "https://axeljaeger.github.io/free-tex-packer/",
+    "webApp": "https://axeljaeger.github.io/free-tex-packer/",
+    "main": "src/index.js",
+    "localizations": [
+        "en",
+        "es",
+        "ru",
+        "zh-cn",
+        "de"
+    ],
+    "contributors": [
+        {
+            "name": "Alexander Norinchak",
+            "homepage": "https://github.com/odrick"
+        },
+        {
+            "name": "Rubén",
+            "homepage": "https://github.com/rtalon83"
+        },
+        {
+            "name": "Querijn Heijmans",
+            "homepage": "https://github.com/Querijn"
+        },
+        {
+            "name": "Timo Kämäräinen",
+            "homepage": "https://github.com/qtiki"
+        },
+        {
+            "name": "Andrzej Kilijański",
+            "homepage": "https://github.com/and3md"
+        },
+        {
+            "name": "TheDarkMen3000",
+            "homepage": "https://github.com/TheDarkMen3000"
+        },
+        {
+            "name": "wen-",
+            "homepage": "https://github.com/wen-"
+        },
+        {
+            "name": "Davide Matta aka DadeKuma",
+            "homepage": "https://github.com/DadeKuma"
+        }
+    ],
+    "scripts": {
+        "start": "vite --host 127.0.0.1 --port 4000",
+        "build": "vite build",
+        "build-web": "vite build",
+        "preview": "vite preview --host 127.0.0.1 --port 4000",
+        "test": "vitest run",
+        "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+        "lint": "biome check .",
+        "format": "biome format --write .",
+        "check": "npm run lint && npm run typecheck && npm test && npm run build"
     },
-    {
-      "name": "Rubén",
-      "homepage": "https://github.com/rtalon83"
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/axeljaeger/free-tex-packer.git"
     },
-    {
-      "name": "Querijn Heijmans",
-      "homepage": "https://github.com/Querijn"
+    "keywords": [
+        "texture",
+        "packer",
+        "texturepacker",
+        "texture-packer",
+        "sprites",
+        "spritesheet",
+        "export",
+        "sprite",
+        "2d"
+    ],
+    "author": "Alexander Norinchak",
+    "authorSite": "https://github.com/odrick/",
+    "authorEmail": "norinchak@gmail.com",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/axeljaeger/free-tex-packer/issues"
     },
-    {
-      "name": "Timo Kämäräinen",
-      "homepage": "https://github.com/qtiki"
+    "homepage": "https://github.com/axeljaeger/free-tex-packer",
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
     },
-    {
-      "name": "Andrzej Kilijański",
-      "homepage": "https://github.com/and3md"
+    "dependencies": {
+        "@jvitela/mustache-wax": "1.0.4",
+        "eventemitter3": "5.0.4",
+        "file-saver": "2.0.5",
+        "jszip": "3.10.1",
+        "maxrects-packer": "2.7.3",
+        "mustache": "4.2.0",
+        "plist": "5.0.0",
+        "react": "18.3.1",
+        "react-dom": "18.3.1",
+        "workbox-window": "7.4.1"
     },
-    {
-      "name": "TheDarkMen3000",
-      "homepage": "https://github.com/TheDarkMen3000"
-    },
-    {
-      "name": "wen-",
-      "homepage": "https://github.com/wen-"
-    },
-    {
-      "name": "Davide Matta aka DadeKuma",
-      "homepage": "https://github.com/DadeKuma"
+    "devDependencies": {
+        "@biomejs/biome": "2.6.10",
+        "@types/node": "22.20.7",
+        "@types/react": "18.3.32",
+        "@types/react-dom": "18.3.7",
+        "@vitejs/plugin-react": "6.0.2",
+        "typescript": "7.0.2",
+        "vite": "8.4.1",
+        "vite-plugin-pwa": "2.0.0",
+        "vitest": "4.1.12"
     }
-  ],
-  "scripts": {
-    "start": "vite --host 127.0.0.1 --port 4000",
-    "build": "vite build",
-    "build-web": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4000",
-    "test": "vitest run"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/axeljaeger/free-tex-packer.git"
-  },
-  "keywords": [
-    "texture",
-    "packer",
-    "texturepacker",
-    "texture-packer",
-    "sprites",
-    "spritesheet",
-    "export",
-    "sprite",
-    "2d"
-  ],
-  "author": "Alexander Norinchak",
-  "authorSite": "https://github.com/odrick/",
-  "authorEmail": "norinchak@gmail.com",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/axeljaeger/free-tex-packer/issues"
-  },
-  "homepage": "https://github.com/axeljaeger/free-tex-packer",
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
-  },
-  "dependencies": {
-    "@jvitela/mustache-wax": "1.0.4",
-    "eventemitter3": "5.0.4",
-    "file-saver": "2.0.5",
-    "jszip": "3.10.1",
-    "maxrects-packer": "2.7.3",
-    "mustache": "4.2.0",
-    "plist": "5.0.0",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "6.0.2",
-    "vite": "8.0.16",
-    "vitest": "^4.1.9"
-  }
 }

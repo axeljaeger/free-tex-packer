@@ -4,7 +4,7 @@
 
 #
 
-Free texture packer creates sprite sheets for you game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Zip support. TinyPNG support. Split sheet tool.
+Free texture packer creates sprite sheets for you game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Zip support. Split sheet tool. Works offline and can be installed as an app (PWA).
 
 ![screenshot](https://free-tex-packer.com/wp-content/uploads/2019/01/screenshot.png)
 
@@ -12,7 +12,7 @@ Homepage: [https://free-tex-packer.com](https://free-tex-packer.com)
 
 Web version: [https://axeljaeger.github.io/free-tex-packer/](https://axeljaeger.github.io/free-tex-packer/)
 
-Desktop versions for win, mac, linux: [https://github.com/odrick/free-tex-packer/releases](https://github.com/odrick/free-tex-packer/releases)
+In Chrome or Edge, use **Install app** in the address bar to install the web version as a desktop app (PWA). It works offline afterwards and offers a reload when a new version is available.
 
 Gulp module: [https://github.com/odrick/gulp-free-tex-packer](https://github.com/odrick/gulp-free-tex-packer)
 
@@ -38,15 +38,33 @@ npm run build
 npm run preview
 ```
 
-The production artifact is written to `dist/web` and uses relative asset URLs, so it also works below a GitHub Pages repository path.
+The production artifact is written to `dist/web` and uses relative asset URLs, so it also works below a GitHub Pages repository path. The build also generates the PWA manifest and service worker (`vite-plugin-pwa`); the service worker is only active in the production build, not in `npm start`.
+
+### Checks
+
+```sh
+npm run lint        # Biome: lint + formatting (npm run format fixes formatting)
+npm run typecheck   # TypeScript, strict
+npm test            # Vitest
+npm run check       # all of the above plus the build
+```
+
+The same checks run in `.github/workflows/ci.yml` on every pull request.
+
+### TypeScript
+
+`tsconfig.json` is strict. JavaScript files are still allowed (`allowJs`) but not type-checked; new modules are written in TypeScript and existing ones move over file by file. Some Biome rules are reported as warnings until the code they flag has been reworked; `biome.jsonc` notes which phase removes each one.
 
 ## Deployment
 
-Pushes to `master` run `.github/workflows/deploy-pages.yml`. The workflow installs from `package-lock.json`, builds the web app, and deploys `dist/web` with GitHub's Pages actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once before the first deployment.
+Pushes to `main` run `.github/workflows/deploy-pages.yml`. The workflow installs from `package-lock.json`, builds the web app, and deploys `dist/web` with GitHub's Pages actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once before the first deployment.
 
-The Electron application remains on its original Electron 4 toolchain under `electron/`. It needs a separate security-focused upgrade before it should be packaged again.
+## Desktop app (deprecated)
+
+The Electron application under `electron/` and `src/client/platform/electron/` is frozen on its original Electron 4 toolchain and is no longer built or released. It is planned to be replaced by a Tauri app; until then the web app / PWA is the maintained version.
 
 # Custom templates
+
 Free texture packer uses [mustache](http://mustache.github.io/) template engine.
 
 There are 3 objects passed to template:
@@ -54,7 +72,7 @@ There are 3 objects passed to template:
 **rects** (Array) list of sprites for export
 
 | prop             | type    | description                     |
-| ---              | ---     | ---                             |
+| ---------------- | ------- | ------------------------------- |
 | name             | String  | sprite name                     |
 | frame            | Object  | frame info (x, y, w, h, hw, hh) |
 | rotated          | Boolean | sprite rotation flag            |
@@ -66,27 +84,28 @@ There are 3 objects passed to template:
 
 **config** (Object) current export config
 
-| prop           | type    | description                        |
-| ---            | ---     | ---                                |
-| imageWidth     | Number  | texture width                      |
-| imageHeight    | Number  | texture height                     |
-| scale          | Number  | texture scale                      |
-| format         | String  | texture format                     |
-| imageName      | String  | texture name                       |
-| imageFile      | String  | texture file (name with extension) |
-| base64Export   | Boolean | base64 export flag                 |
-| base64Prefix   | String  | prefix for base64 string           |
-| imageData      | String  | base64 image data                  |
+| prop         | type    | description                        |
+| ------------ | ------- | ---------------------------------- |
+| imageWidth   | Number  | texture width                      |
+| imageHeight  | Number  | texture height                     |
+| scale        | Number  | texture scale                      |
+| format       | String  | texture format                     |
+| imageName    | String  | texture name                       |
+| imageFile    | String  | texture file (name with extension) |
+| base64Export | Boolean | base64 export flag                 |
+| base64Prefix | String  | prefix for base64 string           |
+| imageData    | String  | base64 image data                  |
 
 **appInfo** (Object) application info
 
-| prop           | type    | description          |
-| ---            | ---     | ---                  |
-| displayName    | String  | App name             |
-| version        | String  | App version          |
-| url            | String  | App url              |
+| prop        | type   | description |
+| ----------- | ------ | ----------- |
+| displayName | String | App name    |
+| version     | String | App version |
+| url         | String | App url     |
 
 **Example:**
+
 ```
 {
   "frames": {

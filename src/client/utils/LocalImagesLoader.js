@@ -1,5 +1,4 @@
 class LocalImagesLoader {
-
     constructor() {
         this.data = null;
         this.loaded = {};
@@ -30,20 +29,19 @@ class LocalImagesLoader {
             return;
         }
 
-        let types = ["image/png", "image/jpg", "image/jpeg", "image/gif"];
-        let item = this.data.shift();
+        const types = ['image/png', 'image/jpg', 'image/jpeg', 'image/gif'];
+        const item = this.data.shift();
 
         if (types.indexOf(item.type) >= 0) {
-            let img = new Image();
+            const img = new Image();
 
-            let path = "";
-            let name = "";
+            let path = '';
+            let name = '';
 
             if (item.path) {
-                path = item.path.split("\\").join("/");
-                name = path.split("/").pop();
-            }
-            else {
+                path = item.path.split('\\').join('/');
+                name = path.split('/').pop();
+            } else {
                 path = item.name;
                 name = item.name;
             }
@@ -51,11 +49,11 @@ class LocalImagesLoader {
             img.fsPath = {
                 name: name,
                 path: path,
-                folder: ""
+                folder: '',
             };
 
-            let reader = new FileReader();
-            reader.onload = e => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
                 img.src = e.target.result;
                 img._base64 = e.target.result;
 
@@ -70,8 +68,7 @@ class LocalImagesLoader {
             };
 
             reader.readAsDataURL(item);
-        }
-        else {
+        } else {
             this.loadNext();
         }
     }
@@ -79,7 +76,7 @@ class LocalImagesLoader {
     waitImages() {
         let ready = true;
 
-        for (let key of Object.keys(this.loaded)) {
+        for (const key of Object.keys(this.loaded)) {
             if (!this.loaded[key].complete) {
                 ready = false;
                 break;
@@ -88,8 +85,7 @@ class LocalImagesLoader {
 
         if (ready) {
             if (this.onEnd) this.onEnd(this.loaded);
-        }
-        else {
+        } else {
             setTimeout(this.waitImages, 50);
         }
     }

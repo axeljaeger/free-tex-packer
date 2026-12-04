@@ -1,0 +1,9 @@
+# Source files use LF. Exporter templates (.mst) and other resources keep
+# their bytes as they are, since they end up verbatim in exported files.
+*.js   text eol=lf
+*.jsx  text eol=lf
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf
