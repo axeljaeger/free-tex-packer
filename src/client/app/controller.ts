@@ -195,10 +195,23 @@ export async function startExport(): Promise<void> {
         return;
     }
 
+    const { fileName, savePath } = getState().packOptions;
+    // Ask for write access now: after the encoding the click no longer counts as a user gesture.
+    let allowed: boolean;
+    try {
+        allowed = await Downloader.prepare(savePath);
+    } catch (error) {
+        showMessage(I18.f('EXPORTER_ERROR', errorMessage(error)));
+        return;
+    }
+    if (!allowed) {
+        showMessage(I18.f('SAVE_PATH_DENIED', savePath));
+        return;
+    }
+
     showShader();
     try {
         const files = await exportSheets();
-        const { fileName, savePath } = getState().packOptions;
         await Downloader.run(files, fileName, savePath);
         hideShader();
     } catch (error) {

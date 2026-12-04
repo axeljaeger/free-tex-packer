@@ -1,6 +1,8 @@
 import JSZip from 'jszip';
 
 import type { PlatformDownloader } from '../types';
+import { exportFolderFor, prepareExportFolder } from './exportFolder';
+import { writeFiles } from './fsAccess';
 
 /** The name of the ZIP download: `fileName`, with `.zip` added when it has another extension. */
 export function zipFileName(fileName: string): string {
@@ -22,7 +24,14 @@ export function saveBlob(blob: Blob, fileName: string): void {
 }
 
 const Downloader: PlatformDownloader = {
-    async run(files, fileName) {
+    prepare: prepareExportFolder,
+
+    async run(files, fileName, savePath = '') {
+        const folder = await exportFolderFor(savePath);
+        if (folder) {
+            await writeFiles(folder, files);
+            return;
+        }
         const zip = new JSZip();
         for (const file of files) {
             zip.file(file.name, file.content, { base64: !!file.base64 });
