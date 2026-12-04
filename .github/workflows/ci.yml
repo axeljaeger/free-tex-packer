@@ -27,8 +27,8 @@ jobs:
         run: npx biome ci . --reporter=github
       - name: Typecheck
         run: npm run typecheck
-      - name: Test
-        run: npm test
+      - name: Test (core coverage must stay above 70 %)
+        run: npm run test:coverage
       - name: Build
         run: npm run build
       - name: Audit runtime dependencies
