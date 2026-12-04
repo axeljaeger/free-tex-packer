@@ -26,6 +26,23 @@ TEXTURE_NAME;Имя текстуры:
 TEXTURE_NAME_TITLE;Имя, которое будет использоваться для именования отдельных файлов
 TEXTURE_FORMAT;Формат текстуры:
 TEXTURE_FORMAT_TITLE;Формат, в котором будет сохранена текстура
+TEXTURE_QUALITY;Качество:
+TEXTURE_QUALITY_TITLE;Качество от 0 до 100: ниже — меньше файл, выше — меньше артефактов
+TEXTURE_LOSSLESS;Без потерь:
+TEXTURE_LOSSLESS_TITLE;Сохранить каждый пиксель точно, качество игнорируется
+PNG_OPTIMIZE;Оптимизировать PNG:
+PNG_OPTIMIZE_TITLE;Пережать PNG без потерь через oxipng, высокие уровни медленнее, но меньше
+PNG_OPTIMIZE_OFF;выкл.
+KTX2_MODE;Режим KTX2:
+KTX2_MODE_TITLE;ETC1S: самые маленькие файлы. UASTC: выше качество, рекомендуется для пиксель-арта
+KTX2_MIPMAPS;Мипмапы:
+KTX2_MIPMAPS_TITLE;Сохранить полную цепочку мипмапов, размер текстуры станет степенью двойки
+KTX2_ZSTD;Zstandard:
+KTX2_ZSTD_TITLE;Дополнительно сжать данные UASTC через Zstandard (ETC1S всегда использует BasisLZ)
+PREMULTIPLY_ALPHA;Premultiplied alpha:
+PREMULTIPLY_ALPHA_TITLE;Умножить цвет на альфу перед сжатием
+KTX2_NOTE;KTX2 использует размеры, кратные 4 px, и отступ не меньше 2 px, с мипмапами — степени двойки.
+ENCODING_PROGRESS;Кодирование %s: текстура %d из %d...
 REMOVE_FILE_EXT;Удалить расширение:
 REMOVE_FILE_EXT_TITLE;Удаляет расширения файла при экспорте
 PREPEND_FOLDER;Добавить путь:
