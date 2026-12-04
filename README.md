@@ -48,9 +48,10 @@ npm run typecheck   # TypeScript, strict
 npm test            # Vitest
 npm run test:coverage  # Vitest with coverage; fails below 70 % in packages/core
 npm run check       # all of the above plus the build
+npm run e2e         # Playwright smoke test against the production build (run npm run build first)
 ```
 
-The same checks run in `.github/workflows/ci.yml` on every pull request.
+The same checks run in `.github/workflows/ci.yml` on every pull request; the smoke test runs there in Chromium, Firefox and WebKit. Locally, `npx playwright install` downloads the browsers, or `PLAYWRIGHT_CHROMIUM_PATH=/path/to/chrome npm run e2e -- --project=chromium` uses an installed Chromium.
 
 ### Layout
 
@@ -58,7 +59,12 @@ The repository is an npm workspace:
 
 - `packages/core` (`@free-tex-packer/core`): packers, trimming, filters, sheet splitters, exporters and their Mustache templates, pack options and the `.ftpp` project format. Strict TypeScript without DOM or Node APIs: images are opaque values with a size, and pixel access and drawing go through small hooks, so the same code can later run in a worker or a CLI.
 - `packages/codecs` (`@free-tex-packer/codecs`): the WebAssembly encoders behind the core's `TextureCodecs` interface: jSquash for PNG, oxipng, JPEG, WebP and AVIF, and the Basis Universal encoder (via `ktx2-encoder`) for KTX2. Each codec is imported on first use, so the app downloads only the encoder of the chosen format. In Node, pass `nodeWasmProvider` from `src/node.ts`.
-- `src/client`: the React UI and the platform glue (canvas, file loading, ZIP download). Sheets are encoded in a web worker (`src/client/encoder`).
+- `src/client`: the web app, strict TypeScript and React 19 function components (`ui/`).
+    - `store/appStore.ts`: one Zustand store for images, selection, pack options, packed sheets and dialogs. Components read it with `useAppStore(selector)` and change it through the exported actions; there are no singletons or global events.
+    - `app/controller.ts`: work outside React. It repacks when images or layout options change (`needsRepack` in `packer/packSheets.ts` lists those options), exports and renders the compression preview.
+    - `packer/`: packing, trimming and rendering run in a web worker with OffscreenCanvas (`pack.worker.ts`). Each image goes to the worker once as an ImageBitmap; where the browser cannot render in a worker, the same `packSheets` runs on the main thread.
+    - `encoder/`: the texture encoders in a second worker.
+    - `platform/`: what a shell provides (`types.ts`): dialogs, saving files, native menus. `platform/web` is the browser version; Vite's `platform` alias picks it.
 
 KTX2 needs block-aligned sheets, so with KTX2 selected the packer uses sheet sizes that are multiples of 4 px, a padding of at least 2 px (a 4 px gap, so no compression block holds two sprites) and, with mipmaps, power-of-two sizes. `applyTextureConstraints` in `packages/core/src/textures` does this; the encoder also pads a scaled sheet with transparent pixels when needed. The codec tests read every KTX2 file back with the Basis Universal transcoder that three.js ships.
 
@@ -68,7 +74,7 @@ Every exporter template has a snapshot test (`packages/core/src/exporters/__snap
 
 ### TypeScript
 
-`tsconfig.json` is strict. JavaScript files are still allowed (`allowJs`) but not type-checked; new modules are written in TypeScript and existing ones move over file by file. Some Biome rules are reported as warnings until the code they flag has been reworked; `biome.jsonc` notes which phase removes each one.
+Everything outside the frozen Electron code is strict TypeScript (`tsconfig.base.json`, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`). Biome runs its recommended rules plus the React hook rules, all as errors.
 
 ## Deployment
 

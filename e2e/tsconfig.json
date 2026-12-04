@@ -1,0 +1,9 @@
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": {
+        // Tests run in Node; code passed to evaluate() runs in the page.
+        "lib": ["ES2023", "DOM"],
+        "types": ["node"]
+    },
+    "include": ["."]
+}

@@ -1025,3 +1025,20 @@ html, body {
     margin: auto;
     margin-right: 300px;
 }
+
+/* Real <button>s that look like the clickable <div>s they replace; :where() keeps these resets below every class rule. */
+:where(button.btn, button.edit-btn, button.folder-btn, button.btn-back-color, button.main-header-about, button.tree-view-arrow) {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    vertical-align: baseline;
+}
+
+.tree-view-item:focus-visible,
+.image-list-item:focus-visible {
+    outline: 2px solid #888;
+    outline-offset: -2px;
+}

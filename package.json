@@ -5,7 +5,7 @@
     "description": "Free online texture packer",
     "url": "https://axeljaeger.github.io/free-tex-packer/",
     "webApp": "https://axeljaeger.github.io/free-tex-packer/",
-    "main": "src/index.js",
+    "main": "src/client/main.tsx",
     "workspaces": [
         "packages/*"
     ],
@@ -56,11 +56,12 @@
         "build-web": "vite build",
         "preview": "vite preview --host 127.0.0.1 --port 4000",
         "test": "vitest run",
-        "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p packages/core && tsc -p packages/core/tsconfig.test.json && tsc -p packages/codecs",
+        "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p e2e && tsc -p packages/core && tsc -p packages/core/tsconfig.test.json && tsc -p packages/codecs",
         "lint": "biome check .",
         "format": "biome format --write .",
         "check": "npm run lint && npm run typecheck && npm test && npm run build",
-        "test:coverage": "vitest run --coverage"
+        "test:coverage": "vitest run --coverage",
+        "e2e": "playwright test"
     },
     "repository": {
         "type": "git",
@@ -91,18 +92,18 @@
     "dependencies": {
         "@free-tex-packer/codecs": "0.0.0",
         "@free-tex-packer/core": "0.0.0",
-        "eventemitter3": "5.0.4",
-        "file-saver": "2.0.5",
         "jszip": "3.10.1",
-        "react": "18.3.1",
-        "react-dom": "18.3.1",
-        "workbox-window": "7.4.1"
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "workbox-window": "7.4.1",
+        "zustand": "5.1.0"
     },
     "devDependencies": {
         "@biomejs/biome": "2.6.10",
+        "@playwright/test": "1.65.2",
         "@types/node": "22.20.7",
-        "@types/react": "18.3.32",
-        "@types/react-dom": "18.3.7",
+        "@types/react": "19.3.3",
+        "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react": "6.0.2",
         "@vitest/coverage-v8": "4.1.12",
         "typescript": "7.0.2",
