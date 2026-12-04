@@ -42,6 +42,12 @@ KTX2_ZSTD_TITLE;用 Zstandard 对 UASTC 数据再压缩（ETC1S 始终使用 Bas
 PREMULTIPLY_ALPHA;预乘 Alpha:
 PREMULTIPLY_ALPHA_TITLE;压缩前将颜色乘以 alpha
 KTX2_NOTE;KTX2 的纹理尺寸为 4 像素的倍数，间距至少 2 像素，启用 mipmaps 时为 2 的幂。
+FALLBACK_FORMAT;备用格式:
+FALLBACK_FORMAT_TITLE;同时以此格式和相同尺寸写出每张纹理，供不支持主格式的引擎或设备使用
+FALLBACK_NONE;无
+COMPRESSION_PREVIEW;预览:
+COMPRESSION_PREVIEW_TITLE;显示纹理编码后的效果及文件大小
+PREVIEW_ENCODING;正在编码...
 ENCODING_PROGRESS;正在编码 %s：纹理 %d / %d...
 REMOVE_FILE_EXT;移除文件后缀:
 REMOVE_FILE_EXT_TITLE;移除精灵名称中后缀

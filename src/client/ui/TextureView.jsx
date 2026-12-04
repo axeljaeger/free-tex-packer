@@ -34,7 +34,9 @@ class TextureView extends React.Component {
                 ctx.globalAlpha = 0.35;
             }
 
-            ctx.drawImage(this.props.data.buffer, 0, 0, view.width, view.height, 0, 0, view.width, view.height);
+            // With the compression preview on, show the sheet as it looks after encoding and decoding.
+            const source = this.props.preview || this.props.data.buffer;
+            ctx.drawImage(source, 0, 0, view.width, view.height, 0, 0, view.width, view.height);
 
             if (this.props.displayOutline) {
                 for (const item of this.props.data.data) {
@@ -61,7 +63,7 @@ class TextureView extends React.Component {
                     }
 
                     ctx.clearRect(frame.x, frame.y, w, h);
-                    ctx.drawImage(this.props.data.buffer, frame.x, frame.y, w, h, frame.x, frame.y, w, h);
+                    ctx.drawImage(source, frame.x, frame.y, w, h, frame.x, frame.y, w, h);
 
                     if (this.props.displayOutline) this.drawOutline(ctx, item);
 

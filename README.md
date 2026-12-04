@@ -62,6 +62,8 @@ The repository is an npm workspace:
 
 KTX2 needs block-aligned sheets, so with KTX2 selected the packer uses sheet sizes that are multiples of 4 px, a padding of at least 2 px (a 4 px gap, so no compression block holds two sprites) and, with mipmaps, power-of-two sizes. `applyTextureConstraints` in `packages/core/src/textures` does this; the encoder also pads a scaled sheet with transparent pixels when needed. The codec tests read every KTX2 file back with the Basis Universal transcoder that three.js ships.
 
+A fallback format (PNG, JPEG, WebP or AVIF) writes each sheet a second time, padded to the same size as the main image, so one data file serves both; the JSON hash, JSON array and Unreal templates name it in `meta.fallback`. The compression preview in the result view encodes the sheets and decodes them again in the worker: KTX2 with the transcoder inside the Basis encoder module (no extra download), the other formats with the browser's own decoder.
+
 Every exporter template has a snapshot test (`packages/core/src/exporters/__snapshots__`). When you change a template on purpose, update the snapshots with `npx vitest run -u` and review the diff.
 
 ### TypeScript
@@ -97,18 +99,20 @@ There are 3 objects passed to template:
 
 **config** (Object) current export config
 
-| prop          | type    | description                                                  |
-| ------------- | ------- | ------------------------------------------------------------ |
-| imageWidth    | Number  | texture width                                                |
-| imageHeight   | Number  | texture height                                               |
-| scale         | Number  | texture scale                                                |
-| format        | String  | pixel format: RGBA8888, RGB888 (JPEG), ETC1S or UASTC (KTX2) |
-| textureFormat | String  | png, jpg, webp, avif or ktx2                                 |
-| imageName     | String  | texture name                                                 |
-| imageFile     | String  | texture file (name with extension)                           |
-| base64Export  | Boolean | base64 export flag                                           |
-| base64Prefix  | String  | prefix for base64 string                                     |
-| imageData     | String  | base64 image data                                            |
+| prop          | type    | description                                                                   |
+| ------------- | ------- | ----------------------------------------------------------------------------- |
+| imageWidth    | Number  | texture width                                                                 |
+| imageHeight   | Number  | texture height                                                                |
+| scale         | Number  | texture scale                                                                 |
+| format        | String  | pixel format: RGBA8888, RGB888 (JPEG), ETC1S or UASTC (KTX2)                  |
+| textureFormat | String  | png, jpg, webp, avif or ktx2                                                  |
+| imageName     | String  | texture name                                                                  |
+| imageFile     | String  | texture file (name with extension)                                            |
+| base64Export  | Boolean | base64 export flag                                                            |
+| base64Prefix  | String  | prefix for base64 string                                                      |
+| imageData     | String  | base64 image data                                                             |
+| fallback      | Object  | the fallback image, if one is set: imageFile, format, textureFormat, mime     |
+| images        | Array   | every image of the sheet (main first): imageFile, format, textureFormat, mime |
 
 **appInfo** (Object) application info
 

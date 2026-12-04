@@ -350,6 +350,12 @@ html, body {
     opacity: 0.8;
 }
 
+.results-view-footer .preview-info {
+    white-space: nowrap;
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
 .results-view {
     display: block;
     height: 100%;

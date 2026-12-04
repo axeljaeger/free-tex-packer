@@ -1,5 +1,14 @@
 import { isTextureFormat, type Ktx2Mode, type TextureFormat } from './formats';
 
+/** Formats that can go next to the main image as a fallback. KTX2 needs other sheet sizes, so it can only be the main format. */
+export type FallbackFormat = Exclude<TextureFormat, 'ktx2'>;
+
+export const FALLBACK_FORMATS: readonly FallbackFormat[] = ['png', 'jpg', 'webp', 'avif'];
+
+function isFallbackFormat(value: unknown): value is FallbackFormat {
+    return FALLBACK_FORMATS.some((format) => format === value);
+}
+
 /** The pack options that decide how a sheet is encoded. */
 export interface TextureSettings {
     textureFormat: TextureFormat;
@@ -16,6 +25,11 @@ export interface TextureSettings {
     ktx2Zstd: boolean;
     /** KTX2: multiply color by alpha before compressing. */
     premultiplyAlpha: boolean;
+    /**
+     * A second image of each sheet in another format, such as PNG next to KTX2
+     * for engines or devices without the main format. `none` writes one image.
+     */
+    fallbackFormat: FallbackFormat | 'none';
 }
 
 export const DEFAULT_TEXTURE_SETTINGS: Readonly<TextureSettings> = {
@@ -27,6 +41,7 @@ export const DEFAULT_TEXTURE_SETTINGS: Readonly<TextureSettings> = {
     ktx2Mipmaps: false,
     ktx2Zstd: true,
     premultiplyAlpha: false,
+    fallbackFormat: 'none',
 };
 
 export const MAX_PNG_OPTIMIZE_LEVEL = 6;
@@ -47,6 +62,7 @@ export function applyTextureSettingsDefaults(data: Readonly<Record<string, unkno
     const d = DEFAULT_TEXTURE_SETTINGS;
     const format = data['textureFormat'];
     const mode = data['ktx2Mode'];
+    const fallback = data['fallbackFormat'];
     return {
         textureFormat: isTextureFormat(format) ? format : d.textureFormat,
         textureQuality: clampInt(data['textureQuality'], 0, 100, d.textureQuality),
@@ -56,5 +72,17 @@ export function applyTextureSettingsDefaults(data: Readonly<Record<string, unkno
         ktx2Mipmaps: bool(data['ktx2Mipmaps'], d.ktx2Mipmaps),
         ktx2Zstd: bool(data['ktx2Zstd'], d.ktx2Zstd),
         premultiplyAlpha: bool(data['premultiplyAlpha'], d.premultiplyAlpha),
+        fallbackFormat: isFallbackFormat(fallback) ? fallback : d.fallbackFormat,
     };
+}
+
+/**
+ * The settings for the fallback image, or `null` when there is none. A fallback
+ * in the main format is pointless and counts as none. The fallback keeps the
+ * quality settings, but never premultiplies: it is meant for plain loaders.
+ */
+export function fallbackSettings(settings: TextureSettings): TextureSettings | null {
+    const format = settings.fallbackFormat;
+    if (format === 'none' || format === settings.textureFormat) return null;
+    return { ...settings, textureFormat: format, premultiplyAlpha: false, fallbackFormat: 'none' };
 }

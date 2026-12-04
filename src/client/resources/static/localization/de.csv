@@ -44,6 +44,12 @@ KTX2_ZSTD_TITLE;UASTC-Daten zusätzlich mit Zstandard komprimieren (ETC1S nutzt 
 PREMULTIPLY_ALPHA;Alpha vormultiplizieren:
 PREMULTIPLY_ALPHA_TITLE;Farbe vor dem Komprimieren mit Alpha multiplizieren
 KTX2_NOTE;KTX2 nutzt Texturgrößen in Vielfachen von 4 px und mindestens 2 px Abstand, mit Mipmaps Zweierpotenzen.
+FALLBACK_FORMAT;Ersatzformat:
+FALLBACK_FORMAT_TITLE;Jede Textur zusätzlich in diesem Format und gleicher Größe schreiben, für Engines oder Geräte ohne das Hauptformat
+FALLBACK_NONE;keins
+COMPRESSION_PREVIEW;Vorschau:
+COMPRESSION_PREVIEW_TITLE;Texturen so zeigen, wie sie nach dem Kodieren aussehen, mit der Dateigröße
+PREVIEW_ENCODING;Kodiere...
 ENCODING_PROGRESS;Kodiere %s: Textur %d von %d...
 REMOVE_FILE_EXT;Dateierweiterung entfernen:
 REMOVE_FILE_EXT_TITLE;Dateierweiterung entfernen

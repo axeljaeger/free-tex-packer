@@ -42,6 +42,12 @@ KTX2_ZSTD_TITLE;Supercomprime los datos UASTC con Zstandard (ETC1S siempre usa B
 PREMULTIPLY_ALPHA;Premultiplicar alfa:
 PREMULTIPLY_ALPHA_TITLE;Multiplica el color por el alfa antes de comprimir
 KTX2_NOTE;KTX2 usa tamaños múltiplos de 4 px y un relleno de al menos 2 px, con mipmaps, potencias de dos.
+FALLBACK_FORMAT;Formato alternativo:
+FALLBACK_FORMAT_TITLE;Escribe también cada textura en este formato y con el mismo tamaño, para motores o dispositivos sin el formato principal
+FALLBACK_NONE;ninguno
+COMPRESSION_PREVIEW;Vista previa:
+COMPRESSION_PREVIEW_TITLE;Muestra las texturas como quedan tras codificarlas, con el tamaño de los archivos
+PREVIEW_ENCODING;Codificando...
 ENCODING_PROGRESS;Codificando %s: textura %d de %d...
 REMOVE_FILE_EXT;Quitar extensión:
 REMOVE_FILE_EXT_TITLE;Quita extensión de fichero en el nombre de sprites

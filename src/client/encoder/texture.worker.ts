@@ -4,19 +4,29 @@
  */
 import { createCodecs } from '@free-tex-packer/codecs';
 import { encodeTexture } from '@free-tex-packer/core';
-import type { EncodeRequest, EncodeResponse } from './protocol';
+import type { WorkerRequest, WorkerResponse, WorkerResult } from './protocol';
 
 const codecs = createCodecs();
 
-function reply(message: EncodeResponse): void {
-    const transfer = message.ok ? [message.texture.bytes.buffer as ArrayBuffer] : [];
-    globalThis.postMessage(message, { transfer });
+function transferOf(result: WorkerResult): ArrayBuffer[] {
+    const buffer = 'bytes' in result ? result.bytes.buffer : result.image.data.buffer;
+    return [buffer as ArrayBuffer];
 }
 
-globalThis.addEventListener('message', (event: MessageEvent<EncodeRequest>) => {
-    const { id, width, height, data, settings } = event.data;
-    encodeTexture({ width, height, data: new Uint8ClampedArray(data) }, settings, codecs).then(
-        (texture) => reply({ id, ok: true, texture }),
+function reply(message: WorkerResponse): void {
+    globalThis.postMessage(message, { transfer: message.ok ? transferOf(message.result) : [] });
+}
+
+async function handle({ kind, width, height, data, settings }: WorkerRequest): Promise<WorkerResult> {
+    const texture = await encodeTexture({ width, height, data: new Uint8ClampedArray(data) }, settings, codecs);
+    if (kind === 'encode') return texture;
+    return { image: await codecs.decode(texture), byteLength: texture.bytes.byteLength };
+}
+
+globalThis.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
+    const { id } = event.data;
+    handle(event.data).then(
+        (result) => reply({ id, ok: true, result }),
         (error: unknown) => reply({ id, ok: false, error: error instanceof Error ? error.message : String(error) }),
     );
 });

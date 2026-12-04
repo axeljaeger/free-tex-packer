@@ -6,6 +6,7 @@ import Storage from '../utils/Storage';
 import {
     applyPackOptionsDefaults,
     exporters,
+    FALLBACK_FORMATS,
     filters,
     getExporterByType,
     getPackerByType,
@@ -110,6 +111,7 @@ class PackProperties extends React.Component {
         data.ktx2Mipmaps = ReactDOM.findDOMNode(this.refs.ktx2Mipmaps).checked;
         data.ktx2Zstd = ReactDOM.findDOMNode(this.refs.ktx2Zstd).checked;
         data.premultiplyAlpha = ReactDOM.findDOMNode(this.refs.premultiplyAlpha).checked;
+        data.fallbackFormat = ReactDOM.findDOMNode(this.refs.fallbackFormat).value;
         data.removeFileExtension = ReactDOM.findDOMNode(this.refs.removeFileExtension).checked;
         data.prependFolderName = ReactDOM.findDOMNode(this.refs.prependFolderName).checked;
         data.base64Export = ReactDOM.findDOMNode(this.refs.base64Export).checked;
@@ -145,6 +147,7 @@ class PackProperties extends React.Component {
         ReactDOM.findDOMNode(this.refs.ktx2Mipmaps).checked = this.packOptions.ktx2Mipmaps;
         ReactDOM.findDOMNode(this.refs.ktx2Zstd).checked = this.packOptions.ktx2Zstd;
         ReactDOM.findDOMNode(this.refs.premultiplyAlpha).checked = this.packOptions.premultiplyAlpha;
+        ReactDOM.findDOMNode(this.refs.fallbackFormat).value = this.packOptions.fallbackFormat;
         this.setState({ textureFormat: this.packOptions.textureFormat, ktx2Mode: this.packOptions.ktx2Mode });
         ReactDOM.findDOMNode(this.refs.removeFileExtension).checked = this.packOptions.removeFileExtension;
         ReactDOM.findDOMNode(this.refs.prependFolderName).checked = this.packOptions.prependFolderName;
@@ -399,6 +402,25 @@ class PackProperties extends React.Component {
                                         defaultChecked={this.packOptions.premultiplyAlpha ? 'checked' : ''}
                                         onChange={this.onExporterPropChanged}
                                     />
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr title={I18.f('FALLBACK_FORMAT_TITLE')}>
+                                <td>{I18.f('FALLBACK_FORMAT')}</td>
+                                <td>
+                                    <select
+                                        ref="fallbackFormat"
+                                        className="border-color-gray"
+                                        defaultValue={this.packOptions.fallbackFormat}
+                                        onChange={this.onExporterPropChanged}
+                                    >
+                                        <option value="none">{I18.f('FALLBACK_NONE')}</option>
+                                        {FALLBACK_FORMATS.filter((item) => item !== format.format).map((item) => (
+                                            <option key={`fallback-format-${item}`} value={item}>
+                                                {getTextureFormat(item).label}
+                                            </option>
+                                        ))}
+                                    </select>
                                 </td>
                                 <td></td>
                             </tr>

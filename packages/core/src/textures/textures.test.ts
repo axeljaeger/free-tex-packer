@@ -9,6 +9,7 @@ import {
     bytesToBase64,
     DEFAULT_TEXTURE_SETTINGS,
     encodeTexture,
+    fallbackSettings,
     fitSize,
     getTextureFormat,
     isTextureFormat,
@@ -284,5 +285,30 @@ describe('bytesToBase64', () => {
         }
         const big = new Uint8Array(20000).map((_, i) => (i * 7) & 255);
         expect(bytesToBase64(big)).toBe(Buffer.from(big).toString('base64'));
+    });
+});
+
+describe('fallback format', () => {
+    it('accepts the four raster formats only', () => {
+        expect(applyTextureSettingsDefaults({ fallbackFormat: 'png' }).fallbackFormat).toBe('png');
+        expect(applyTextureSettingsDefaults({ fallbackFormat: 'ktx2' }).fallbackFormat).toBe('none');
+        expect(applyTextureSettingsDefaults({ fallbackFormat: 'gif' }).fallbackFormat).toBe('none');
+    });
+
+    it('derives the fallback settings without premultiplying', () => {
+        const settings = applyTextureSettingsDefaults({
+            textureFormat: 'ktx2',
+            premultiplyAlpha: true,
+            fallbackFormat: 'webp',
+            textureQuality: 60,
+        });
+        expect(fallbackSettings(settings)).toMatchObject({
+            textureFormat: 'webp',
+            textureQuality: 60,
+            premultiplyAlpha: false,
+            fallbackFormat: 'none',
+        });
+        expect(fallbackSettings({ ...settings, fallbackFormat: 'none' })).toBeNull();
+        expect(fallbackSettings({ ...settings, textureFormat: 'webp' })).toBeNull();
     });
 });

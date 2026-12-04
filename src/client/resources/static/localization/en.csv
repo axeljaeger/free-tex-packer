@@ -42,6 +42,12 @@ KTX2_ZSTD_TITLE;Supercompress UASTC data with Zstandard (ETC1S always uses Basis
 PREMULTIPLY_ALPHA;Premultiply alpha:
 PREMULTIPLY_ALPHA_TITLE;Multiply color by alpha before compressing
 KTX2_NOTE;KTX2 uses sheet sizes that are multiples of 4 px and a padding of at least 2 px, with mipmaps, powers of two.
+FALLBACK_FORMAT;Fallback format:
+FALLBACK_FORMAT_TITLE;Also write each sheet in this format, with the same size, for engines or devices without the main format
+FALLBACK_NONE;none
+COMPRESSION_PREVIEW;Preview:
+COMPRESSION_PREVIEW_TITLE;Show the sheets as they look after encoding, with the size of the files
+PREVIEW_ENCODING;Encoding...
 ENCODING_PROGRESS;Encoding %s: sheet %d of %d...
 REMOVE_FILE_EXT;Remove file ext:
 REMOVE_FILE_EXT_TITLE;Remove file ext in sprites name

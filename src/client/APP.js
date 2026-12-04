@@ -2,13 +2,15 @@ import { Observer, GLOBAL_EVENT } from './Observer';
 import {
     applyTextureConstraints,
     bytesToBase64,
+    fallbackSettings,
     getFilterByType,
     getTextureFormat,
     PackError,
     packImages,
+    padPixels,
 } from '@free-tex-packer/core';
 import TextureRenderer, { applyFilter, readPixels } from './utils/TextureRenderer';
-import { encodeInWorker } from './encoder';
+import { encodeInWorker, previewInWorker } from './encoder';
 import I18 from './utils/I18';
 import { startExporter } from './exporters';
 import Downloader from 'platform/Downloader';
@@ -134,6 +136,7 @@ class APP {
         const textureName = this.packOptions.textureName;
         const filter = getFilterByType(this.packOptions.filter);
         const format = getTextureFormat(this.packOptions.textureFormat);
+        const fallback = fallbackSettings(this.packOptions);
 
         const files = [];
 
@@ -159,6 +162,26 @@ class APP {
                 base64: true,
             });
 
+            let fallbackImage;
+            if (fallback) {
+                // Same size as the main image, so one data file fits both.
+                const fallbackTexture = await encodeInWorker(
+                    padPixels(pixels, texture.width, texture.height),
+                    fallback,
+                );
+                fallbackImage = {
+                    imageFile: `${fName}.${fallbackTexture.ext}`,
+                    format: fallbackTexture.pixelFormat,
+                    textureFormat: fallbackTexture.format,
+                    mime: fallbackTexture.mime,
+                };
+                files.push({
+                    name: fallbackImage.imageFile,
+                    content: bytesToBase64(fallbackTexture.bytes),
+                    base64: true,
+                });
+            }
+
             const options = {
                 imageName: `${fName}`,
                 imageFile,
@@ -174,6 +197,7 @@ class APP {
                 base64Export: this.packOptions.base64Export,
                 scale: this.packOptions.scale,
                 trimMode: this.packOptions.trimMode,
+                fallback: fallbackImage,
             };
 
             files.push({
@@ -185,6 +209,29 @@ class APP {
         }
 
         return files;
+    }
+
+    /**
+     * Encodes each sheet as it would be exported (unscaled, with the filter) and
+     * decodes it again, so the result view can show compression artifacts.
+     * Resolves to one canvas per sheet plus the size of its file.
+     */
+    async previewSheets() {
+        if (!this.packResult?.length) return [];
+
+        const filter = getFilterByType(this.packOptions.filter);
+        const previews = [];
+        for (const item of this.packResult) {
+            const canvas = filter ? applyFilter(filter, item.buffer) : item.buffer;
+            const { image, byteLength } = await previewInWorker(readPixels(canvas), this.packOptions);
+
+            const view = document.createElement('canvas');
+            view.width = image.width;
+            view.height = image.height;
+            view.getContext('2d').putImageData(new ImageData(image.data, image.width, image.height), 0, 0);
+            previews.push({ canvas: view, byteLength });
+        }
+        return previews;
     }
 }
 

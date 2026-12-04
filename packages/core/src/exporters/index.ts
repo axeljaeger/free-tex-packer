@@ -50,13 +50,20 @@ export function prepareData(
     options: ExportOptions,
 ): { rects: ExportRect[]; config: ExportConfig } {
     const imageName = options.imageName || 'texture';
+    const imageFile = options.imageFile || `${imageName}.${options.textureFormat}`;
+    const format = options.format || 'RGBA8888';
+    const mime = options.mime || (options.textureFormat === 'png' ? 'image/png' : 'image/jpeg');
     const config: ExportConfig = {
         ...options,
         imageName,
-        imageFile: options.imageFile || `${imageName}.${options.textureFormat}`,
-        format: options.format || 'RGBA8888',
+        imageFile,
+        format,
         scale: options.scale || 1,
-        base64Prefix: `data:${options.mime || (options.textureFormat === 'png' ? 'image/png' : 'image/jpeg')};base64,`,
+        base64Prefix: `data:${mime};base64,`,
+        images: [
+            { imageFile, format, textureFormat: options.textureFormat, mime },
+            ...(options.fallback ? [options.fallback] : []),
+        ],
     };
     const scale = config.scale;
 
