@@ -28,6 +28,23 @@ TEXTURE_NAME;Texturname:
 TEXTURE_NAME_TITLE;Texturname für den Export
 TEXTURE_FORMAT;Texturformat:
 TEXTURE_FORMAT_TITLE;Texturformat für den Export
+TEXTURE_QUALITY;Qualität:
+TEXTURE_QUALITY_TITLE;Qualität von 0 bis 100: darunter kleinere Dateien, darüber weniger Artefakte
+TEXTURE_LOSSLESS;Verlustfrei:
+TEXTURE_LOSSLESS_TITLE;Jedes Pixel exakt erhalten, Qualität wird ignoriert
+PNG_OPTIMIZE;PNG optimieren:
+PNG_OPTIMIZE_TITLE;PNG mit oxipng verlustfrei nachkomprimieren, höhere Stufen sind langsamer und kleiner
+PNG_OPTIMIZE_OFF;aus
+KTX2_MODE;KTX2-Modus:
+KTX2_MODE_TITLE;ETC1S: kleinste Dateien. UASTC: höhere Qualität, empfohlen für Pixel-Art
+KTX2_MIPMAPS;Mipmaps:
+KTX2_MIPMAPS_TITLE;Vollständige Mipmap-Kette speichern, die Textur wird eine Zweierpotenz
+KTX2_ZSTD;Zstandard:
+KTX2_ZSTD_TITLE;UASTC-Daten zusätzlich mit Zstandard komprimieren (ETC1S nutzt immer BasisLZ)
+PREMULTIPLY_ALPHA;Alpha vormultiplizieren:
+PREMULTIPLY_ALPHA_TITLE;Farbe vor dem Komprimieren mit Alpha multiplizieren
+KTX2_NOTE;KTX2 nutzt Texturgrößen in Vielfachen von 4 px und mindestens 2 px Abstand, mit Mipmaps Zweierpotenzen.
+ENCODING_PROGRESS;Kodiere %s: Textur %d von %d...
 REMOVE_FILE_EXT;Dateierweiterung entfernen:
 REMOVE_FILE_EXT_TITLE;Dateierweiterung entfernen
 PREPEND_FOLDER;Ordnername voranstellen:

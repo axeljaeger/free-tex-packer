@@ -342,6 +342,14 @@ html, body {
     border-style: solid;
 }
 
+.pack-properties-containter td.texture-format-note {
+    font-weight: normal;
+    font-size: 0.85em;
+    white-space: normal;
+    max-width: 220px;
+    opacity: 0.8;
+}
+
 .results-view {
     display: block;
     height: 100%;

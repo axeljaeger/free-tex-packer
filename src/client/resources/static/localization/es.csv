@@ -26,6 +26,23 @@ TEXTURE_NAME;Nombre de textura:
 TEXTURE_NAME_TITLE;Nombre de textura para exportar
 TEXTURE_FORMAT;Formato de textura:
 TEXTURE_FORMAT_TITLE;Formato de textura para exportar
+TEXTURE_QUALITY;Calidad:
+TEXTURE_QUALITY_TITLE;Calidad de 0 a 100: archivos más pequeños abajo, menos artefactos arriba
+TEXTURE_LOSSLESS;Sin pérdida:
+TEXTURE_LOSSLESS_TITLE;Conserva cada píxel exacto, ignora la calidad
+PNG_OPTIMIZE;Optimizar PNG:
+PNG_OPTIMIZE_TITLE;Recomprime el PNG sin pérdida con oxipng, niveles más altos son más lentos y más pequeños
+PNG_OPTIMIZE_OFF;no
+KTX2_MODE;Modo KTX2:
+KTX2_MODE_TITLE;ETC1S: archivos más pequeños. UASTC: más calidad, recomendado para pixel art
+KTX2_MIPMAPS;Mipmaps:
+KTX2_MIPMAPS_TITLE;Guarda una cadena completa de mipmaps, la textura será potencia de dos
+KTX2_ZSTD;Zstandard:
+KTX2_ZSTD_TITLE;Supercomprime los datos UASTC con Zstandard (ETC1S siempre usa BasisLZ)
+PREMULTIPLY_ALPHA;Premultiplicar alfa:
+PREMULTIPLY_ALPHA_TITLE;Multiplica el color por el alfa antes de comprimir
+KTX2_NOTE;KTX2 usa tamaños múltiplos de 4 px y un relleno de al menos 2 px, con mipmaps, potencias de dos.
+ENCODING_PROGRESS;Codificando %s: textura %d de %d...
 REMOVE_FILE_EXT;Quitar extensión:
 REMOVE_FILE_EXT_TITLE;Quita extensión de fichero en el nombre de sprites
 PREPEND_FOLDER;Mantener carpetas

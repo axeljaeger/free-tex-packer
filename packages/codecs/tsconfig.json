@@ -1,0 +1,9 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        // ImageData and WebAssembly types for the jSquash typings; the code itself runs in pages, workers and Node.
+        "lib": ["ES2023", "DOM"],
+        "types": ["node"]
+    },
+    "include": ["src"]
+}

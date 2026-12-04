@@ -4,7 +4,7 @@
 
 #
 
-Free texture packer creates sprite sheets for you game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Zip support. Split sheet tool. Works offline and can be installed as an app (PWA).
+Free texture packer creates sprite sheets for you game or site. Rotation, trimming, multipacking, various export formats (json, xml, css, pixi.js, godot, phaser, cocos2d). Sheets as PNG (optionally optimized with oxipng), JPEG, WebP, AVIF or KTX2 (Basis Universal, ETC1S or UASTC, optional mipmaps), all encoded locally with WebAssembly. Zip support. Split sheet tool. Works offline and can be installed as an app (PWA).
 
 ![screenshot](https://free-tex-packer.com/wp-content/uploads/2019/01/screenshot.png)
 
@@ -57,7 +57,10 @@ The same checks run in `.github/workflows/ci.yml` on every pull request.
 The repository is an npm workspace:
 
 - `packages/core` (`@free-tex-packer/core`): packers, trimming, filters, sheet splitters, exporters and their Mustache templates, pack options and the `.ftpp` project format. Strict TypeScript without DOM or Node APIs: images are opaque values with a size, and pixel access and drawing go through small hooks, so the same code can later run in a worker or a CLI.
-- `src/client`: the React UI and the platform glue (canvas, file loading, ZIP download).
+- `packages/codecs` (`@free-tex-packer/codecs`): the WebAssembly encoders behind the core's `TextureCodecs` interface: jSquash for PNG, oxipng, JPEG, WebP and AVIF, and the Basis Universal encoder (via `ktx2-encoder`) for KTX2. Each codec is imported on first use, so the app downloads only the encoder of the chosen format. In Node, pass `nodeWasmProvider` from `src/node.ts`.
+- `src/client`: the React UI and the platform glue (canvas, file loading, ZIP download). Sheets are encoded in a web worker (`src/client/encoder`).
+
+KTX2 needs block-aligned sheets, so with KTX2 selected the packer uses sheet sizes that are multiples of 4 px, a padding of at least 2 px (a 4 px gap, so no compression block holds two sprites) and, with mipmaps, power-of-two sizes. `applyTextureConstraints` in `packages/core/src/textures` does this; the encoder also pads a scaled sheet with transparent pixels when needed. The codec tests read every KTX2 file back with the Basis Universal transcoder that three.js ships.
 
 Every exporter template has a snapshot test (`packages/core/src/exporters/__snapshots__`). When you change a template on purpose, update the snapshots with `npx vitest run -u` and review the diff.
 
@@ -94,17 +97,18 @@ There are 3 objects passed to template:
 
 **config** (Object) current export config
 
-| prop         | type    | description                        |
-| ------------ | ------- | ---------------------------------- |
-| imageWidth   | Number  | texture width                      |
-| imageHeight  | Number  | texture height                     |
-| scale        | Number  | texture scale                      |
-| format       | String  | texture format                     |
-| imageName    | String  | texture name                       |
-| imageFile    | String  | texture file (name with extension) |
-| base64Export | Boolean | base64 export flag                 |
-| base64Prefix | String  | prefix for base64 string           |
-| imageData    | String  | base64 image data                  |
+| prop          | type    | description                                                  |
+| ------------- | ------- | ------------------------------------------------------------ |
+| imageWidth    | Number  | texture width                                                |
+| imageHeight   | Number  | texture height                                               |
+| scale         | Number  | texture scale                                                |
+| format        | String  | pixel format: RGBA8888, RGB888 (JPEG), ETC1S or UASTC (KTX2) |
+| textureFormat | String  | png, jpg, webp, avif or ktx2                                 |
+| imageName     | String  | texture name                                                 |
+| imageFile     | String  | texture file (name with extension)                           |
+| base64Export  | Boolean | base64 export flag                                           |
+| base64Prefix  | String  | prefix for base64 string                                     |
+| imageData     | String  | base64 image data                                            |
 
 **appInfo** (Object) application info
 

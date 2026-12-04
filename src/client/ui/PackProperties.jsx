@@ -9,7 +9,10 @@ import {
     filters,
     getExporterByType,
     getPackerByType,
+    getTextureFormat,
+    MAX_PNG_OPTIMIZE_LEVEL,
     packers,
+    textureFormats,
 } from '@free-tex-packer/core';
 
 import I18 from '../utils/I18';
@@ -20,6 +23,13 @@ import FileSystem from 'platform/FileSystem';
 
 const STORAGE_OPTIONS_KEY = 'pack-options';
 const STORAGE_CUSTOM_EXPORTER_KEY = 'custom-exporter';
+
+const pngOptimizeLevels = Array.from({ length: MAX_PNG_OPTIMIZE_LEVEL + 1 }, (_, level) => level);
+
+/** Hides a row that does not apply to the chosen texture format; the input stays mounted for its ref. */
+function show(visible) {
+    return visible ? undefined : { display: 'none' };
+}
 
 let INSTANCE = null;
 
@@ -35,11 +45,16 @@ class PackProperties extends React.Component {
         this.onExporterPropChanged = this.onExporterPropChanged.bind(this);
         this.forceUpdate = this.forceUpdate.bind(this);
         this.selectSavePath = this.selectSavePath.bind(this);
+        this.onTextureFormatChanged = this.onTextureFormatChanged.bind(this);
 
         this.packOptions = this.loadOptions();
         this.loadCustomExporter();
 
-        this.state = { packer: this.packOptions.packer };
+        this.state = {
+            packer: this.packOptions.packer,
+            textureFormat: this.packOptions.textureFormat,
+            ktx2Mode: this.packOptions.ktx2Mode,
+        };
     }
 
     static get i() {
@@ -88,6 +103,13 @@ class PackProperties extends React.Component {
 
         data.textureName = ReactDOM.findDOMNode(this.refs.textureName).value;
         data.textureFormat = ReactDOM.findDOMNode(this.refs.textureFormat).value;
+        data.textureQuality = Number(ReactDOM.findDOMNode(this.refs.textureQuality).value);
+        data.textureLossless = ReactDOM.findDOMNode(this.refs.textureLossless).checked;
+        data.pngOptimizeLevel = Number(ReactDOM.findDOMNode(this.refs.pngOptimizeLevel).value);
+        data.ktx2Mode = ReactDOM.findDOMNode(this.refs.ktx2Mode).value;
+        data.ktx2Mipmaps = ReactDOM.findDOMNode(this.refs.ktx2Mipmaps).checked;
+        data.ktx2Zstd = ReactDOM.findDOMNode(this.refs.ktx2Zstd).checked;
+        data.premultiplyAlpha = ReactDOM.findDOMNode(this.refs.premultiplyAlpha).checked;
         data.removeFileExtension = ReactDOM.findDOMNode(this.refs.removeFileExtension).checked;
         data.prependFolderName = ReactDOM.findDOMNode(this.refs.prependFolderName).checked;
         data.base64Export = ReactDOM.findDOMNode(this.refs.base64Export).checked;
@@ -116,6 +138,14 @@ class PackProperties extends React.Component {
     refreshPackOptions() {
         ReactDOM.findDOMNode(this.refs.textureName).value = this.packOptions.textureName;
         ReactDOM.findDOMNode(this.refs.textureFormat).value = this.packOptions.textureFormat;
+        ReactDOM.findDOMNode(this.refs.textureQuality).value = this.packOptions.textureQuality;
+        ReactDOM.findDOMNode(this.refs.textureLossless).checked = this.packOptions.textureLossless;
+        ReactDOM.findDOMNode(this.refs.pngOptimizeLevel).value = this.packOptions.pngOptimizeLevel;
+        ReactDOM.findDOMNode(this.refs.ktx2Mode).value = this.packOptions.ktx2Mode;
+        ReactDOM.findDOMNode(this.refs.ktx2Mipmaps).checked = this.packOptions.ktx2Mipmaps;
+        ReactDOM.findDOMNode(this.refs.ktx2Zstd).checked = this.packOptions.ktx2Zstd;
+        ReactDOM.findDOMNode(this.refs.premultiplyAlpha).checked = this.packOptions.premultiplyAlpha;
+        this.setState({ textureFormat: this.packOptions.textureFormat, ktx2Mode: this.packOptions.ktx2Mode });
         ReactDOM.findDOMNode(this.refs.removeFileExtension).checked = this.packOptions.removeFileExtension;
         ReactDOM.findDOMNode(this.refs.prependFolderName).checked = this.packOptions.prependFolderName;
         ReactDOM.findDOMNode(this.refs.base64Export).checked = this.packOptions.base64Export;
@@ -160,6 +190,15 @@ class PackProperties extends React.Component {
         this.saveOptions();
 
         this.emitChanges();
+    }
+
+    /**
+     * The texture format and KTX2 mipmaps change what the packer must produce
+     * (block-aligned, power-of-two sheets with more padding), so they repack.
+     */
+    onTextureFormatChanged() {
+        this.onPropChanged();
+        this.setState({ textureFormat: this.packOptions.textureFormat, ktx2Mode: this.packOptions.ktx2Mode });
     }
 
     onExporterChanged() {
@@ -221,6 +260,8 @@ class PackProperties extends React.Component {
         const exporterRotationDisabled = exporter.allowRotation ? '' : 'disabled';
         const allowTrim = this.packOptions.allowTrim && exporter.allowTrim;
         const exporterTrimDisabled = exporter.allowTrim ? '' : 'disabled';
+        const format = getTextureFormat(this.state.textureFormat);
+        const isKtx2 = format.format === 'ktx2';
 
         return (
             <div className="props-list back-white">
@@ -247,13 +288,124 @@ class PackProperties extends React.Component {
                                         ref="textureFormat"
                                         className="border-color-gray"
                                         defaultValue={this.packOptions.textureFormat}
-                                        onChange={this.onExporterChanged}
+                                        onChange={this.onTextureFormatChanged}
                                     >
-                                        <option value="png">png</option>
-                                        <option value="jpg">jpg</option>
+                                        {textureFormats.map((item) => (
+                                            <option key={`texture-format-${item.format}`} value={item.format}>
+                                                {item.label}
+                                            </option>
+                                        ))}
                                     </select>
                                 </td>
                                 <td></td>
+                            </tr>
+                            <tr title={I18.f('TEXTURE_QUALITY_TITLE')} style={show(format.hasQuality)}>
+                                <td>{I18.f('TEXTURE_QUALITY')}</td>
+                                <td>
+                                    <input
+                                        ref="textureQuality"
+                                        type="number"
+                                        min="0"
+                                        max="100"
+                                        className="border-color-gray"
+                                        defaultValue={this.packOptions.textureQuality}
+                                        onBlur={this.onExporterPropChanged}
+                                    />
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr title={I18.f('TEXTURE_LOSSLESS_TITLE')} style={show(format.hasLossless)}>
+                                <td>{I18.f('TEXTURE_LOSSLESS')}</td>
+                                <td>
+                                    <input
+                                        ref="textureLossless"
+                                        className="border-color-gray"
+                                        type="checkbox"
+                                        defaultChecked={this.packOptions.textureLossless ? 'checked' : ''}
+                                        onChange={this.onExporterPropChanged}
+                                    />
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr title={I18.f('PNG_OPTIMIZE_TITLE')} style={show(format.format === 'png')}>
+                                <td>{I18.f('PNG_OPTIMIZE')}</td>
+                                <td>
+                                    <select
+                                        ref="pngOptimizeLevel"
+                                        className="border-color-gray"
+                                        defaultValue={this.packOptions.pngOptimizeLevel}
+                                        onChange={this.onExporterPropChanged}
+                                    >
+                                        {pngOptimizeLevels.map((level) => (
+                                            <option key={`png-optimize-${level}`} value={level}>
+                                                {level === 0 ? I18.f('PNG_OPTIMIZE_OFF') : `oxipng ${level}`}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr title={I18.f('KTX2_MODE_TITLE')} style={show(isKtx2)}>
+                                <td>{I18.f('KTX2_MODE')}</td>
+                                <td>
+                                    <select
+                                        ref="ktx2Mode"
+                                        className="border-color-gray"
+                                        defaultValue={this.packOptions.ktx2Mode}
+                                        onChange={this.onTextureFormatChanged}
+                                    >
+                                        <option value="etc1s">ETC1S</option>
+                                        <option value="uastc">UASTC</option>
+                                    </select>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr title={I18.f('KTX2_MIPMAPS_TITLE')} style={show(isKtx2)}>
+                                <td>{I18.f('KTX2_MIPMAPS')}</td>
+                                <td>
+                                    <input
+                                        ref="ktx2Mipmaps"
+                                        className="border-color-gray"
+                                        type="checkbox"
+                                        defaultChecked={this.packOptions.ktx2Mipmaps ? 'checked' : ''}
+                                        onChange={this.onTextureFormatChanged}
+                                    />
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr
+                                title={I18.f('KTX2_ZSTD_TITLE')}
+                                style={show(isKtx2 && this.state.ktx2Mode === 'uastc')}
+                            >
+                                <td>{I18.f('KTX2_ZSTD')}</td>
+                                <td>
+                                    <input
+                                        ref="ktx2Zstd"
+                                        className="border-color-gray"
+                                        type="checkbox"
+                                        defaultChecked={this.packOptions.ktx2Zstd ? 'checked' : ''}
+                                        onChange={this.onExporterPropChanged}
+                                    />
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr title={I18.f('PREMULTIPLY_ALPHA_TITLE')} style={show(isKtx2)}>
+                                <td>{I18.f('PREMULTIPLY_ALPHA')}</td>
+                                <td>
+                                    <input
+                                        ref="premultiplyAlpha"
+                                        className="border-color-gray"
+                                        type="checkbox"
+                                        defaultChecked={this.packOptions.premultiplyAlpha ? 'checked' : ''}
+                                        onChange={this.onExporterPropChanged}
+                                    />
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr style={show(isKtx2)}>
+                                <td colSpan="3" className="texture-format-note">
+                                    {I18.f('KTX2_NOTE')}
+                                </td>
                             </tr>
                             <tr title={I18.f('REMOVE_FILE_EXT_TITLE')}>
                                 <td>{I18.f('REMOVE_FILE_EXT')}</td>

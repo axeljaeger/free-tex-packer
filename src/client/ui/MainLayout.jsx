@@ -32,6 +32,7 @@ class MainLayout extends React.Component {
         Observer.on(GLOBAL_EVENT.SHOW_MESSAGE, this.showMessage, this);
         Observer.on(GLOBAL_EVENT.SHOW_SHADER, this.showShader, this);
         Observer.on(GLOBAL_EVENT.HIDE_SHADER, this.hideShader, this);
+        Observer.on(GLOBAL_EVENT.SHADER_PROGRESS, this.onShaderProgress, this);
         Observer.on(GLOBAL_EVENT.SHOW_ABOUT, this.showAbout, this);
         Observer.on(GLOBAL_EVENT.HIDE_ABOUT, this.hideAbout, this);
         Observer.on(GLOBAL_EVENT.SHOW_EDIT_CUSTOM_EXPORTER, this.showEditCustomExporter, this);
@@ -62,11 +63,15 @@ class MainLayout extends React.Component {
     }
 
     showShader() {
-        this.setState({ shader: true });
+        this.setState({ shader: true, shaderText: null });
     }
 
     hideShader() {
-        this.setState({ shader: false });
+        this.setState({ shader: false, shaderText: null });
+    }
+
+    onShaderProgress(text) {
+        this.setState({ shaderText: text });
     }
 
     showAbout() {
@@ -94,7 +99,7 @@ class MainLayout extends React.Component {
     }
 
     render() {
-        const shader = this.state.shader ? <ProcessingShader /> : null;
+        const shader = this.state.shader ? <ProcessingShader text={this.state.shaderText} /> : null;
         const about = this.state.about ? <About /> : null;
         const editCustomExporter = this.state.editCustomExporter ? <EditCustomExporter /> : null;
         const updater = this.state.updater ? <Updater data={this.state.updater} /> : null;

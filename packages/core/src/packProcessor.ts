@@ -15,6 +15,8 @@ export interface PackSettings {
     powerOfTwo?: boolean;
     padding?: number;
     extrude?: number;
+    /** Sheet sizes are rounded up to a multiple of this (see `applyTextureConstraints`). */
+    sizeMultiple?: number;
     allowTrim?: boolean;
     /** Alpha at or below this value counts as transparent when trimming. */
     alphaThreshold?: number;

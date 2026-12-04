@@ -43,6 +43,18 @@ export default defineConfig({
                 ignoreURLParametersMatching: [/^v$/],
                 navigateFallback: 'index.html',
                 cleanupOutdatedCaches: true,
+                // The encoders are several MB of WebAssembly each and only load when their
+                // format is used; cache them on first use, so export keeps working offline.
+                runtimeCaching: [
+                    {
+                        urlPattern: /\.wasm$/,
+                        handler: 'CacheFirst',
+                        options: {
+                            cacheName: 'codec-wasm',
+                            expiration: { maxEntries: 20 },
+                        },
+                    },
+                ],
             },
         }),
     ],
@@ -53,6 +65,14 @@ export default defineConfig({
         alias: {
             platform: path.resolve(rootDir, 'src/client/platform/web'),
         },
+    },
+    worker: {
+        // ES module workers, so the encoder worker can split each codec into its own chunk.
+        format: 'es',
+    },
+    optimizeDeps: {
+        // The codecs locate their .wasm next to their JS; pre-bundling would break those URLs.
+        exclude: ['@jsquash/avif', '@jsquash/jpeg', '@jsquash/oxipng', '@jsquash/png', '@jsquash/webp', 'ktx2-encoder'],
     },
     build: {
         outDir: 'dist/web',

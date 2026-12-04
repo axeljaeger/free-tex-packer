@@ -32,6 +32,8 @@ export interface ExportOptions {
     /** Pixel format, such as `RGBA8888`. */
     format?: string;
     textureFormat: string;
+    /** MIME type of the image, for the `data:` prefix of `base64Export`. Defaults to PNG or JPEG by `textureFormat`. */
+    mime?: string;
     imageWidth: number;
     imageHeight: number;
     scale?: number;

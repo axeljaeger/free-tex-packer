@@ -56,7 +56,7 @@ export function prepareData(
         imageFile: options.imageFile || `${imageName}.${options.textureFormat}`,
         format: options.format || 'RGBA8888',
         scale: options.scale || 1,
-        base64Prefix: options.textureFormat === 'png' ? 'data:image/png;base64,' : 'data:image/jpeg;base64,',
+        base64Prefix: `data:${options.mime || (options.textureFormat === 'png' ? 'image/png' : 'image/jpeg')};base64,`,
     };
     const scale = config.scale;
 

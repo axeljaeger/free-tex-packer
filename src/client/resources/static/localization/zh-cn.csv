@@ -26,6 +26,23 @@ TEXTURE_NAME;纹理名称:
 TEXTURE_NAME_TITLE;纹理导出名称
 TEXTURE_FORMAT;纹理格式:
 TEXTURE_FORMAT_TITLE;纹理导出格式
+TEXTURE_QUALITY;质量:
+TEXTURE_QUALITY_TITLE;质量 0 到 100：越低文件越小，越高瑕疵越少
+TEXTURE_LOSSLESS;无损:
+TEXTURE_LOSSLESS_TITLE;精确保留每个像素，忽略质量设置
+PNG_OPTIMIZE;优化 PNG:
+PNG_OPTIMIZE_TITLE;用 oxipng 无损重新压缩 PNG，级别越高越慢、文件越小
+PNG_OPTIMIZE_OFF;关
+KTX2_MODE;KTX2 模式:
+KTX2_MODE_TITLE;ETC1S：文件最小。UASTC：质量更高，推荐用于像素画
+KTX2_MIPMAPS;Mipmaps:
+KTX2_MIPMAPS_TITLE;保存完整的 mipmap 链，纹理尺寸变为 2 的幂
+KTX2_ZSTD;Zstandard:
+KTX2_ZSTD_TITLE;用 Zstandard 对 UASTC 数据再压缩（ETC1S 始终使用 BasisLZ）
+PREMULTIPLY_ALPHA;预乘 Alpha:
+PREMULTIPLY_ALPHA_TITLE;压缩前将颜色乘以 alpha
+KTX2_NOTE;KTX2 的纹理尺寸为 4 像素的倍数，间距至少 2 像素，启用 mipmaps 时为 2 的幂。
+ENCODING_PROGRESS;正在编码 %s：纹理 %d / %d...
 REMOVE_FILE_EXT;移除文件后缀:
 REMOVE_FILE_EXT_TITLE;移除精灵名称中后缀
 PREPEND_FOLDER;前置文件夹名称:

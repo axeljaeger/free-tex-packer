@@ -26,6 +26,23 @@ TEXTURE_NAME;Texture name:
 TEXTURE_NAME_TITLE;Texture name for export
 TEXTURE_FORMAT;Texture format:
 TEXTURE_FORMAT_TITLE;Texture format for export
+TEXTURE_QUALITY;Quality:
+TEXTURE_QUALITY_TITLE;Quality from 0 to 100: smaller files below, fewer artifacts above
+TEXTURE_LOSSLESS;Lossless:
+TEXTURE_LOSSLESS_TITLE;Keep every pixel exactly, ignores quality
+PNG_OPTIMIZE;Optimize PNG:
+PNG_OPTIMIZE_TITLE;Recompress the PNG losslessly with oxipng, higher levels are slower and smaller
+PNG_OPTIMIZE_OFF;off
+KTX2_MODE;KTX2 mode:
+KTX2_MODE_TITLE;ETC1S: smallest files. UASTC: higher quality, recommended for pixel art
+KTX2_MIPMAPS;Mipmaps:
+KTX2_MIPMAPS_TITLE;Store a full mipmap chain, makes the sheet a power of two
+KTX2_ZSTD;Zstandard:
+KTX2_ZSTD_TITLE;Supercompress UASTC data with Zstandard (ETC1S always uses BasisLZ)
+PREMULTIPLY_ALPHA;Premultiply alpha:
+PREMULTIPLY_ALPHA_TITLE;Multiply color by alpha before compressing
+KTX2_NOTE;KTX2 uses sheet sizes that are multiples of 4 px and a padding of at least 2 px, with mipmaps, powers of two.
+ENCODING_PROGRESS;Encoding %s: sheet %d of %d...
 REMOVE_FILE_EXT;Remove file ext:
 REMOVE_FILE_EXT_TITLE;Remove file ext in sprites name
 PREPEND_FOLDER;Prepend folder name:
