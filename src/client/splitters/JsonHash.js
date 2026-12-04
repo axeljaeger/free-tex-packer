@@ -5,7 +5,7 @@ class JsonHash extends Splitter {
         try {
             const json = JSON.parse(data);
             cb(json?.frames && !Array.isArray(json.frames));
-        } catch (e) {
+        } catch {
             cb(false);
         }
     }
@@ -24,7 +24,7 @@ class JsonHash extends Splitter {
                 item.name = Splitter.fixFileName(name);
                 res.push(item);
             }
-        } catch (e) {}
+        } catch {}
 
         cb(res);
     }

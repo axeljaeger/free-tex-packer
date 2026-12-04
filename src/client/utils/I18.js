@@ -231,7 +231,7 @@ class I18 {
                 leftJustify = true;
             }
 
-            if (!isFinite(minWidth)) {
+            if (!Number.isFinite(minWidth)) {
                 throw new Error('sprintf: (minimum-)width must be finite');
             }
 

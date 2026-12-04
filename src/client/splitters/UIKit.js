@@ -29,7 +29,7 @@ class UIKit extends Splitter {
             }
 
             cb(false);
-        } catch (e) {
+        } catch {
             cb(false);
         }
     }
@@ -68,7 +68,7 @@ class UIKit extends Splitter {
                     rotated: false,
                 });
             }
-        } catch (e) {}
+        } catch {}
 
         cb(res);
     }

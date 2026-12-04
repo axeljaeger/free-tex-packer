@@ -2,14 +2,12 @@ import React from 'react';
 import { GLOBAL_EVENT, Observer } from '../Observer';
 
 class ImagesTree extends React.Component {
-
     render() {
         return <TreePart data={this.props.data} />;
     }
 }
 
 class TreePart extends React.Component {
-
     render() {
         if (!this.props.data?.items.length) {
             return <span>&nbsp;</span>;
@@ -66,7 +64,7 @@ class TreeItem extends React.Component {
                 onClick={this.onSelect}
             >
                 <div className="image-list-image-container">
-                    <img src={this.props.data.img.src} className="image-list-image" />
+                    <img src={this.props.data.img.src} className="image-list-image" alt="" />
                 </div>
                 <div className="image-list-name-container">{this.props.data.name}</div>
             </div>

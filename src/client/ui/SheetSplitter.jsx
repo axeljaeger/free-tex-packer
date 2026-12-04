@@ -108,7 +108,9 @@ class SheetSplitter extends React.Component {
                 );
                 ctx.rotate(this.state.splitter.inverseRotation ? Math.PI / 2 : -Math.PI / 2);
 
-                const dx = trimmed ? item.spriteSourceSize.y - item.spriteSourceSize.h / 2 : -item.spriteSourceSize.h / 2;
+                const dx = trimmed
+                    ? item.spriteSourceSize.y - item.spriteSourceSize.h / 2
+                    : -item.spriteSourceSize.h / 2;
                 const dy = trimmed
                     ? -(item.spriteSourceSize.x + item.spriteSourceSize.w / 2)
                     : -item.spriteSourceSize.w / 2;

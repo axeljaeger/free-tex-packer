@@ -6,7 +6,6 @@ import I18 from '../utils/I18';
 import appInfo from '../../../package.json';
 
 class About extends React.Component {
-
     close() {
         Observer.emit(GLOBAL_EVENT.HIDE_ABOUT);
     }
@@ -84,7 +83,8 @@ class About extends React.Component {
                                             <a
                                                 href="https://facebook.github.io/react"
                                                 target="_blank"
-                                                className="color-800" rel="noopener"
+                                                className="color-800"
+                                                rel="noopener"
                                             >
                                                 React
                                             </a>
@@ -93,7 +93,8 @@ class About extends React.Component {
                                             <a
                                                 href="https://stuk.github.io/jszip"
                                                 target="_blank"
-                                                className="color-800" rel="noopener"
+                                                className="color-800"
+                                                rel="noopener"
                                             >
                                                 JSZip
                                             </a>
@@ -102,7 +103,8 @@ class About extends React.Component {
                                             <a
                                                 href="https://github.com/eligrey/FileSaver.js"
                                                 target="_blank"
-                                                className="color-800" rel="noopener"
+                                                className="color-800"
+                                                rel="noopener"
                                             >
                                                 FileSaver.js
                                             </a>
@@ -111,7 +113,8 @@ class About extends React.Component {
                                             <a
                                                 href="https://github.com/janl/mustache.js"
                                                 target="_blank"
-                                                className="color-800" rel="noopener"
+                                                className="color-800"
+                                                rel="noopener"
                                             >
                                                 mustache.js
                                             </a>
@@ -120,7 +123,8 @@ class About extends React.Component {
                                             <a
                                                 href="https://github.com/06wj/MaxRectsBinPack"
                                                 target="_blank"
-                                                className="color-800" rel="noopener"
+                                                className="color-800"
+                                                rel="noopener"
                                             >
                                                 MaxRectsBinPack
                                             </a>
@@ -129,7 +133,8 @@ class About extends React.Component {
                                             <a
                                                 href="https://www.npmjs.com/package/maxrects-packer"
                                                 target="_blank"
-                                                className="color-800" rel="noopener"
+                                                className="color-800"
+                                                rel="noopener"
                                             >
                                                 MaxRectsPacker
                                             </a>
@@ -149,7 +154,8 @@ class About extends React.Component {
                                                         key={`contributor-${contributor.name}`}
                                                         href={contributor.homepage}
                                                         target="_blank"
-                                                        className="color-800" rel="noopener"
+                                                        className="color-800"
+                                                        rel="noopener"
                                                     >
                                                         {contributor.name}
                                                     </a>

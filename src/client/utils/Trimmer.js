@@ -1,5 +1,4 @@
 class Trimmer {
-
     static getAlpha(data, width, x, y) {
         return data[y * (width * 4) + x * 4 + 3];
     }

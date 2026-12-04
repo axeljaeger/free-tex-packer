@@ -16,8 +16,7 @@ function createXMLHTTPRequest(url, callback = null, errorCallback = null, dataTy
     if (xmlhttp) {
         xmlhttp.onreadystatechange = () => {
             if (xmlhttp.readyState == 4) {
-                let data = null,
-                    status = 'success';
+                let data = null;
                 if (xmlhttp.status < 400) {
                     if (dataType == 'arraybuffer') {
                         data = xmlhttp.response;

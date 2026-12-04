@@ -3,7 +3,6 @@ import React from 'react';
 import I18 from '../utils/I18';
 
 class OldBrowserBlocker extends React.Component {
-
     render() {
         let ok = true;
 
@@ -32,24 +31,30 @@ class OldBrowserBlocker extends React.Component {
                         <br />
                         <br />
 
-                        <a href="https://www.google.ru/chrome/browser/" target="_blank" title="Google Chrome" rel="noopener">
-                            <img src="static/images/browser/chrome.png" />
+                        <a
+                            href="https://www.google.ru/chrome/browser/"
+                            target="_blank"
+                            title="Google Chrome"
+                            rel="noopener"
+                        >
+                            <img src="static/images/browser/chrome.png" alt="Google Chrome" />
                         </a>
 
                         <a href="https://www.mozilla.org/firefox/" target="_blank" title="Firefox" rel="noopener">
-                            <img src="static/images/browser/firefox.png" />
+                            <img src="static/images/browser/firefox.png" alt="Firefox" />
                         </a>
 
                         <a href="https://www.opera.com/download" target="_blank" title="Google Chrome" rel="noopener">
-                            <img src="static/images/browser/opera.png" />
+                            <img src="static/images/browser/opera.png" alt="Opera" />
                         </a>
 
                         <a
                             href="https://www.microsoft.com/windows/microsoft-edge"
                             target="_blank"
-                            title="Microsoft Edge" rel="noopener"
+                            title="Microsoft Edge"
+                            rel="noopener"
                         >
-                            <img src="static/images/browser/edge.png" />
+                            <img src="static/images/browser/edge.png" alt="Microsoft Edge" />
                         </a>
                     </div>
                 </div>

@@ -1,5 +1,4 @@
 class Filter {
-
     apply(buffer) {
         const retCanvas = document.createElement('canvas');
         const retCtx = retCanvas.getContext('2d');

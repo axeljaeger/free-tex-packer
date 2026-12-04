@@ -12,7 +12,6 @@ import languages from './resources/static/localization/languages.json';
 
 import Controller from 'platform/Controller';
 
-let app = null;
 let root = null;
 
 const STORAGE_LANGUAGE_KEY = 'language';
@@ -32,7 +31,7 @@ function loadLocalization() {
     I18.path = 'static/localization';
     I18.init(Storage.load(STORAGE_LANGUAGE_KEY, false));
 
-    app = new APP();
+    new APP();
 
     I18.load(renderLayout);
 

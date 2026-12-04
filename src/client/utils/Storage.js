@@ -19,7 +19,7 @@ class Storage {
         if (value && isJson) {
             try {
                 value = JSON.parse(value);
-            } catch (e) {
+            } catch {
                 value = null;
             }
         }

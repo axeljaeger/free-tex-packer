@@ -6,7 +6,7 @@ class XML extends Splitter {
             const atlas = new DOMParser().parseFromString(data, 'application/xml');
             const root = atlas.documentElement;
             cb(root.nodeName === 'TextureAtlas' && root.querySelector('sprite') !== null);
-        } catch (e) {
+        } catch {
             cb(false);
         }
     }
@@ -52,7 +52,7 @@ class XML extends Splitter {
                     trimmed: trimmed,
                 });
             }
-        } catch (e) {}
+        } catch {}
 
         cb(res);
     }
