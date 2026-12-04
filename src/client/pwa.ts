@@ -1,6 +1,6 @@
 import { registerSW } from 'virtual:pwa-register';
 
-import { GLOBAL_EVENT, Observer } from './Observer';
+import { showMessage } from './store/appStore';
 import I18 from './utils/I18';
 
 let registered = false;
@@ -16,10 +16,10 @@ export function registerPwa(): void {
 
     const updateSW = registerSW({
         onNeedRefresh() {
-            Observer.emit(GLOBAL_EVENT.SHOW_MESSAGE, I18.f('PWA_UPDATE_AVAILABLE'), {
-                reload: { caption: I18.f('PWA_RELOAD'), callback: () => void updateSW(true) },
-                later: { caption: I18.f('PWA_LATER') },
-            });
+            showMessage(I18.f('PWA_UPDATE_AVAILABLE'), [
+                { caption: I18.f('PWA_RELOAD'), callback: () => void updateSW(true) },
+                { caption: I18.f('PWA_LATER') },
+            ]);
         },
     });
 }

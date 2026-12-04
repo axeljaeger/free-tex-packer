@@ -156,3 +156,5 @@ HOLD_TRIM;Hold trim:
 PWA_UPDATE_AVAILABLE;A new version of Free texture packer is available. Reload now?
 PWA_RELOAD;Reload
 PWA_LATER;Later
+ABOUT;About
+BACKGROUND;Background
