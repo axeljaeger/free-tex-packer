@@ -12,16 +12,6 @@ updates:
       runtime-dependencies:
         dependency-type: production
         update-types: [minor, patch]
-    ignore:
-      # React 19 needs the UI rewrite from phase 4 first.
-      - dependency-name: react
-        versions: [">=19"]
-      - dependency-name: react-dom
-        versions: [">=19"]
-      - dependency-name: "@types/react"
-        versions: [">=19"]
-      - dependency-name: "@types/react-dom"
-        versions: [">=19"]
 
   - package-ecosystem: github-actions
     directory: /

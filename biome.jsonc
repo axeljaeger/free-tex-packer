@@ -27,32 +27,15 @@
     },
     "linter": {
         "enabled": true,
+        // Hook rules: dependencies of effects and memos, hooks only at the top level.
+        "domains": {
+            "react": "recommended"
+        },
         "rules": {
             "preset": "recommended",
-            // Legacy code that later phases rework. Reported as warnings so
-            // they stay visible without blocking CI; switch back to errors
-            // once the phase that removes them has landed.
-            "suspicious": {
-                // Phase 4: class components with string refs become hooks.
-                "noReactStringRefs": "warn",
-                // Phase 4: the remaining hits are in I18.js and ajax.js, which the UI rework replaces.
-                "noDoubleEquals": "warn"
-            },
             "complexity": {
-                // Phase 4: singletons (APP.i, PackProperties.i) move to a store.
-                "noStaticOnlyClass": "warn",
-                "noThisInStatic": "warn",
                 // TypeScript's noPropertyAccessFromIndexSignature requires record['key'] for index signatures.
                 "useLiteralKeys": "off"
-            },
-            "a11y": {
-                // Phase 4: clickable <div>s become real <button>s.
-                "useKeyWithClickEvents": "warn",
-                "noStaticElementInteractions": "warn"
-            },
-            "security": {
-                // Updater.jsx (Electron only, frozen) renders release notes as HTML.
-                "noDangerouslySetInnerHtml": "warn"
             }
         }
     },
