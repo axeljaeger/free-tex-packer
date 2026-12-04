@@ -329,38 +329,38 @@ html, body {
     cursor: pointer;
 }
 
-.pack-properties-containter {
+.pack-properties-container {
     padding-left: 8px;
     padding-top: 8px;
     padding-bottom: 8px;
 }
 
-.pack-properties-containter td {
+.pack-properties-container td {
     font-weight: bold;
     padding: 2px;
     white-space: nowrap;
     text-align: left;
 }
 
-.pack-properties-containter td > input[type=text],
-.pack-properties-containter td > input[type=number],
-.pack-properties-containter td > select {
+.pack-properties-container td > input[type=text],
+.pack-properties-container td > input[type=number],
+.pack-properties-container td > select {
     width: 100%;
 }
 
-.pack-properties-containter td > input[type=text],
-.pack-properties-containter td > input[type=number] {
+.pack-properties-container td > input[type=text],
+.pack-properties-container td > input[type=number] {
     padding: 2px;
     box-sizing: border-box;
 }
 
-.pack-properties-containter td > input,
-.pack-properties-containter td > select {
+.pack-properties-container td > input,
+.pack-properties-container td > select {
     border-width: 1px;
     border-style: solid;
 }
 
-.pack-properties-containter td.texture-format-note {
+.pack-properties-container td.texture-format-note {
     font-weight: normal;
     font-size: 0.85em;
     white-space: normal;
@@ -1000,6 +1000,6 @@ html, body {
     font-weight: bold;
 }
 
-.pack-properties-containter td > input[readonly] {
+.pack-properties-container td > input[readonly] {
     cursor: default;
 }

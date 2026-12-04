@@ -63,6 +63,7 @@ FILTER;Filtro:
 FILTER_TITLE;Filtro para la textura resultante
 FORMAT;Formato:
 FORMAT_TITLE;Formato de exportación
+EDIT_CUSTOM_FORMAT;Editar formato personalizado
 FILE_NAME;Nombre de fichero:
 FILE_NAME_TITLE;Nombre de fichero final
 SAVE_PATH;Guardar ruta

@@ -63,6 +63,7 @@ FILTER;Filter:
 FILTER_TITLE;Filter for result texture
 FORMAT;Format:
 FORMAT_TITLE;Export format
+EDIT_CUSTOM_FORMAT;Edit custom format
 FILE_NAME;File name:
 FILE_NAME_TITLE;Result file name
 SAVE_PATH;Save path

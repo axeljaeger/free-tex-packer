@@ -62,6 +62,7 @@ FILTER;Filter:
 FILTER_TITLE;Filter für die Ausgabedatei
 FORMAT;Ausgabeformat:
 FORMAT_TITLE;Format der Ausgabedatei
+EDIT_CUSTOM_FORMAT;Eigenes Format bearbeiten
 FILE_NAME;Dateiname:
 FILE_NAME_TITLE;Dateiname der Ausgabedatei
 SAVE_PATH;Speicherpfad

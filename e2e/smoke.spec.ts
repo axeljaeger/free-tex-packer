@@ -198,3 +198,13 @@ test('the sheet splitter shows the grid size only for the grid format', async ({
     await expect(width).toHaveCount(0);
     await expect(dialog.getByLabel('Hold trim:')).toBeChecked();
 });
+
+test('the custom format has a labelled edit button that opens its template', async ({ page }) => {
+    const edit = page.getByRole('button', { name: 'Edit custom format' });
+    await expect(edit).toBeHidden();
+    await page.getByRole('combobox', { name: 'Format:', exact: true }).selectOption('custom');
+    await edit.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+});

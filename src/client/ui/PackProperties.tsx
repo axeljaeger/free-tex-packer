@@ -69,7 +69,7 @@ export default function PackProperties() {
 
     return (
         <div className="props-list back-white">
-            <div className="pack-properties-containter">
+            <div className="pack-properties-container">
                 <table>
                     <tbody>
                         <OptionText label="TEXTURE_NAME" name="textureName" />
@@ -134,7 +134,8 @@ export default function PackProperties() {
                                 <button
                                     type="button"
                                     className="edit-btn back-800"
-                                    aria-label={I18.f('FORMAT')}
+                                    aria-label={I18.f('EDIT_CUSTOM_FORMAT')}
+                                    title={I18.f('EDIT_CUSTOM_FORMAT')}
                                     style={{ visibility: exporter?.type === 'custom' ? 'visible' : 'hidden' }}
                                     onClick={() => openDialog('editCustomExporter')}
                                 ></button>
