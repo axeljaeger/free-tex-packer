@@ -44,14 +44,14 @@ afterEach(() => {
 });
 
 describe('images', () => {
-    it('adds images in smart-sort order and replaces equal paths', () => {
-        addImages(images('walk/10.png', 'walk/2.png', 'b.png'));
+    it('adds images in natural order and replaces equal paths', () => {
+        addImages(images('walk_10.png', 'walk_2.png', 'b.png'));
         const replacement = image('again');
-        addImages({ 'walk/1.png': image('walk/1.png'), 'walk/2.png': replacement, 'a.png': image('a.png') });
+        addImages({ 'walk_1.png': image('walk_1.png'), 'walk_2.png': replacement, 'a.png': image('a.png') });
 
         const state = useAppStore.getState();
-        expect(Object.keys(state.images)).toEqual(['a.png', 'b.png', 'walk/1.png', 'walk/2.png', 'walk/10.png']);
-        expect(state.images['walk/2.png']).toBe(replacement);
+        expect(Object.keys(state.images)).toEqual(['a.png', 'b.png', 'walk_1.png', 'walk_2.png', 'walk_10.png']);
+        expect(state.images['walk_2.png']).toBe(replacement);
     });
 
     it('keeps the same state object when nothing is added', () => {
