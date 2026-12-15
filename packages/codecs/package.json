@@ -6,7 +6,8 @@
     "license": "ISC",
     "type": "module",
     "exports": {
-        ".": "./src/index.ts"
+        ".": "./src/index.ts",
+        "./node": "./src/node.ts"
     },
     "dependencies": {
         "@free-tex-packer/core": "0.0.0",

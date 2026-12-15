@@ -8,6 +8,7 @@ node_modules/*
 /index.js.map
 /dist/app
 /dist/web
+/packages/cli/dist
 /electron/www
 coverage
 /playwright-report

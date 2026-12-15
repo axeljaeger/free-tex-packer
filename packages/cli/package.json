@@ -1,0 +1,24 @@
+{
+    "name": "@free-tex-packer/cli",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Command line interface of Free texture packer: packs a project (.ftpp) or images and folders into sprite sheets.",
+    "license": "ISC",
+    "type": "module",
+    "bin": {
+        "free-tex-packer-cli": "./dist/cli.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
+    "scripts": {
+        "build": "vite build"
+    },
+    "dependencies": {
+        "@free-tex-packer/codecs": "0.0.0",
+        "@free-tex-packer/core": "0.0.0"
+    }
+}

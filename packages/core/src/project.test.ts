@@ -27,6 +27,13 @@ describe('parseProject', () => {
         expect(project.packOptions).not.toHaveProperty('tinify');
     });
 
+    it('reads the image objects the Electron app wrote', () => {
+        const project = parseProject({
+            images: [{ name: 'logo.png', path: '/home/me/art/logo.png', folder: '' }, 'b.png', { name: 'x' }],
+        });
+        expect(project.images).toEqual(['/home/me/art/logo.png', 'b.png']);
+    });
+
     it('round-trips a current project', () => {
         const project = createProject({
             appVersion: '1.0.0',

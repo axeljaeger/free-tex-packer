@@ -31,6 +31,12 @@ jobs:
         run: npm run test:coverage
       - name: Build
         run: npm run build
+      - name: Build the CLI and pack with it
+        run: |
+          npm run build:cli
+          node packages/cli/dist/cli.js --version
+          node packages/cli/dist/cli.js src/client/resources/static/images/pwa --output /tmp/cli-smoke --texture-format webp
+          test -s /tmp/cli-smoke/texture.webp && test -s /tmp/cli-smoke/texture.json
       - name: Audit runtime dependencies
         run: npm audit --omit=dev --audit-level=high
 

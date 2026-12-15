@@ -11,6 +11,9 @@ const FILES: Record<CodecWasm, string> = {
     jpeg: '@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm',
     webp: '@jsquash/webp/codec/enc/webp_enc_simd.wasm',
     avif: '@jsquash/avif/codec/enc/avif_enc.wasm',
+    jpegDecode: '@jsquash/jpeg/codec/dec/mozjpeg_dec.wasm',
+    webpDecode: '@jsquash/webp/codec/dec/webp_dec.wasm',
+    avifDecode: '@jsquash/avif/codec/dec/avif_dec.wasm',
 };
 
 /** Loads the codec WebAssembly from `node_modules`, for Node, where the codecs cannot fetch it by URL. */

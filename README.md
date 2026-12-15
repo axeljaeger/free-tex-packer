@@ -10,7 +10,7 @@ Web version: [https://axeljaeger.github.io/free-tex-packer/](https://axeljaeger.
 
 In Chrome or Edge, use **Install app** in the address bar to install the web version as a desktop app (PWA). It works offline afterwards and offers a reload when a new version is available.
 
-This is a modernized fork of [odrick/free-tex-packer](https://github.com/odrick/free-tex-packer) ([free-tex-packer.com](https://free-tex-packer.com)). The Gulp, Grunt and Webpack plugins and the CLI of the original project ([free-tex-packer-cli](https://github.com/odrick/free-tex-packer-cli) and its siblings) still use the original packer, not this code.
+This is a modernized fork of [odrick/free-tex-packer](https://github.com/odrick/free-tex-packer) ([free-tex-packer.com](https://free-tex-packer.com)). The fork has its own command line interface (see [CLI](#cli)), built on the same core as the web app. The Gulp, Grunt and Webpack plugins of the original project still use the original packer, not this code.
 
 ## Development
 
@@ -37,7 +37,7 @@ npm run lint        # Biome: lint + formatting (npm run format fixes formatting)
 npm run typecheck   # TypeScript, strict
 npm test            # Vitest
 npm run test:coverage  # Vitest with coverage; fails below 70 % (core and src/client logic)
-npm run check       # all of the above plus the build
+npm run check       # all of the above plus the builds of the app and the CLI
 npm run e2e         # Playwright smoke test against the production build (run npm run build first)
 ```
 
@@ -47,8 +47,9 @@ The same checks run in `.github/workflows/ci.yml` on every pull request; the smo
 
 The repository is an npm workspace:
 
-- `packages/core` (`@free-tex-packer/core`): packers, trimming, filters, sheet splitters, exporters and their Mustache templates, pack options and the `.ftpp` project format. Strict TypeScript without DOM or Node APIs: images are opaque values with a size, and pixel access and drawing go through small hooks, so the same code can later run in a worker or a CLI.
-- `packages/codecs` (`@free-tex-packer/codecs`): the WebAssembly encoders behind the core's `TextureCodecs` interface: jSquash for PNG, oxipng, JPEG, WebP and AVIF, and the Basis Universal encoder (via `ktx2-encoder`) for KTX2. Each codec is imported on first use, so the app downloads only the encoder of the chosen format. In Node, pass `nodeWasmProvider` from `src/node.ts`.
+- `packages/core` (`@free-tex-packer/core`): packers, trimming, filters, sheet splitters, exporters and their Mustache templates, pack options and the `.ftpp` project format. Strict TypeScript without DOM or Node APIs: images are opaque values with a size, and pixel access and drawing go through small hooks, so the same code runs in the page, in workers and in the CLI. `pipeline.ts` holds the export steps they share.
+- `packages/cli` (`@free-tex-packer/cli`): the command line interface, see [CLI](#cli).
+- `packages/codecs` (`@free-tex-packer/codecs`): the WebAssembly encoders behind the core's `TextureCodecs` interface: jSquash for PNG, oxipng, JPEG, WebP and AVIF, and the Basis Universal encoder (via `ktx2-encoder`) for KTX2. Each codec is imported on first use, so the app downloads only the encoder of the chosen format. `decodeImage` reads PNG, JPEG, WebP and AVIF files without a browser. In Node, pass `nodeWasmProvider` from `@free-tex-packer/codecs/node`.
 - `src/client`: the web app, strict TypeScript and React 19 function components (`ui/`).
     - `store/appStore.ts`: one Zustand store for images, selection, pack options, packed sheets and dialogs. Components read it with `useAppStore(selector)` and change it through the exported actions; there are no singletons or global events.
     - `app/controller.ts`: work outside React. It repacks when images or layout options change (`needsRepack` in `packer/packSheets.ts` lists those options), exports and renders the compression preview.
@@ -66,6 +67,24 @@ Every exporter template has a snapshot test (`packages/core/src/exporters/__snap
 ### TypeScript
 
 Everything is strict TypeScript (`tsconfig.base.json`, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`). Biome runs its recommended rules plus the React hook rules, all as errors.
+
+## CLI
+
+`packages/cli` packs sprite sheets from the command line, with the same core, exporters and encoders as the web app. It replaces the original [free-tex-packer-cli](https://github.com/odrick/free-tex-packer-cli) and accepts its options (`--project`, `--output`, `--help`, `--version`).
+
+```sh
+npm run build:cli
+node packages/cli/dist/cli.js --project game.ftpp --output build/atlas
+node packages/cli/dist/cli.js sprites/ --exporter "Phaser 3" --texture-format webp --texture-quality 90
+node packages/cli/dist/cli.js --help    # every option; --list shows exporters, packers, formats and filters
+```
+
+- **Input**: a project file (`.ftpp`, any version the app wrote, including the `{ name, path }` image entries of the Electron app), images and folders named on the command line, or both. Folders are searched recursively for PNG, JPEG, WebP and AVIF; sprites in a folder are named `<folder>/<path inside>`, as in the app. Relative paths in a project are relative to the project file.
+- **Pack options**: every key of `packOptions` is also a flag in kebab case (`textureName` → `--texture-name`, `allowTrim` → `--allow-trim` / `--no-allow-trim`) and overrides the project. Names of exporters, packers and methods match without regard to case and punctuation (`--exporter phaser3`). `--custom-template file.json.mst` renders the data file with your own template.
+- **Output**: `--output`, else the project's `savePath`, else the project's folder, else the current folder. Per sheet an image, the fallback image if one is set, and the data file; several sheets are numbered (`texture-0`, `texture-1`).
+- **Exit code**: 0 on success, 1 on any problem (missing images, unreadable files, a sprite that does not fit). Everything is packed and encoded in memory first, so a failed run writes nothing. Unknown options are ignored with a warning, as the original CLI ignored them.
+
+Rendering uses a small software rasterizer in the core (`PixelCanvas` and `scalePixels` in `packages/core/src/raster.ts`) instead of a canvas, and images are decoded with the jSquash WebAssembly decoders. `npm run build:cli` bundles the CLI with the core and codecs into `packages/cli/dist/cli.js`; the npm packages they use stay in `node_modules`.
 
 ## Deployment
 

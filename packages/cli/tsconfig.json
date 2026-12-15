@@ -1,0 +1,9 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        // DOM only for the types of the codecs (ImageData, WebAssembly); the CLI itself runs in Node.
+        "lib": ["ES2023", "DOM"],
+        "types": ["node", "vite/client"]
+    },
+    "include": ["src", "vite.config.ts"]
+}
