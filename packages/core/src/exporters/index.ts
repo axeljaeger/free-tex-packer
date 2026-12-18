@@ -145,5 +145,13 @@ export function renderExporter(
     return renderTemplate(template, { rects, config, appInfo });
 }
 
-export type { AppInfo, ExportConfig, ExporterDefinition, ExportOptions, ExportRect, ExportView } from './types';
+export type {
+    AppInfo,
+    ExportConfig,
+    ExporterDefinition,
+    ExportImage,
+    ExportOptions,
+    ExportRect,
+    ExportView,
+} from './types';
 export default exporters;

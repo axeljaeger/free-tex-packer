@@ -16,8 +16,34 @@ import type {
     TextureCodecs,
 } from '@free-tex-packer/core';
 
-/** The WebAssembly files a provider may be asked for. `webp` means the SIMD build where SIMD is available. */
-export type CodecWasm = 'png' | 'oxipng' | 'jpeg' | 'webp' | 'avif';
+/**
+ * The WebAssembly files a provider may be asked for. `webp` means the SIMD build where SIMD is available.
+ * `png` holds the PNG encoder and decoder; the other formats decode with their own module.
+ */
+export type CodecWasm = 'png' | 'oxipng' | 'jpeg' | 'webp' | 'avif' | 'jpegDecode' | 'webpDecode' | 'avifDecode';
+
+/** Image file formats the codecs can read. */
+export type ImageFileFormat = 'png' | 'jpg' | 'webp' | 'avif';
+
+function ascii(bytes: Uint8Array, start: number, length: number): string {
+    return String.fromCharCode(...bytes.subarray(start, start + length));
+}
+
+/** The format of an image file, by its first bytes, or `null` for anything else. */
+export function sniffImageFormat(bytes: Uint8Array): ImageFileFormat | null {
+    if (bytes[0] === 0x89 && ascii(bytes, 1, 3) === 'PNG') return 'png';
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'jpg';
+    if (ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 4) === 'WEBP') return 'webp';
+    // ISO-BMFF: the ftyp box lists the brands; AVIF images name avif (still) or avis (sequence).
+    if (ascii(bytes, 4, 4) === 'ftyp' && /avi[fs]/.test(ascii(bytes, 8, 32))) return 'avif';
+    return null;
+}
+
+/** Reads image files to RGBA with the WebAssembly decoders, so it works without a browser. */
+export interface ImageDecoder {
+    /** Decodes a PNG, JPEG, WebP or AVIF file. Throws for other data. */
+    decodeImage(bytes: Uint8Array): Promise<RgbaImage>;
+}
 
 /** Returns a compiled module for a codec, or `undefined` to let the codec load its own file. */
 export type WasmProvider = (codec: CodecWasm) => Promise<WebAssembly.Module | undefined>;
@@ -110,11 +136,12 @@ export function transcodeKtx2(module: BasisTranscoderModule, bytes: Uint8Array):
     }
 }
 
+function hasPlatformDecoder(): boolean {
+    return typeof createImageBitmap === 'function' && typeof OffscreenCanvas === 'function';
+}
+
 /** Decodes PNG, JPEG, WebP or AVIF with the platform's own decoder (pages and workers). */
 async function decodeWithPlatform(bytes: Uint8Array, mime: string): Promise<RgbaImage> {
-    if (typeof createImageBitmap !== 'function' || typeof OffscreenCanvas !== 'function') {
-        throw new Error(`Cannot decode ${mime} here`);
-    }
     const bitmap = await createImageBitmap(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: mime }), {
         premultiplyAlpha: 'none',
         colorSpaceConversion: 'none',
@@ -131,8 +158,14 @@ async function decodeWithPlatform(bytes: Uint8Array, mime: string): Promise<Rgba
     }
 }
 
+/** A decoder result as a plain RGBA image. */
+function rgba(image: { width: number; height: number; data: Uint8ClampedArray } | null): RgbaImage {
+    if (!image) throw new Error('The image could not be decoded');
+    return { width: image.width, height: image.height, data: image.data };
+}
+
 /** Creates the codecs. Each WebAssembly module is loaded once, on first use. */
-export function createCodecs(options: CodecsOptions = {}): TextureCodecs & TextureDecoder {
+export function createCodecs(options: CodecsOptions = {}): TextureCodecs & TextureDecoder & ImageDecoder {
     const provide = async (codec: CodecWasm) => (options.wasm ? options.wasm(codec) : undefined);
 
     const png = once(async () => {
@@ -161,6 +194,32 @@ export function createCodecs(options: CodecsOptions = {}): TextureCodecs & Textu
     const webp = emscripten('webp', () => import('@jsquash/webp/encode.js'));
     const avif = emscripten('avif', () => import('@jsquash/avif/encode.js'));
     const ktx2 = once(() => import('ktx2-encoder'));
+
+    const pngDecode = once(async () => {
+        const mod = await import('@jsquash/png/decode.js');
+        await mod.init(await provide('png'));
+        return mod.default;
+    });
+    const jpegDecode = emscripten('jpegDecode', () => import('@jsquash/jpeg/decode.js'));
+    const webpDecode = emscripten('webpDecode', () => import('@jsquash/webp/decode.js'));
+    const avifDecode = emscripten('avifDecode', () => import('@jsquash/avif/decode.js'));
+
+    const decodeImage = async (file: Uint8Array): Promise<RgbaImage> => {
+        // The decoders copy the bytes into WebAssembly memory; an exact ArrayBuffer keeps a view's neighbors out.
+        const buffer = file.slice().buffer;
+        switch (sniffImageFormat(file)) {
+            case 'png':
+                return rgba(await (await pngDecode())(buffer));
+            case 'jpg':
+                return rgba(await (await jpegDecode())(buffer));
+            case 'webp':
+                return rgba(await (await webpDecode())(buffer));
+            case 'avif':
+                return rgba(await (await avifDecode())(buffer));
+            default:
+                throw new Error('Not a PNG, JPEG, WebP or AVIF image');
+        }
+    };
 
     // The Basis encoder build also contains the transcoder, so the preview needs no second download.
     const basis = once(async () => {
@@ -222,7 +281,9 @@ export function createCodecs(options: CodecsOptions = {}): TextureCodecs & Textu
 
         async decode({ bytes: file, format, mime }) {
             if (format === 'ktx2') return transcodeKtx2(await basis(), file);
-            return decodeWithPlatform(file, mime);
+            return hasPlatformDecoder() ? decodeWithPlatform(file, mime) : decodeImage(file);
         },
+
+        decodeImage,
     };
 }

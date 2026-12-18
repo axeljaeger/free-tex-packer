@@ -4,12 +4,15 @@
  */
 import {
     bytesToBase64,
-    type ExportOptions,
+    type ExportImage,
+    exportImageOf,
     fallbackSettings,
     getExporterByType,
     getFilterByType,
     getTextureFormat,
     padPixels,
+    sheetExportOptions,
+    sheetFileName,
 } from '@free-tex-packer/core';
 import Controller from 'platform/Controller';
 import Downloader from 'platform/Downloader';
@@ -141,7 +144,7 @@ export async function exportSheets(): Promise<OutputFile[]> {
     const files: OutputFile[] = [];
 
     for (const [ix, sheet] of sheets.entries()) {
-        const fName = packOptions.textureName + (sheets.length > 1 ? `-${ix}` : '');
+        const fName = sheetFileName(packOptions.textureName, ix, sheets.length);
 
         const scaled = scaleCanvas(sheet.canvas, packOptions.scale);
         const pixels = readPixels(filter ? applyFilter(filter, scaled) : scaled);
@@ -149,39 +152,20 @@ export async function exportSheets(): Promise<OutputFile[]> {
         showShader(I18.f('ENCODING_PROGRESS', format.label, ix + 1, sheets.length));
         const texture = await encodeInWorker(pixels, packOptions);
         const imageData = bytesToBase64(texture.bytes);
-        const imageFile = `${fName}.${texture.ext}`;
-        files.push({ name: imageFile, content: imageData, base64: true });
+        files.push({ name: `${fName}.${texture.ext}`, content: imageData, base64: true });
 
-        let fallbackImage: ExportOptions['fallback'];
+        let fallbackImage: ExportImage | undefined;
         if (fallback) {
             // Same size as the main image, so one data file fits both.
             const fallbackTexture = await encodeInWorker(padPixels(pixels, texture.width, texture.height), fallback);
-            fallbackImage = {
-                imageFile: `${fName}.${fallbackTexture.ext}`,
-                format: fallbackTexture.pixelFormat,
-                textureFormat: fallbackTexture.format,
-                mime: fallbackTexture.mime,
-            };
+            fallbackImage = exportImageOf(fallbackTexture, fName);
             files.push({ name: fallbackImage.imageFile, content: bytesToBase64(fallbackTexture.bytes), base64: true });
         }
 
-        const options: ExportOptions = {
-            imageName: fName,
-            imageFile,
+        const options = sheetExportOptions(packOptions, fName, texture, {
             imageData,
-            format: texture.pixelFormat,
-            textureFormat: texture.format,
-            mime: texture.mime,
-            // A KTX2 sheet can be larger than the canvas: it is padded to whole compression blocks.
-            imageWidth: texture.width,
-            imageHeight: texture.height,
-            removeFileExtension: packOptions.removeFileExtension,
-            prependFolderName: packOptions.prependFolderName,
-            base64Export: packOptions.base64Export,
-            scale: packOptions.scale,
-            trimMode: packOptions.trimMode,
             ...(fallbackImage ? { fallback: fallbackImage } : {}),
-        };
+        });
 
         files.push({ name: `${fName}.${exporter.fileExt}`, content: startExporter(exporter, sheet.rects, options) });
     }

@@ -1,7 +1,7 @@
 import { applyPackOptionsDefaults, type PixelBuffer } from '@free-tex-packer/core';
 import { describe, expect, it } from 'vitest';
 
-import { effectivePackOptions, needsRepack, packSheets } from './packSheets';
+import { needsRepack, packSheets } from './packSheets';
 
 interface FakeImage {
     readonly width: number;
@@ -64,23 +64,6 @@ describe('packSheets', () => {
 
     it('returns no sheets for no images', () => {
         expect(packSheets({}, applyPackOptionsDefaults({}), env)).toEqual([]);
-    });
-});
-
-describe('effectivePackOptions', () => {
-    it('applies the exporter limits and KTX2 constraints', () => {
-        const options = applyPackOptionsDefaults({
-            exporter: 'Egret2D',
-            textureFormat: 'ktx2',
-            padding: 0,
-            width: 1001,
-        });
-        const effective = effectivePackOptions(options);
-        expect(effective.allowTrim).toBe(false);
-        expect(effective.allowRotation).toBe(false);
-        expect(effective.padding).toBeGreaterThanOrEqual(2);
-        expect(effective.sizeMultiple).toBe(4);
-        expect((effective.width ?? 0) % 4).toBe(0);
     });
 });
 

@@ -38,9 +38,23 @@ function stringList(value: unknown): string[] {
 }
 
 /**
+ * Image paths. The Electron app (format 0) stored each image as
+ * `{ name, path, folder }`; only the path matters, the name is its file name.
+ */
+function imageList(value: unknown): string[] {
+    if (!Array.isArray(value)) return [];
+    return value.flatMap((item: unknown) => {
+        if (typeof item === 'string') return [item];
+        if (isRecord(item) && typeof item['path'] === 'string') return [item['path']];
+        return [];
+    });
+}
+
+/**
  * Reads a project from its JSON text or parsed value, migrating older formats.
  * Format 0 (no `formatVersion`) is what Free texture packer 0.6 and earlier wrote:
- * the same fields, possibly with the removed TinyPNG options.
+ * the same fields, possibly with the removed TinyPNG options, and images as
+ * `{ name, path, folder }` objects.
  *
  * @throws {ProjectFormatError} for something that is not a project, or a newer format.
  */
@@ -74,7 +88,7 @@ export function parseProject(input: unknown): ProjectFile {
         formatVersion: PROJECT_FORMAT_VERSION,
         meta: { version: typeof meta['version'] === 'string' ? meta['version'] : '' },
         savePath: typeof data['savePath'] === 'string' ? data['savePath'] : '',
-        images: stringList(data['images']),
+        images: imageList(data['images']),
         folders: stringList(data['folders']),
         packOptions: applyPackOptionsDefaults(data['packOptions']),
     };

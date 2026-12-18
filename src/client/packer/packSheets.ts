@@ -1,16 +1,12 @@
 import {
-    applyTextureConstraints,
-    getExporterByType,
-    getPackerByType,
+    effectivePackOptions,
     getSheetSize,
     type ImageSize,
     type PackOptions,
-    type PackSettings,
     type PixelBuffer,
     packImages,
     type RenderContext,
     renderSheet,
-    type SheetSizeOptions,
     type SpriteRect,
 } from '@free-tex-packer/core';
 
@@ -24,9 +20,6 @@ export interface PackedSheet<TCanvas> {
     height: number;
     canvas: TCanvas;
 }
-
-/** The pack settings and sheet size options as `packImages` and the renderer need them. */
-export type EffectivePackOptions = PackSettings & SheetSizeOptions;
 
 /** The pack options that change the packed layout or the rendered sheet. */
 const LAYOUT_OPTION_KEYS = [
@@ -50,30 +43,6 @@ const LAYOUT_OPTION_KEYS = [
 /** True when going from `a` to `b` needs a new pack; other options only affect the export. */
 export function needsRepack(a: PackOptions, b: PackOptions): boolean {
     return LAYOUT_OPTION_KEYS.some((key) => a[key] !== b[key]);
-}
-
-/**
- * The options to pack with: the exporter's limits on trim and rotation and
- * what the texture format needs, such as KTX2 block sizes.
- */
-export function effectivePackOptions(options: PackOptions): EffectivePackOptions {
-    const exporter = getExporterByType(options.exporter);
-    const constrained = applyTextureConstraints(options, options).options;
-    return {
-        width: constrained.width,
-        height: constrained.height,
-        fixedSize: constrained.fixedSize,
-        powerOfTwo: constrained.powerOfTwo,
-        padding: constrained.padding,
-        extrude: constrained.extrude,
-        sizeMultiple: constrained.sizeMultiple,
-        allowTrim: constrained.allowTrim && (exporter?.allowTrim ?? true),
-        allowRotation: constrained.allowRotation && (exporter?.allowRotation ?? true),
-        alphaThreshold: constrained.alphaThreshold,
-        detectIdentical: constrained.detectIdentical,
-        packer: getPackerByType(constrained.packer),
-        packerMethod: constrained.packerMethod,
-    };
 }
 
 /**

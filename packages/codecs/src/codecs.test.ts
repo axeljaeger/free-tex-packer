@@ -6,7 +6,7 @@ import {
 } from '@free-tex-packer/core';
 import { read as readKtx2, KHR_SUPERCOMPRESSION_BASISLZ, KHR_SUPERCOMPRESSION_ZSTD } from 'ktx-parse';
 import { describe, expect, it } from 'vitest';
-import { createCodecs, etc1sQualityLevel, uastcPackLevel } from './index';
+import { createCodecs, etc1sQualityLevel, sniffImageFormat, uastcPackLevel } from './index';
 import { nodeWasmProvider } from './node';
 import { transcodeKtx2 } from './test-support/basisTranscoder';
 
@@ -178,8 +178,49 @@ describe('decode', () => {
         },
     );
 
-    it('needs the platform decoder for other formats', async () => {
-        const texture = await encodeTexture(gradient(), settings({ textureFormat: 'webp' }), codecs);
-        await expect(codecs.decode(texture)).rejects.toThrow('Cannot decode image/webp here');
+    it('falls back to the WebAssembly decoders without a platform decoder', async () => {
+        const texture = await encodeTexture(
+            gradient(),
+            settings({ textureFormat: 'webp', textureLossless: true }),
+            codecs,
+        );
+        const decoded = await codecs.decode(texture);
+        expect([...decoded.data]).toEqual([...gradient().data]);
+    });
+});
+
+describe('decodeImage', () => {
+    it.each([
+        ['png', {}, 0],
+        ['webp', { textureLossless: true }, 0],
+        ['avif', { textureLossless: true }, 0],
+        ['jpg', { textureQuality: 95 }, 12],
+    ] as const)('reads %s files', async (format, extra, tolerance) => {
+        const source = gradient();
+        const texture = await encodeTexture(source, settings({ textureFormat: format, ...extra }), codecs);
+        expect(sniffImageFormat(texture.bytes)).toBe(format);
+
+        const decoded = await codecs.decodeImage(texture.bytes);
+        expect([decoded.width, decoded.height]).toEqual([16, 12]);
+        if (format === 'jpg') {
+            // JPEG has no alpha: compare the opaque left half only.
+            const opaque = (data: Uint8ClampedArray) => data.filter((_, i) => (i / 4) % 16 < 8);
+            expect(maxError(opaque(decoded.data), opaque(source.data))).toBeLessThanOrEqual(tolerance);
+        } else {
+            expect(maxError(decoded.data, source.data)).toBe(tolerance);
+        }
+    });
+
+    it('reads a PNG from a view into a larger buffer', async () => {
+        const png = (await encodeTexture(gradient(), settings({}), codecs)).bytes;
+        const padded = new Uint8Array(png.length + 8);
+        padded.set(png, 4);
+        const decoded = await codecs.decodeImage(padded.subarray(4, 4 + png.length));
+        expect(decoded.width).toBe(16);
+    });
+
+    it('rejects other data', async () => {
+        expect(sniffImageFormat(new TextEncoder().encode('GIF89a......'))).toBeNull();
+        await expect(codecs.decodeImage(new Uint8Array([1, 2, 3]))).rejects.toThrow('Not a PNG');
     });
 });
