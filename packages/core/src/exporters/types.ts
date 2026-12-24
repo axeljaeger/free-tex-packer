@@ -1,7 +1,15 @@
+/**
+ * Whether the target of an exporter reads KTX2 (Basis Universal) sheets:
+ * `yes` out of the box, `loader` only with a KTX2 loader, runtime or package
+ * added to the project, `no` not at all. The README lists the details.
+ */
+export type Ktx2Support = 'yes' | 'loader' | 'no';
+
 /** One output format: a Mustache template plus what it supports. */
 export interface ExporterDefinition {
     type: string;
     description: string;
+    ktx2: Ktx2Support;
     allowTrim: boolean;
     allowRotation: boolean;
     /** File name of the built-in template in `packages/core/templates`; empty for `custom`. */

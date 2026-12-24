@@ -177,6 +177,15 @@ describe('pack options on the command line', () => {
         expect(String.fromCharCode(...ktx2.subarray(1, 7))).toBe('KTX 20');
     });
 
+    it('warn about KTX2 for an exporter whose engine cannot load it', async () => {
+        const run = (exporter: string) =>
+            ws.run(['art/red.png', '--output', out(), '--texture-format', 'ktx2', '--exporter', exporter]);
+        const phaser = await run('Phaser 3');
+        expect(phaser.code).toBe(0);
+        expect(phaser.err).toContain("Phaser 3 can't load KTX2");
+        expect((await run('pixi.js')).err).not.toContain('KTX2');
+    });
+
     it('scale the sheet and the data', async () => {
         const dir = out();
         const result = await ws.run(['art/green.png', '--output', dir, '--scale', '0.5']);

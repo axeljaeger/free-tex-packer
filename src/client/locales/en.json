@@ -40,6 +40,8 @@
     "PREMULTIPLY_ALPHA": "Premultiply alpha:",
     "PREMULTIPLY_ALPHA_TITLE": "Multiply color by alpha before compressing",
     "KTX2_NOTE": "KTX2 uses sheet sizes that are multiples of 4 px and a padding of at least 2 px, with mipmaps, powers of two.",
+    "KTX2_UNSUPPORTED": "%s can't load KTX2. Choose another format, such as PNG.",
+    "KTX2_NEEDS_LOADER": "%s: your project needs a KTX2 loader, see the README.",
     "FALLBACK_FORMAT": "Fallback format:",
     "FALLBACK_FORMAT_TITLE": "Also write each sheet in this format, with the same size, for engines or devices without the main format",
     "FALLBACK_NONE": "none",

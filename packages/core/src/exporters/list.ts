@@ -8,6 +8,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'JSON (hash)',
         description: 'Json hash',
+        ktx2: 'loader',
         allowTrim: true,
         allowRotation: true,
         template: 'JsonHash.mst',
@@ -16,6 +17,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'JSON (array)',
         description: 'Json array',
+        ktx2: 'loader',
         allowTrim: true,
         allowRotation: true,
         template: 'JsonArray.mst',
@@ -24,6 +26,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'XML',
         description: 'Plain XML format',
+        ktx2: 'loader',
         allowTrim: true,
         allowRotation: true,
         template: 'XML.mst',
@@ -32,6 +35,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'css (modern)',
         description: 'css format',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: true,
         template: 'Css.mst',
@@ -40,6 +44,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'css (old)',
         description: 'old css format',
+        ktx2: 'no',
         allowTrim: false,
         allowRotation: false,
         template: 'OldCss.mst',
@@ -48,6 +53,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'pixi.js',
         description: 'pixi.js format',
+        ktx2: 'loader',
         allowTrim: true,
         allowRotation: true,
         template: 'JsonHash.mst',
@@ -56,6 +62,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Godot (atlas)',
         description: 'Godot Atlas format',
+        ktx2: 'yes',
         allowTrim: true,
         allowRotation: true,
         template: 'GodotAtlas.mst',
@@ -64,6 +71,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Godot (tileset)',
         description: 'Godot Tileset format',
+        ktx2: 'yes',
         allowTrim: true,
         allowRotation: true,
         template: 'GodotTileset.mst',
@@ -72,6 +80,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Phaser (hash)',
         description: 'Phaser (json hash)',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: true,
         template: 'JsonHash.mst',
@@ -80,6 +89,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Phaser (array)',
         description: 'Phaser (json array)',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: true,
         template: 'JsonArray.mst',
@@ -88,6 +98,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Phaser 3',
         description: 'Phaser 3',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: true,
         template: 'Phaser3.mst',
@@ -96,6 +107,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Spine',
         description: 'Spine atlas',
+        ktx2: 'loader',
         allowTrim: true,
         allowRotation: true,
         template: 'Spine.mst',
@@ -104,6 +116,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'cocos2d',
         description: 'cocos2d format',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: true,
         template: 'Cocos2d.mst',
@@ -112,6 +125,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'UnrealEngine',
         description: 'UnrealEngine - Paper2d',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: true,
         template: 'Unreal.mst',
@@ -120,6 +134,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Starling',
         description: 'Starling format',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: true,
         template: 'Starling.mst',
@@ -128,6 +143,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'UIKit',
         description: 'UIKit sprite sheet',
+        ktx2: 'no',
         allowTrim: true,
         allowRotation: false,
         template: 'UIKit.mst',
@@ -137,6 +153,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Unity3D',
         description: 'Unity3D sprite sheet',
+        ktx2: 'loader',
         allowTrim: true,
         allowRotation: false,
         template: 'Unity3D.mst',
@@ -146,6 +163,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'Egret2D',
         description: 'Egret2D sprite sheet',
+        ktx2: 'no',
         allowTrim: false,
         allowRotation: false,
         template: 'Egret2D.mst',
@@ -155,6 +173,7 @@ const exporters: ExporterDefinition[] = [
     {
         type: 'custom',
         description: 'Custom format',
+        ktx2: 'loader',
         allowTrim: true,
         allowRotation: true,
         template: '',
