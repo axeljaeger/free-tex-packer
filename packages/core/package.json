@@ -13,7 +13,7 @@
         "@jvitela/mustache-wax": "1.0.4",
         "maxrects-packer": "2.7.3",
         "mustache": "4.2.0",
-        "plist": "5.0.0"
+        "plist": "5.2.2"
     },
     "devDependencies": {
         "@types/mustache": "4.2.6"
