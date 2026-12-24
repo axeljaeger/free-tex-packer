@@ -40,6 +40,8 @@
     "PREMULTIPLY_ALPHA": "Premultiplicar alfa:",
     "PREMULTIPLY_ALPHA_TITLE": "Multiplica el color por el alfa antes de comprimir",
     "KTX2_NOTE": "KTX2 usa tamaños múltiplos de 4 px y un relleno de al menos 2 px, con mipmaps, potencias de dos.",
+    "KTX2_UNSUPPORTED": "%s no puede cargar KTX2. Elige otro formato, por ejemplo PNG.",
+    "KTX2_NEEDS_LOADER": "%s: tu proyecto necesita un cargador de KTX2, consulta el README.",
     "FALLBACK_FORMAT": "Formato alternativo:",
     "FALLBACK_FORMAT_TITLE": "Escribe también cada textura en este formato y con el mismo tamaño, para motores o dispositivos sin el formato principal",
     "FALLBACK_NONE": "ninguno",

@@ -40,6 +40,8 @@
     "PREMULTIPLY_ALPHA": "Alpha vormultiplizieren:",
     "PREMULTIPLY_ALPHA_TITLE": "Farbe vor dem Komprimieren mit Alpha multiplizieren",
     "KTX2_NOTE": "KTX2 nutzt Texturgrößen in Vielfachen von 4 px und mindestens 2 px Abstand, mit Mipmaps Zweierpotenzen.",
+    "KTX2_UNSUPPORTED": "%s kann KTX2 nicht laden. Wähle ein anderes Format, zum Beispiel PNG.",
+    "KTX2_NEEDS_LOADER": "%s: Dein Projekt braucht einen KTX2-Loader, siehe README.",
     "FALLBACK_FORMAT": "Ersatzformat:",
     "FALLBACK_FORMAT_TITLE": "Jede Textur zusätzlich in diesem Format und gleicher Größe schreiben, für Engines oder Geräte ohne das Hauptformat",
     "FALLBACK_NONE": "keins",

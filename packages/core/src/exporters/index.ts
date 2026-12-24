@@ -153,5 +153,6 @@ export type {
     ExportOptions,
     ExportRect,
     ExportView,
+    Ktx2Support,
 } from './types';
 export default exporters;

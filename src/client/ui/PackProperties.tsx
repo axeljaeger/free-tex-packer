@@ -120,6 +120,15 @@ export default function PackProperties() {
                                 </td>
                             </tr>
                         ) : null}
+                        {isKtx2 && exporter && exporter.ktx2 !== 'yes' ? (
+                            <tr>
+                                <td colSpan={3} className="texture-format-note">
+                                    {exporter.ktx2 === 'no'
+                                        ? I18.f('KTX2_UNSUPPORTED', exporter.type)
+                                        : I18.f('KTX2_NEEDS_LOADER', exporter.type)}
+                                </td>
+                            </tr>
+                        ) : null}
                         <OptionCheckbox label="REMOVE_FILE_EXT" name="removeFileExtension" />
                         <OptionCheckbox label="PREPEND_FOLDER" name="prependFolderName" />
                         <OptionCheckbox label="BASE64_EXPORT" name="base64Export" />

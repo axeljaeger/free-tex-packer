@@ -40,6 +40,8 @@
     "PREMULTIPLY_ALPHA": "预乘 Alpha:",
     "PREMULTIPLY_ALPHA_TITLE": "压缩前将颜色乘以 alpha",
     "KTX2_NOTE": "KTX2 的纹理尺寸为 4 像素的倍数，间距至少 2 像素，启用 mipmaps 时为 2 的幂。",
+    "KTX2_UNSUPPORTED": "%s 无法加载 KTX2，请改用其他格式，例如 PNG。",
+    "KTX2_NEEDS_LOADER": "%s：项目需要 KTX2 加载器，请参阅 README。",
     "FALLBACK_FORMAT": "备用格式:",
     "FALLBACK_FORMAT_TITLE": "同时以此格式和相同尺寸写出每张纹理，供不支持主格式的引擎或设备使用",
     "FALLBACK_NONE": "无",

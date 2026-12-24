@@ -214,6 +214,11 @@ export async function run(argv: readonly string[], env: CliEnvironment): Promise
                 : args.overrides;
         const packOptions = applyOverrides(project?.packOptions ?? applyPackOptionsDefaults({}), overrides);
         const exporter = await exporterTemplate(packOptions, custom, env.cwd);
+        if (packOptions.textureFormat === 'ktx2' && getExporterByType(packOptions.exporter)?.ktx2 === 'no') {
+            env.err(
+                paint('yellow', `${packOptions.exporter} can't load KTX2; use another --texture-format, such as png`),
+            );
+        }
 
         // Relative paths in a project are relative to the project file, on the command line to the current folder.
         const savePath = project?.savePath || packOptions.savePath;
